@@ -22,6 +22,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;display=swap" rel="stylesheet">
 <style>
 .lq-cam-sim { background: url(./assets/camera-sim.jpg) center / cover no-repeat; }
+/* Game: the landscape screenshot (a class, so the inlined image is in the page once) */
+.game-shot { background: url(./assets/game/game-shot.webp) center / cover no-repeat; }
+/* Game opens on its logo on black: the logo comes up upright, turns a quarter (the phone goes on its side), fades,
+   and the game comes in out of a blur. 2.4 s in all; the dock tucks away after it */
+.game-in { animation: gsGame 2400ms linear both; will-change: opacity, filter; }
+.game-splash { animation: gsSplash 2400ms linear both; }
+.game-logo { animation: gsLogo 2400ms linear both; }
+@keyframes gsGame { 0%, 64% { opacity: 0; filter: blur(28px); animation-timing-function: cubic-bezier(.2,.7,.3,1); } 100% { opacity: 1; filter: none; } }
+@keyframes gsSplash { 0%, 66% { opacity: 1; animation-timing-function: ease-out; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes gsLogo {
+0% { opacity: 0; transform: scale(0.86) rotate(0deg); animation-timing-function: cubic-bezier(.2,.8,.3,1); }
+14% { opacity: 1; transform: scale(1) rotate(0deg); }
+36% { opacity: 1; transform: scale(1) rotate(0deg); animation-timing-function: cubic-bezier(.65,0,.3,1); }
+60% { opacity: 1; transform: scale(1) rotate(90deg); }
+70% { opacity: 1; transform: scale(1) rotate(90deg); animation-timing-function: ease-in; }
+86%, 100% { opacity: 0; transform: scale(1.06) rotate(90deg); }
+}
 html, body { margin: 0; padding: 0; background: var(--bgSurfaceContainer); overscroll-behavior: none; }
 /* nothing pans at page level (lists scroll in their own containers): an edge swipe in the sliver beside the scaled
    screen started a pan there and Chrome cancelled the touch */
@@ -152,7 +169,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 </style>
 </helmet>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ai-collect" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 4h9.6l3.7 4.6L12 20 3.5 8.6z"></path><path d="M3.5 8.6h17M9.4 8.6 12 20l2.6-11.4M9.4 8.6 12 4l2.6 4.6"></path></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ai-game" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9a4.5 4.5 0 0 1 4.4 5.4l-.9 4.3a2.3 2.3 0 0 1-3.9 1.1L14.2 16H9.8l-1.9 1.8A2.3 2.3 0 0 1 4 16.7l-.9-4.3A4.5 4.5 0 0 1 7.5 7z"></path><path d="M8 10.2v3M6.5 11.7h3"></path></g><circle cx="15.6" cy="10.6" r="1" fill="currentColor"></circle><circle cx="17.4" cy="12.6" r="1" fill="currentColor"></circle></symbol><symbol id="ai-collect" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 4h9.6l3.7 4.6L12 20 3.5 8.6z"></path><path d="M3.5 8.6h17M9.4 8.6 12 20l2.6-11.4M9.4 8.6 12 4l2.6 4.6"></path></g></symbol></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ai-news" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="15" rx="2.5"></rect><path d="M8 9h8M8 12.5h8M8 16h5"></path></g></symbol><symbol id="ai-gallery" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="15" rx="2.5"></rect><path d="M4.5 16.5l4.5-4.5 4 4 2.5-2.5 4 4"></path></g><circle cx="15.5" cy="9" r="1.6" fill="currentColor"></circle></symbol></svg>
 <div style="{{ shellStyle }}">
 <div onClick="{{ onTogglePanel }}" style="{{ fabStyle }}">{{ panelLabel }}</div>
@@ -256,6 +273,20 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 <div onClick="{{ c.onTap }}" style="{{ c.style }}">{{ c.label }}</div>
 </sc-for>
 </div>
+<sc-if value="{{ gameShown }}" hint-placeholder-val="{{ false }}">
+<div data-gamefield="1" style="position:absolute;left:0;top:0;width:402px;height:874px;overflow:hidden;background:#000">
+<div class="game-in" style="position:absolute;left:0;top:0;width:402px;height:874px"><div class="game-shot" style="position:absolute;left:-236px;top:236px;width:874px;height:402px;transform:rotate(90deg)"></div></div>
+<div class="game-splash" style="position:absolute;left:0;top:0;width:402px;height:874px;background:#000;display:flex;align-items:center;justify-content:center;pointer-events:none">
+<div class="game-logo" style="display:flex;flex-direction:column;align-items:center;gap:14px">
+<svg viewBox="0 0 24 24" width="84" height="84" style="display:block;filter:drop-shadow(0 6px 18px #f9731666)"><defs><linearGradient id="gsLeaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"></stop><stop offset="0.55" stop-color="#f97316"></stop><stop offset="1" stop-color="#b91c1c"></stop></linearGradient></defs><path fill="url(#gsLeaf)" d="M12 1.6l1.7 3.9 2.4-1.2-.7 4.4 3.5-2.5.3 2.6 3-.4-1.5 3 1.6 1.1-4.7 1.9.8 1.8-4.5-.7-.6 3.6.4 3.3h-1.4l.4-3.3-.6-3.6-4.5.7.8-1.8-4.7-1.9 1.6-1.1-1.5-3 3 .4.3-2.6 3.5 2.5-.7-4.4 2.4 1.2z"></path><path d="M12 9.5v12" stroke="#7c2d12" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.55"></path></svg>
+<div style="display:flex;flex-direction:column;align-items:center;gap:2px;font-family:'Bricolage Grotesque', Inter, sans-serif;font-weight:800;line-height:1;text-transform:uppercase">
+<span style="font-size:15px;letter-spacing:0.42em;margin-right:-0.42em;color:#fdba74">Autumn</span>
+<span style="font-size:34px;letter-spacing:0.04em;background:linear-gradient(180deg,#fde68a 0%,#f97316 60%,#c2410c 100%);-webkit-background-clip:text;background-clip:text;color:transparent">Fortress</span>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
 </div>
 </sc-if>
 <sc-if value="{{ slotEmptyOpen }}">
@@ -804,6 +835,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 <path d="{{ lqChk.card }}" transform="{{ lqChk.cardT }}" fill="none" stroke="#ff2d2d" stroke-width="1"></path>
 </svg>
 </sc-if>
+<sc-if value="{{ tuckZoneShown }}"><div data-tuckzone="1" data-nopress="1" onPointerDown="{{ onTuckDown }}" style="{{ tuckZoneStyle }}"></div></sc-if>
 <sc-if value="{{ dockLiftShown }}"><div data-docklift="1" onPointerDown="{{ onDockLift }}" style="{{ dockLiftStyle }}"></div></sc-if>
 <div ref="{{ dockRef }}" style="{{ dockStyle }}">
 <div data-dockshadow="1" style="{{ dockShadowStyle }}"></div>
@@ -1048,7 +1080,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:760,&quot;height&quot;:980},&quot;pillMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;left&quot;,&quot;center&quot;,&quot;right&quot;,&quot;off&quot;],&quot;default&quot;:&quot;center&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showLabels&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;selection&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;pill&quot;,&quot;dot&quot;,&quot;none&quot;],&quot;default&quot;:&quot;pill&quot;,&quot;tsType&quot;:&quot;string&quot;}}">let PEOPLE,APPS,ROWS,APP_THEME,CHAT_SEED;const loadData=()=>{const D=window.DockletData;if(D&&!APPS){({PEOPLE,APPS,ROWS,APP_THEME,CHAT_SEED}=D);
 // two long SPAs that scroll under the ID bar: a light news feed and a colourful gallery (Liquid only)
-const k=APPS.findIndex((a)=>a.id==="settings");APPS=APPS.slice(0,k).concat([{id:"news",name:"News",initial:"N",icon:"#ai-news",bg:"#2f6fea",fg:"#ffffff"},{id:"gallery",name:"Gallery",initial:"G",icon:"#ai-gallery",bg:"#db2777",fg:"#fce7f3"},{id:"collect",name:"Collectibles",initial:"C",icon:"#ai-collect",bg:"#23252a",fg:"#f4f4f5"}],APPS.slice(k));
+const k=APPS.findIndex((a)=>a.id==="settings");APPS=APPS.slice(0,k).concat([{id:"news",name:"News",initial:"N",icon:"#ai-news",bg:"#2f6fea",fg:"#ffffff"},{id:"gallery",name:"Gallery",initial:"G",icon:"#ai-gallery",bg:"#db2777",fg:"#fce7f3"},{id:"collect",name:"Collectibles",initial:"C",icon:"#ai-collect",bg:"#23252a",fg:"#f4f4f5"},{id:"game",name:"Autumn Fortress",initial:"A",icon:"#ai-game",bg:"#ea580c",fg:"#fff7ed",edgeDock:true}],APPS.slice(k));
 APP_THEME=Object.assign({},APP_THEME,{news:{glow:"#2f6fea24",accent:"#2f6fea",onAccent:"#ffffff",w:700,big:34,align:"left",r:16},gallery:{glow:"#ec48994d",accent:"#f472b6",onAccent:"#2b0716",font:BRIC,w:800,big:44,align:"left",r:14}});}return!!APPS;};
 const HC="cubic-bezier(.24,.68,.22,1)";
 // navigation (one rule for every screen with a back chevron: a chat, Cash, a product, Settings): push in from the right
@@ -1112,7 +1144,7 @@ barWidth:382,barHeight:62,radius:32,itemGap:-8,pad:4,bottom:27,pillGap:8,
 pillMode:"center",barAlign:"center",labels:true,selection:"pill",selOp:0.14,
 shape:"rounded",pillSide:"right",iconOffset:12,splitGap:8,expanded:false,complement:true,pillHue:38,pillSat:0,pillLum:46,iconHue:50,iconSat:0,iconLum:92,iconLink:false,iconSatOffset:0,
 barRetract:"none",pillRetract:"none",hidden:false,autoHide:false,peek:10,gate:"none",lastGate:"left",mode:"gate",anchored:true,leftHanded:false,gatePeek:false,slidePeek:true,hiddenMark:"glow",
-netPeople:"ok",netHub:"ok",netBulletin:"ok",netStore:"ok",netScene:"healthy",netLive:false,vouchers:50,vFiles:18,vTx:9,vScene:null,idInd:"c4",aaOn:false,dockMode:"mini",ctxPill:true,ctxBtn:true,chatNoDock:true,dockDown:false,dockUp:false,tbVar:"std",tbBtnSz:40,tbEdge:false,tbBtns:2,tbPinMode:"app",tbCert:true,tbIndC:true,
+netPeople:"ok",netHub:"ok",netBulletin:"ok",netStore:"ok",netScene:"healthy",netLive:false,vouchers:50,vFiles:18,vTx:9,vScene:null,idInd:"c4",aaOn:false,dockMode:"mini",ctxPill:true,ctxBtn:true,chatNoDock:true,edgeDock:true,dockDown:false,dockUp:false,tbVar:"std",tbBtnSz:40,tbEdge:false,tbBtns:2,tbPinMode:"app",tbCert:true,tbIndC:true,
 };
 // the three allowances behind the newer indicators: state key, name, the ticker's short name, allowance. Messages is
 // the old single allowance, so the first three indicators keep reading it alone
@@ -1247,6 +1279,11 @@ const idle=()=>{clearTimeout(this._idleT);this._idleT=setTimeout(()=>this.autoHi
 this._actOn=(e)=>{this._lastAct=Date.now();idle();if(e.target&&e.target.closest&&e.target.closest("[data-hstip]"))return;if(this.state.hsTipOpen)this.ss({hsTipOpen:false,hsTipSeen:true});if(inDock(e.target)||this.edgeGutter(e)){(clearTimeout(this._ahT),this._ahT=0);return;}arm((this.state.ahTap??0)*1000);};
 window.addEventListener("pointerdown",this._actOn,true);
 // Dock → Mode → Collapses: a tap anywhere outside the Docklet collapses the dock to its button
+window.addEventListener("pointerdown",(e)=>{const st=this.state;
+// out again: a tap on the game itself sends the dock and the ID bar back at once; a touch anywhere else holds them 3 s more
+if(!st.miniTuck&&st.dockMini&&this.edgeApp()){const t=e.target;if(t&&t.closest&&t.closest("[data-gamefield]")){clearTimeout(this._tuckT);this._tuckT=0;this.ss({miniTuck:true});}else if(this._tuckT)this.tuckArm(3000);}
+// the scaled screen is a little narrower than the window: a swipe from the very edge starts outside it
+if(this.edgeAway()){const sc=document.querySelector("[data-screen]"),S=sc&&sc.getBoundingClientRect();if(S&&!sc.contains(e.target)&&e.clientX<=S.left+1&&e.clientY>S.bottom - S.height*210 / 874){const z=sc.querySelector("[data-tuckzone]");if(z&&this._tuckDown)this._tuckDown({clientX:e.clientX,clientY:e.clientY});}}},true);
 window.addEventListener("pointerdown",(e)=>{if(this.state.miniRecents&&!(e.target&&e.target.closest&&e.target.closest("[data-minirecent],[data-minihit]")))this.ss({miniRecents:false});
 if(this.state.dockMode!=="mini"||this.state.dockMini||inDock(e.target))return;this.miniCollapse();},true);
 window.addEventListener("pointerdown",(e)=>{if(!this._tbNoScr||this._tbKind!=="collapse"||this.state.idCompact)return;const t=e.target;if(!t||!t.closest||!t.closest("[data-idscroll]"))return;this.ss({idCompact:true,idMenu:false,idPop:false});},true);
@@ -1583,6 +1620,11 @@ if(row&&bar){const cs=[...row.children].filter((c)=>c.hasAttribute("data-app-id"
 if(k!==this._tabCk){this._tabCk=k;this._tabC=cs;if(st.dockMini)this.forceUpdate();}}}
 // something that needs the whole dock (search / input card, launcher) opens from the collapsed button: the dock opens
 // for it and closes again once it is gone (the card has shrunk back into the dock), as it was before
+{const ea=this.edgeApp();
+if(ea&&st.activeApp!==this._edgeId){this._edgeId=st.activeApp;clearTimeout(this._edgeCT);this._edgeCT=setTimeout(()=>{if(this.edgeApp()&&!this.state.dockMini)this.miniCollapse();},st.activeApp==="game"?2300:700);}
+if(!ea)this._edgeId=null;
+if(!(ea&&st.dockMini)){if(this._tuckT){clearTimeout(this._tuckT);this._tuckT=0;}if(st.miniTuck)this.ss({miniTuck:false});this._tuckOn=false;}
+else if(!this._tuckOn){this._tuckOn=true;if(!st.miniTuck)this.tuckArm(900);}}
 {const ov=st.expanded||st.inputMode||st.appsOpen||st.lqOpen||((!!st.lqView||!!this._lqRun)&&!this._lqClosing);
 if(st.dockMini&&(st.dockMode!=="mini"||ov)){if(st.dockMode==="mini")this._miniResume=true;this.ss({dockMini:false});}
 if(st.miniRecents&&!st.dockMini)this.ss({miniRecents:false});
@@ -1921,7 +1963,7 @@ const stdBack=std&&!tweak&&(pushed||!!isSettings),appBtn=std&&spa&&!tweak&&this.
 // no centred titles: every product starts its title at the left, next to the product button (TB_STD's "c"/"l" is ignored)
 const stdC=false,stdSym=Math.max(stdL,stdR)+8,stdCW=SCREEN_W - 2*stdSym,stdLR=stdCW>=72?[stdSym,stdSym]:[stdL+8,stdR+8];
 this._aaSpa=!!s.aaOn&&spa&&!tweak&&miniDef.id!=="settings";
-const idAway=!!s.idHidden&&tbKind==="hide"&&!tweak,plateOn=(!!s.idScrolled||!!chatRow)&&!idAway;
+const idAway=(!!s.idHidden&&tbKind==="hide"&&!tweak)||this.edgeAway(),plateOn=(!!s.idScrolled||!!chatRow)&&!idAway;
 const actTap=(a)=>()=>{if(Date.now()-(this._idSwipeAt||0)<400)return;this.haptic("light");this.tbShrinkSoon(800);
 const gs=a.id==="search"&&spa&&miniDef.id==="collect"&&this._gw&&this._gw.d.getElementById("btnSearch");if(gs){gs.click();return;}this.toast(a.label+(chatRow?" · placeholder":" · product action"));};
 const big=tallOn&&!compact,TBT="300ms cubic-bezier(.2,.9,.24,1)",shL=compact?"scale(0.875)":"none",shR=compact?"scale(0.82)":"none";
@@ -2118,6 +2160,14 @@ vNote:empty?"Sending is paused · resets in 6 h":low?"Running low · resets in 6
 // spot, away from the hidden Docklet's pull-out zone along the right edge
 // the lowered dock's lift zone: the bottom strip over the sliver; a tap or a swipe up raises the dock
 dockLiftShown:this.dockLowered()&&!tweak&&s.chatOpen==null,
+// the tucked dock's edge: 200 pt of the left edge around it, inside the bottom 200 dp that sendZones already takes from
+// Android's Back (an edge swipe there pulls the dock instead of going back)
+tuckZoneShown:this.edgeAway(),
+tuckZoneStyle:{position:"absolute",left:0,width:28,top:SCREEN_H - 210,height:200,zIndex:80,touchAction:"none",cursor:"pointer",WebkitTapHighlightColor:"transparent"},
+onTuckDown:this._tuckDown=(e)=>{const x0=e.clientX,y0=e.clientY;let done=false;const fin=()=>{window.removeEventListener("pointermove",mv,true);window.removeEventListener("pointerup",up,true);window.removeEventListener("pointercancel",fin,true);};
+const mv=(ev)=>{if(done)return;const dx=ev.clientX - x0,dy=ev.clientY - y0;if(dx>12&&Math.abs(dy)<dx*1.5){done=true;fin();this.untuck();}};
+const up=(ev)=>{fin();if(!done&&Math.hypot(ev.clientX - x0,ev.clientY - y0)<10)this.untuck();};
+window.addEventListener("pointermove",mv,true);window.addEventListener("pointerup",up,true);window.addEventListener("pointercancel",fin,true);},
 dockLiftStyle:{position:"absolute",left:0,right:0,bottom:0,height:Math.max(34,bottomOffset+s.peek+14),zIndex:6,touchAction:"none",cursor:"pointer",WebkitTapHighlightColor:"transparent"},
 onDockLift:(e)=>{const y0=e.clientY,x0=e.clientX;let done=false;const fin=()=>{window.removeEventListener("pointermove",mv,true);window.removeEventListener("pointerup",up,true);window.removeEventListener("pointercancel",fin,true);};
 const mv=(ev)=>{if(done)return;if(y0 - ev.clientY>12&&Math.abs(ev.clientX - x0)<(y0 - ev.clientY)*1.5){done=true;fin();this.raiseDock();}};
@@ -2197,14 +2247,16 @@ idTitle:ttl,
 idSub:sub,
 // a scroll-edge scrim: nearly the screen colour down to the bar's bottom (98), so a white bubble or a bright photo under
 // the title and subtitle doesn't fight them, then gone by 120
-topFadeStyle:(()=>{const c=(a)=>"color-mix(in srgb, var(--bgSurfaceMain) "+a+"%, transparent)";
+topFadeStyle:(()=>{const c=(a)=>"color-mix(in srgb, var(--bgSurfaceMain) "+a+"%, transparent)",edgeOut=this.edgeAway();
 // eased: dense behind the status bar and the title, then a long ease-out tail (no visible edge), and the blur fades with it
 // ends at the bar's bottom (~100), above the first row of a list (Chats starts at 101), so it never dims a row at rest
 const MK="linear-gradient(180deg,#000 0px,#000 46px,rgba(0,0,0,.8) 64px,rgba(0,0,0,.5) 78px,rgba(0,0,0,.22) 89px,rgba(0,0,0,.06) 97px,transparent 102px)";
 return{position:"absolute",left:0,right:0,top:0,height:102,zIndex:zTop,pointerEvents:"none",
 background:"linear-gradient(180deg,"+c(92)+" 0px,"+c(86)+" 40px,"+c(76)+" 58px,"+c(62)+" 68px,"+c(44)+" 77px,"+c(27)+" 85px,"+c(14)+" 92px,"+c(5)+" 98px,"+c(0)+" 102px)",
-backdropFilter:"blur(8px)",WebkitBackdropFilter:"blur(8px)",WebkitMaskImage:MK,maskImage:MK};})(),
-idBarStyle:{position:"absolute",left:0,right:0,top:54,height:44,zIndex:zTop,display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,padding:"0 16px",boxSizing:"border-box"},
+backdropFilter:"blur(8px)",WebkitBackdropFilter:"blur(8px)",WebkitMaskImage:MK,maskImage:MK,opacity:edgeOut?0:1,transition:"opacity 320ms ease"};})(),
+// a full-screen product with its dock tucked into the edge (edgeAway): the bar goes up off the screen with it
+idBarStyle:{position:"absolute",left:0,right:0,top:54,height:44,zIndex:zTop,display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,padding:"0 16px",boxSizing:"border-box",
+transform:this.edgeAway()?"translateY(-112px)":"none",pointerEvents:this.edgeAway()?"none":"auto",transition:this.edgeAway()?"transform 460ms cubic-bezier(.5,0,.75,0)":"transform 520ms cubic-bezier(.2,.9,.3,1)"},
 stdGlassOn:true,stdBackGlass:Object.assign({},stdGlass,{borderRadius:BR}),
 // the open product's icon in a glass button before its title: the product's menu (Pin to the dock, favourites, Reload,
 // Share, About, Close). Its glass and glyph fade with the title swap themselves, not through a wrapper
@@ -2589,7 +2641,10 @@ this._bookZ=3;this.bookPose(15,689,0.98,0,0);this.bookDim(0);this.bookColor(0);t
 const cv=this.bookCoverRef.current;if(cv){cv.style.visibility="visible";cv.style.zIndex="3";}
 // the SPA takes the whole screen, its own bar at the bottom: the Docklet goes, with no first-hide tip. Not animated: it
 // leaves at 300 ms under the opaque backdrop (its quiet hide running with the lift cost 90-140 ms frames on the A26)
-B.dock=s.gate==="none"&&s.barRetract==="none"&&!this._hg&&!this._settle;
+// Dock → Mode → Collapses doesn't hide: the dock stays as its button (it closes to it if open) and Collectibles' menu
+// drops into its row, as when Collectibles opens from the dock (hiding it left the hidden dock's glow at the edge)
+B.dock=s.dockMode!=="mini"&&s.gate==="none"&&s.barRetract==="none"&&!this._hg&&!this._settle;
+if(s.dockMode==="mini"&&!s.dockMini)this.miniCollapse();
 (clearTimeout(this._ahT),this._ahT=0);
 // a hide tip still up from earlier flies off: the SPA takes the screen
 if(s.dockTipOpen&&!s.tipFly)this.tipAway(s.gate!=="none"?s.gate:s.leftHanded?"left":"right");
@@ -3346,6 +3401,13 @@ clearTimeout(this._fadeT);this._fadeT=setTimeout(()=>this.ss({appsFade:false,exp
 // Another Approach (Tweak): a product open as a sheet over the app (not Settings, which is the app's own screen)
 // an open chat has no dock at all (Tweak: Dock → No dock in a chat): neither the full dock nor the collapsed button;
 // its own composer takes the bottom and Back in the top bar leads out
+// Dock → Mode → Collapses, in a full-screen product (edgeDock: the game): the collapsed dock tucks into the left edge with a
+// sliver showing, and the ID bar goes with it (Tweak: Dock → Tuck in full-screen apps). A swipe in from that edge, or a
+// tap on the sliver, brings both back; 3 s without a touch and they go again
+edgeApp(){const s=this.state;if(s.dockMode!=="mini"||s.edgeDock===false||!s.appFg||!s.activeApp||s.screen==="controls")return false;const a=APPS.find((x)=>x.id===s.activeApp);return!!(a&&a.edgeDock);}
+edgeAway(){const s=this.state;return this.edgeApp()&&!!s.dockMini&&!!s.miniTuck&&!s.miniRecents;}
+tuckArm(ms){clearTimeout(this._tuckT);this._tuckT=setTimeout(()=>{this._tuckT=0;const s=this.state;if(this.edgeApp()&&s.dockMini&&!s.miniTuck&&!s.miniRecents&&!s.idMenu&&!s.idPop&&s.menuFor==null)this.ss({miniTuck:true});else if(this.edgeApp()&&s.dockMini&&!s.miniTuck)this.tuckArm(1000);},ms);}
+untuck(){this.haptic("light");this.ss({miniTuck:false});this.tuckArm(3000);}
 chatNoDock(){const s=this.state;return s.chatNoDock!==false&&this.chatVis()&&s.screen!=="controls"&&!s.expanded&&!s.inputMode&&!s.appsOpen&&!s.lqOpen;}
 aaProd(){const s=this.state;return!!s.aaOn&&!!s.appFg&&!!s.activeApp&&s.activeApp!=="settings"&&s.screen!=="controls";}
 // swipe down on its top bar, a tap on the grabber or Back: the product slides down into the mini player above the dock
@@ -3379,6 +3441,8 @@ const A=this.state.appData||{};
 const set=(p)=>this.appPatch(p);
 const K=(l,fn,o)=>this.key(l,fn,o);
 const id=def.id;
+// Game: a landscape screenshot, drawn by its own layer (gameShown)
+if(id==="game")return{big:"",sub:"",cols:1,cells:[]};
 if(id==="calc"){
 const cur=A.cur===undefined?"0":A.cur;
 const ev=(a,op,b)=>op==="+"?a+b:op==="−"?a - b:op==="×"?a*b:op==="÷"?(b?a / b:0):b;
@@ -3690,7 +3754,8 @@ std?null:{seg:this.seg("Pinned bar","tbPinMode",[["Per product","app"],["All","a
 this.state.dockMode==="mini"?{toggle:this.toggle("Context pill","ctxPill")}:null,
 this.state.dockMode==="mini"?{toggle:this.toggle("Product button","ctxBtn")}:null,
 {toggle:this.toggle("No dock in a chat","chatNoDock")},
-{note:this.state.dockMode==="mini"?"Context pill: what the open product has going on (News: the story you are reading; Gallery: an upload; Timer, Calc, Paint, Dice, BPM) sits above the dock and moves into its row when it closes. Product button: some products bring one button of their own that the top bar doesn't have (News: listen; Gallery: filter; Tally: count, without a pill); it stands to the right of the pill and goes into the row with it. Collapses: scroll or tap anywhere and the dock closes to one button on the left with the icon of where you are. Tap it to open the dock again. The dock doesn't hide in this mode (Hide gesture is off). Collapses is the default.":"Classic: the dock stays in place and hides by the Hide gesture settings."},{note:"No dock in a chat: an open chat has no dock at all, neither full nor collapsed; its composer takes the bottom and Back in the top bar leads out. On by default."}]],
+this.state.dockMode==="mini"?{toggle:this.toggle("Tuck in full-screen apps","edgeDock")}:null,
+{note:this.state.dockMode==="mini"?"Context pill: what the open product has going on (News: the story you are reading; Gallery: an upload; Timer, Calc, Paint, Dice, BPM) sits above the dock and moves into its row when it closes. Product button: some products bring one button of their own that the top bar doesn't have (News: listen; Gallery: filter; Tally: count, without a pill); it stands to the right of the pill and goes into the row with it. Collapses: scroll or tap anywhere and the dock closes to one button on the left with the icon of where you are. Tap it to open the dock again; a tap on the icon of where you are closes it again (that icon's menu is then a long press). The dock doesn't hide in this mode (Hide gesture is off). Collapses is the default.":"Classic: the dock stays in place and hides by the Hide gesture settings."},{note:"No dock in a chat: an open chat has no dock at all, neither full nor collapsed; its composer takes the bottom and Back in the top bar leads out. On by default."+(this.state.dockMode==="mini"?" Tuck in full-screen apps (Autumn Fortress): the collapsed dock goes into the left edge with a sliver showing, and the ID bar goes up with it; a swipe in from that edge brings them back, and they go again after 3 s without a touch.":"")}]],
 ["Size",rename([].concat(pick("Dock",["Width","Height","Corner radius","Bottom offset"]),pick("Tab items",["Inner padding"]),pick("Dock",["Expanded (tap the pill)"])),{"Bottom offset":"Distance from bottom","Inner padding":"Padding","Expanded (tap the pill)":"Show it expanded"})],
 ["Tabs",[].concat(rename(pick("Tab items",["Labels","Item overlap","Selection tint"]),{"Item overlap":"Spacing","Selection tint":"Selection strength"}),
 [{note:"Chats, Pocket, a pin slot and the hotseat. The hotseat holds the open product, or the last one you used that isn't in the dock; a tap on the highlighted icon opens its menu, and an empty hotseat opens the launcher. Pin a product by pressing and holding it in the launcher, or from its menu (a tap on its title)."}])],
@@ -3802,7 +3867,7 @@ const bar=dk&&dk.querySelector('path[stroke="url(#lqRimV)"]');
 if(ind&&sc&&bar){const r=bar.getBoundingClientRect(),S=sc.getBoundingClientRect(),a=r.width*r.height;
 const ix=Math.max(0,Math.min(r.right,S.right)- Math.max(r.left,S.left)),iy=Math.max(0,Math.min(r.bottom,S.bottom)- Math.max(r.top,S.top));
 // a dock sent away on purpose (an open chat, a product over the app) is not a hidden dock: no glow, also while it comes back
-const nowT=performance.now();if(this.chatNoDock()||this.aaProd())this._ndT=nowT;const quiet=this._ndT!=null&&nowT - this._ndT<700;
+const nowT=performance.now();if(this.chatNoDock()||this.aaProd()||this.edgeApp())this._ndT=nowT;const quiet=this._ndT!=null&&nowT - this._ndT<700;
 const p=a>0&&!quiet?Math.max(0,Math.min(1,1 - ix*iy / a)):0,v=p<0.01?"0":p>0.99?"1":p.toFixed(3);
 if(ind.style.opacity!==v){ind.style.transition="none";ind.style.opacity=v;}
 }}
@@ -4436,10 +4501,13 @@ appBoxStyle:shown?{position:"relative",width:28,height:28,display:"flex",alignIt
 appIconHref:shown?shown.icon:"",
 appSvgStyle:shown?{width:28,height:28,color:col,display:"block",transition:"color 280ms "+HC,animation:on?"iconPop 420ms cubic-bezier(.34,1.4,.64,1) backwards":"iconSettle 280ms "+HC+" backwards"}:null,
 appId:pinned?pinned.id:"",
-onDown:pinned?this.holdApp(pinned.id,true):null,
+onDown:pinned?this.holdApp(pinned.id,true):(on&&mm&&!s.dockMini?this.holdApp(switcher&&slotIcon?slotIcon.id:(["@chats","@pocket","@pin"][i]||"@chats"),false):null),
 onClick:(e)=>{
 if(this.dragged||this.held){this.held=false;return;}
 if(s.gate!=="none"||s.barRetract!=="none")return;
+// Dock → Mode → Collapses: a tap on the icon of where you are closes the open dock back to its button (that icon);
+// its menu moves to a long press (holdApp, as on a pinned app)
+if(on&&mm&&!s.dockMini&&!s.expanded&&!s.inputMode&&!s.appsOpen&&!s.lqOpen&&s.menuFor==null&&!s.dockMenu){if(e&&e.stopPropagation)e.stopPropagation();this.haptic("light");this.miniCollapse();return;}
 const anchor=()=>{const el=e&&e.currentTarget,host=el&&el.closest?el.closest("[data-screen]"):null;if(!el||!host)return null;
 const hr=host.getBoundingClientRect(),r=el.getBoundingClientRect(),sc=hr.width / 402||1;return{cx:(r.left+r.width / 2 - hr.left)/ sc,top:(r.top - hr.top)/ sc,bottom:(r.bottom - hr.top)/ sc};};
 if(hotMode){
@@ -4584,6 +4652,8 @@ isFav:false,
 svgStyle:{width:28,height:28,color:"var(--fgPrimary)",display:"block",transition:"color 280ms "+HC},
 labelStyle:{
 fontSize:11,fontWeight:600,lineHeight:"100%",textAlign:"center",whiteSpace:"nowrap",
+// a name longer than the cell ends in "…" (Autumn Fortress ran into Collectibles next to it)
+display:"block",maxWidth:"100%",overflow:"hidden",textOverflow:"ellipsis",
 color:on?"var(--fgPrimary)":"var(--fgSecondary)",position:"relative",
 },
 };
@@ -4878,6 +4948,9 @@ appSub:mini?mini.sub:"",
 appSubStyle:{fontSize:13,lineHeight:"18px",color:AT.accent?"color-mix(in oklab, "+AT.accent+" 45%, var(--fgSecondary))":"var(--fgSecondary)",flexShrink:0,marginTop:-8,textAlign:AT.align||"center",alignSelf:"stretch",fontFamily:AT.font===MONO?MONO:undefined,letterSpacing:AT.font===MONO?"0.02em":undefined},
 appGridStyle:mini?{display:"grid",gridTemplateColumns:"repeat("+mini.cols+", minmax(0,1fr))",gap:AT.r===999?10:8,flexShrink:0}:null,
 appCells:mini?mini.cells:[],
+// Game is played with the phone on its side: the screenshot turns a quarter clockwise and runs to the screen's edges
+// (it is the screen's shape, 1844 × 853); the ID bar and the dock keep their places and rules
+gameShown:!!miniDef&&miniDef.id==="game",
 shellApps:appsMode||!!s.appsFade||(!!s.warm&&!shellExpanded),
 appsWrapStyle:{
 flex:"0 0 auto",overflow:"hidden",clipPath:"inset(0 round "+Math.max(0,s.radius - s.pad)+"px)",touchAction:"none",paddingTop:appsMode?2:0,boxSizing:"content-box",
@@ -5276,7 +5349,7 @@ dockStyle:Object.assign({
 position:"absolute",left:dockLeft,top:SCREEN_H - s.bottom - MAXH,
 width:W,height:MAXH,pointerEvents:"none",zIndex:(this.chatVis()||s.chatClosing)?72:(shellExpanded&&s.inputMode?6:4),
 transformOrigin:parkMode?parkPivot+"px "+pivotY:(pivotRight?"calc(100% + 14px) "+pivotY:"-14px "+pivotY),
-transform:"translate("+(rot||(parkMode&&(s.gate!=="none"||s.dragTarget))?gateSlide:groupT+dragBar)+"px,"+(autoDown
+transform:"translate("+((rot||(parkMode&&(s.gate!=="none"||s.dragTarget))?gateSlide:groupT+dragBar)+(this.edgeAway()?-(dockLeft+barX+Math.round(s.barHeight*this.miniT().K)-9):0))+"px,"+(autoDown
 ?bottomOffset+shellH+28
 :(manualDown?bottomOffset+shellH - s.peek:0)-(bottomOffset - s.bottom))+"px) rotate("+rot+"deg)",
 willChange:"transform",
