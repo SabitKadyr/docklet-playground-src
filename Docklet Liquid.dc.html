@@ -487,7 +487,6 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 <sc-if value="{{ settingsOpen }}">
 <div style="{{ setDimStyle }}"></div>
 <div data-idscroll="1" style="{{ setViewStyle }}">
-<span style="font-size:34px;line-height:41px;font-weight:700;letter-spacing:0.4px;color:var(--fgPrimary);padding:0 1px">Settings</span>
 <div style="display:flex;flex-direction:column;gap:12px"><span style="padding:0 4px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--fgTertiary)">Appearance</span><div style="background:var(--bgSurfaceContainer);border-radius:16px;overflow:hidden;display:flex;flex-direction:column"><div onClick="{{ onSetTheme }}" style="cursor:pointer"><div style="min-height:52px;display:flex;flex-direction:row;align-items:center;padding:8px 16px;box-sizing:border-box;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block"><use href="#si-theme"></use></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Theme</span></div><div style="display:flex;align-items:center;gap:6px;flex-shrink:0"><span style="font-size:16px;line-height:24px;color:var(--fgSecondary)">{{ setTheme }}</span><svg viewBox="0 0 24 24" style="width:20px;height:20px;display:block;color:var(--fgSecondary);flex-shrink:0"><use href="#si-chev"></use></svg></div></div></div><div style="height:1px;background:var(--bgSurfaceNested);margin-left:58px"></div><div style="min-height:52px;display:flex;flex-direction:row;align-items:center;padding:8px 16px;box-sizing:border-box;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block"><use href="#si-labels"></use></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Tab bar labels</span></div><div onClick="{{ onSetLabels }}" style="{{ setSwitchStyle }}"><div style="{{ setKnobStyle }}"></div></div></div><div style="height:1px;background:var(--bgSurfaceNested);margin-left:58px"></div><div style="min-height:52px;display:flex;flex-direction:row;align-items:center;padding:8px 16px;box-sizing:border-box;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;display:block"><rect x="3" y="15" width="18" height="6" rx="3"/><path d="M12 3v8M8.5 7.5 12 11l3.5-3.5"/></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column;padding-right:12px"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Auto-hide Docklet</span><span style="font-size:13px;line-height:18px;color:var(--fgSecondary)">{{ setAutoHideSub }}</span></div><div data-keepdock="1" onClick="{{ onSetAutoHide }}" style="{{ setAhSwitchStyle }}"><div style="{{ setAhKnobStyle }}"></div></div></div></div></div>
 <div style="display:flex;flex-direction:column;gap:12px">
 <span style="padding:0 4px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--fgTertiary)">Security &amp; Privacy</span>
@@ -769,10 +768,10 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 </div>
 </sc-if>
 <sc-if value="{{ slideRestore }}">
-<div onPointerDown="{{ onSlideRestoreDown }}" style="{{ slideZoneStyle }}"><div style="{{ edgeMarkStyle }}"></div></div>
+<div data-edgestrip="1" onPointerDown="{{ onSlideRestoreDown }}" style="{{ slideZoneStyle }}"><div style="{{ edgeMarkStyle }}"></div></div>
 </sc-if>
 <sc-if value="{{ dockAway }}">
-<div onPointerDown="{{ onRestoreDown }}" style="{{ restoreZoneStyle }}"></div>
+<div data-edgestrip="1" onPointerDown="{{ onRestoreDown }}" style="{{ restoreZoneStyle }}"></div>
 </sc-if>
 <sc-if value="{{ gated }}">
 <div onPointerDown="{{ onBarDown }}" onClick="{{ onBarClick }}" style="{{ gateHandleStyle }}">
@@ -836,7 +835,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 </sc-for>
 </div>
 </sc-if>
-<div ref="{{ edgeIndRef }}" data-nopress="1" onPointerDown="{{ onRestoreDown }}" style="{{ edgeIndStyle }}"><div style="{{ edgeIndMark }}"></div><div data-hit="1" style="{{ edgeIndHit }}"></div></div>
+<div ref="{{ edgeIndRef }}" data-nopress="1" onPointerDown="{{ onRestoreDown }}" style="{{ edgeIndStyle }}"><div style="{{ edgeIndMark }}"></div><div data-hit="1" data-edgestrip="1" style="{{ edgeIndHit }}"></div></div>
 <sc-if value="{{ lqOn }}" hint-placeholder-val="{{ false }}"><div ref="{{ lqDimRef }}" style="{{ lqDimStyle }}"></div></sc-if>
 <div style="{{ lqLayerStyle }}">
 <div onClick="{{ lqClose }}" style="{{ lqCatchStyle }}"></div>
@@ -1172,7 +1171,7 @@ t1:{holdLockMs:400,holdLockPx:36,flickRestore:0.8,flickHide:0.8,eitherSide:true,
 const SCREEN_W=402,SCREEN_H=874,PILL_W=72;
 // Drawbridge in the hand turns only this share of its angle (it turns about the finger, so a full turn swings the far end
 // below the screen); the release spring completes the turn
-const GATE_HAND_TURN=0.5,GATE_LIFT=200,GATE_LIFT_OVER=40,GATE_BACK=40,GATE_PULL=56,GATE_PIVOT_HOLD=0.15,GATE_PIVOT_AT=270 / 382;
+const GATE_HAND_TURN=0.5,GATE_LIFT=200,GATE_LIFT_OVER=40,GATE_LIFT_HOLD=24,GATE_BACK=40,GATE_PULL=56,GATE_PIVOT_HOLD=0.15,GATE_PIVOT_AT=270 / 382;
 const PRESET_KEY="tabbar-playground-presets";
 const RECENTS=["mostwanted","oceanWave.77","web3 summit","remyxolog","polkadot wiki","alex.99","coin flip","staking","fred.11","hackathon","grunge","dice"];
 const KB_H=342;
@@ -1393,12 +1392,15 @@ else{sw.style.opacity="0";clearTimeout(sw._t);sw._t=setTimeout(()=>{if(sw.style.
 const right=this.state.gate==="right"||this.state.barRetract==="right"||(!this.state.leftHanded&&this.state.gate==="none"&&this.state.barRetract==="none");
 mk.style.transformOrigin=(right?"100%":"0%")+" 50%";mk.style.transition="scale 260ms cubic-bezier(.2,.9,.3,1.15)";mk.style.scale=on?"1.08":"";};
 if(typeof window!=="undefined"){// only a touch on the grab zone brightens the glow: anywhere else it promised a pull that never came
-window.addEventListener("pointerdown",(e)=>{const st=this.state,ind=this.edgeIndRef.current;if((st.gate!=="none"||st.barRetract!=="none")&&ind&&ind.contains(e.target)){this._glowOn=true;this._glowBoost(true);}},true);
-const off=()=>{if(this._glowOn&&!this._bp){this._glowOn=false;this._glowBoost(false);}};window.addEventListener("pointerup",off,true);window.addEventListener("pointercancel",off,true);}
+// a press on the glow does nothing, not even light it: it lights up only once the finger has moved 8 pt (the swipe that
+// pulls the dock out)
+window.addEventListener("pointerdown",(e)=>{const st=this.state,ind=this.edgeIndRef.current;if((st.gate!=="none"||st.barRetract!=="none")&&ind&&ind.contains(e.target))this._glowArm={x:e.clientX,y:e.clientY};},true);
+window.addEventListener("pointermove",(e)=>{const A=this._glowArm;if(!A)return;const k=this.state.scale||1;if(Math.hypot(e.clientX - A.x,e.clientY - A.y)/ k<8)return;this._glowArm=null;this._glowOn=true;this._glowBoost(true);},true);
+const off=()=>{this._glowArm=null;if(this._glowOn&&!this._bp){this._glowOn=false;this._glowBoost(false);}};window.addEventListener("pointerup",off,true);window.addEventListener("pointercancel",off,true);}
 // The scaled screen is about 0.7 px narrower than the window (it fits the height), and an edge swipe often starts in
 // that sliver, outside every element of the screen. On the hidden dock's glow, hand such a touch to the glow itself.
 if(typeof window!=="undefined")window.addEventListener("pointerdown",(e)=>{if(!this.edgeGutter(e))return;
-const hit=this.edgeIndRef.current.querySelector("[data-hit]");this._glowOn=true;this._glowBoost(true);
+const hit=this.edgeIndRef.current.querySelector("[data-hit]");this._glowArm={x:e.clientX,y:e.clientY};
 this.startRestore()({clientX:e.clientX,clientY:e.clientY,pointerId:e.pointerId,pointerType:e.pointerType,button:e.button,isPrimary:e.isPrimary,timeStamp:e.timeStamp,target:hit,currentTarget:hit,preventDefault(){},stopPropagation(){}});},true);
 // a tap Chrome delivers without a click: seen on the phone right after a fast swipe opened the launcher (pointerdown and
 // pointerup on ••• and no click, so the first tap did nothing). If no click follows a still, short tap on a dock tab or
@@ -2046,7 +2048,8 @@ const nw=tallOn&&s.tbIndC!==false,gW=nw?26:GP_W,tc=ind==="c1"?"one":ind==="c2"?"
 // Standard's geometry: back 44, buttons 44 four apart, the indicator 44, 16 from the edges. Titles always sit at the left
 const BS=s.tbBtnSz||40,BR=BS / 2;
 // no back chevron in a product (it leaves by system Back or the dock); a chat, Cash, Settings and a product's inner page keep theirs
-const stdBack=std&&!tweak&&(pushed||!!isSettings),appBtn=std&&spa&&!tweak&&this.isPin2(s),stdL=16+(stdBack?BS:0)+(appBtn?BS+(stdBack?8:0):0),stdR=16+(cm?BS:64)+inBar.reduce((w)=>w+BS+4,0)+(tweak?120:0);
+// Settings is a tab of its own, not a pushed page: no back button there in any mode (the dock leads out)
+const stdBack=std&&!tweak&&pushed,appBtn=std&&spa&&!tweak&&this.isPin2(s),stdL=16+(stdBack?BS:0)+(appBtn?BS+(stdBack?8:0):0),stdR=16+(cm?BS:64)+inBar.reduce((w)=>w+BS+4,0)+(tweak?120:0);
 // no centred titles: every product starts its title at the left, next to the product button (TB_STD's "c"/"l" is ignored)
 const stdC=false,stdSym=Math.max(stdL,stdR)+8,stdCW=SCREEN_W - 2*stdSym,stdLR=stdCW>=72?[stdSym,stdSym]:[stdL+8,stdR+8];
 this._aaSpa=!!s.aaOn&&spa&&!tweak&&miniDef.id!=="settings";
@@ -2601,12 +2604,17 @@ const hit=stack.find((el)=>getComputedStyle(el).cursor==="pointer"||el.onclick);
 if(hit)hit.click();
 }
 startSlideRestore(){
-return(e)=>{
-const tap=()=>{window.removeEventListener("pointerup",tap);if(!this.dragged&&!this._hg&&!this._caught&&!this._settle&&this.state.barRetract!=="none")this.hideSettle("slide",this.state.barRetract,1,0,0);};
-window.addEventListener("pointerup",tap);
-return this.startDrag("bar")(e);
-};
+return(e)=>{this.edgeTapThrough(e);return this.startDrag("bar")(e);};
 }
+// the strip at the frame that catches the swipe bringing a hidden dock back is no wall: a still, short tap on it goes on
+// to whatever is under it (a chat row, a time, the new chat +), as if the strip weren't there
+edgeTapThrough(e){const x0=e.clientX,y0=e.clientY,t0=Date.now();let moved=false;
+const mv=(ev)=>{if(Math.hypot(ev.clientX - x0,ev.clientY - y0)>8)moved=true;};
+const fin=()=>{window.removeEventListener("pointermove",mv,true);window.removeEventListener("pointerup",up,true);window.removeEventListener("pointercancel",fin,true);};
+const up=(ev)=>{fin();if(moved||this.dragged||this._hg||Date.now()- t0>600||Math.hypot(ev.clientX - x0,ev.clientY - y0)>8)return;
+const dk=this.dockRef.current,t=document.elementsFromPoint(ev.clientX,ev.clientY).find((el)=>!(el.closest&&el.closest("[data-edgestrip]"))&&!(dk&&dk.contains(el)));
+if(t)setTimeout(()=>t.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,clientX:ev.clientX,clientY:ev.clientY,view:window})),0);};
+window.addEventListener("pointermove",mv,true);window.addEventListener("pointerup",up,true);window.addEventListener("pointercancel",fin,true);}
 pivotHold(H,T,F,p,sg){
 // Edge cue "pivot": the drawbridge pivot holds still at first and the finger turns the dock about it (that follows the
 // finger up and down; a turn cannot follow it straight towards the pivot); the nearer the finger gets to the edge, the
@@ -3014,7 +3022,9 @@ if(cue==="pull"){const q=Math.max(0,Math.min(1,p)),e=q*q*(3 - 2*q),room=Math.max
 if(cue!=="free"){// the ceiling is the top of the edge glow (the hidden dock's length above its row): up to there the dock follows the
 // finger 1:1, so it can be carried up into the glow; past it a soft resistance grows with the distance. It counts the
 // finger's own rise: the turn itself lifts the dock's middle, and counting that pressed a turned dock down
-const gg=this._gateGeom,glowTop=gg.py -(gg.pxR - gg.pxL - 14),lift=T.F0.y - F.y,cap=Math.max(0,T.F0.y - glowTop);if(lift>cap)oy+=give(lift - cap,GATE_LIFT_OVER);
+// The dock is never torn off its row: lifted, it meets the resistance from the first pixel and never rises more than
+// about GATE_LIFT_HOLD (it used to follow the finger 1:1 up to the top of the edge glow and fly about the screen)
+const lift=T.F0.y - F.y;if(lift>0)oy+=give(lift,GATE_LIFT_HOLD);
 if(sg>0){const back=T.P.x+B.L -(Math.min(...pts.map((q)=>q.x))+ox);if(back>0)ox+=give(back,GATE_BACK);}
 else{const back=Math.max(...pts.map((q)=>q.x))+ox -(T.P.x+B.R);if(back>0)ox -=give(back,GATE_BACK);}}
 // the floor last, so nothing above pushes the dock through it
@@ -3171,8 +3181,8 @@ window.addEventListener("pointermove",cancel);
 };
 }
 startRestore(){
-// only a drag brings the dock back from the glow (R2): a tap on it does nothing
-return(e)=>this.startDrag("bar")(e);
+// only a drag brings the dock back from the glow (R2): a tap on it goes through to what's under it
+return(e)=>{if(e&&e.target&&e.target.closest&&e.target.closest("[data-edgestrip]"))this.edgeTapThrough(e);return this.startDrag("bar")(e);};
 }
 notchPath(w,h){
 const k=h / 61.805,cx=w / 2;
@@ -5275,11 +5285,13 @@ slideRestore:!gateMode&&s.barRetract!=="none",
 onSlideRestoreDown:this.startSlideRestore(),
 slideZoneStyle:Object.assign({
 position:"absolute",zIndex:this.chatVis()?73:7,touchAction:"none",cursor:"grab",
-width:s.anchored===false||s.slidePeek===false?Math.min(SCREEN_W,W+40):s.peek+44,bottom:Math.max(0,bottomOffset - 22),height:s.barHeight+44,
-},s.anchored===false||s.slidePeek===false?{left:Math.max(0,dockLeft - 20),zIndex:this.chatVis()?73:3}:(s.barRetract==="right"?{right:0}:{left:0}),(()=>{this._slideGeom={hiddenX:retractT(s.barRetract,0,W),hL:retractT("left",0,W),hR:retractT("right",0,W),y:-(bottomOffset - s.bottom)};return{};})()),
-restoreZoneStyle:{position:"absolute",left:0,right:0,bottom:0,height:this.chatVis()?130:220,zIndex:this.chatVis()?73:3,touchAction:"none"},
+width:10,bottom:Math.max(0,bottomOffset - 22),height:s.barHeight+44,
+},s.barRetract==="right"?{right:0}:{left:0},(()=>{this._slideGeom={hiddenX:retractT(s.barRetract,0,W),hL:retractT("left",0,W),hR:retractT("right",0,W),y:-(bottomOffset - s.bottom)};return{};})()),
+// a hidden dock comes back only by a swipe in from the frame: its catch zones (Slide, a free dock, the pivot handle)
+// are a 10 pt strip at the edge, never a patch of the screen over the content
+restoreZoneStyle:Object.assign({position:"absolute",width:10,bottom:0,height:this.chatVis()?130:220,zIndex:this.chatVis()?73:3,touchAction:"none"},s.gate==="left"?{left:0}:{right:0}),
 gateHandleStyle:{
-position:"absolute",bottom:bottomOffset+s.barHeight / 2 - 28,width:56,height:56,zIndex:this.chatVis()?72:3,
+position:"absolute",bottom:bottomOffset+s.barHeight / 2 - 28,width:56,height:56,zIndex:this.chatVis()?72:3,pointerEvents:"none",
 left:pivotSide==="right"?"auto":Math.max(0,dockLeft - 42),right:pivotSide==="right"?Math.max(0,SCREEN_W - dockLeft - W - 42):"auto",
 display:"flex",alignItems:"center",justifyContent:"center",
 cursor:"grab",touchAction:"none",
