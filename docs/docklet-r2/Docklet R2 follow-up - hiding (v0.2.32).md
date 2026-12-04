@@ -7,8 +7,6 @@ After review, the hidden Docklet got stricter in three ways:
 - only a swipe in from the very edge of the phone brings it back;
 - the edge doesn't take taps away from the screen any more.
 
-In full-screen sideways products, the product's top bar now hides together with the Docklet.
-
 The screenshots come from the prototype, Docklet Liquid v0.2.32 ([APK](https://github.com/SabitKadyr/docklet-playground-src/releases/tag/liquid-v0.2.32)), in the Classic Docklet with the Drawbridge hide and the Berlin Night theme. The finger is drawn as a grey circle. The pink strip in one screenshot was added to show the catch area; it isn't in the product.
 
 ## What changed
@@ -20,7 +18,6 @@ The screenshots come from the prototype, Docklet Liquid v0.2.32 ([APK](https://g
 | **Tap on the glow** | Brings the Docklet back | Does nothing to the Docklet. The tap goes to whatever is under it |
 | **Content under the edge** | Blocked: the end of a chat row or a button near the edge couldn't be tapped | Tappable. Only the 10 pt strip catches touches, and a still tap goes through it |
 | **The glow on touch** | Brightens and shimmers as soon as you touch it | Stays as it is until your finger has moved 8 pt, then brightens |
-| **Sideways full-screen product (a game)** | The product's top bar stayed when the Docklet hid | The top bar hides with the Docklet and comes back with it |
 
 ## Gestures at a glance (updated rows)
 
@@ -91,18 +88,6 @@ flowchart LR
 - **Back still works.** On a tab, the Back key brings it back, and so does a Back swipe from that edge outside the strip. Inside a product, Back belongs to the product (see the brief's open questions). A Back swipe from the other edge is a plain Back and leaves it hidden.
 - **Tapping the glow no longer brings it back.** This is the main change for anyone used to R2.
 
-## Full-screen sideways products
-
-<table><tr>
-<td><img src="img/27-game-shown.png" width="220"><br><sub>A sideways game with the Docklet and the top bar shown</sub></td>
-<td><img src="img/28-game-hidden.png" width="220"><br><sub>Docklet hidden: the top bar goes with it, only the game's own controls stay</sub></td>
-</tr></table>
-
-- In a product that runs sideways and full screen (a game in the prototype), hiding the Docklet also hides the **top bar**: the product's name and the connection status.
-- They come back together when the Docklet comes back.
-- The product's own controls stay: in the game, the speed, the pause, the wave counter, the tower slots and the play button.
-- The same catch strip and tap-through rules apply.
-
 ## Unchanged
 
 - The swipe right to hide, and "past halfway or a flick" to decide.
@@ -123,7 +108,6 @@ flowchart LR
 | Lift while hiding | Elastic resistance from the first point, approaching 24 pt |
 | Away from the edge | Resists from the start (unchanged) |
 | Android Back gesture | Off only over the 10 × 200 pt strip while hidden (before: over the whole glow). While the Docklet is shown, unchanged |
-| Sideways full-screen product | The product's top bar hides and returns with the Docklet, using the same motion |
 
 The strip takes the touch first. If it turns out to be a tap, the app hands it to whatever is under it. If it is a pull, the strip keeps the touch and the Docklet follows the finger. This way the edge never blocks the screen, and the Docklet can still be reached with one swipe.
 
@@ -131,4 +115,3 @@ The strip takes the touch first. If it turns out to be a tap, the app hands it t
 
 - **A 10 pt strip on phones with curved edges or thick cases.** It may be hard to start a swipe that close to the frame. It needs a check on real devices; 12 to 16 pt may be the safer value.
 - **Discoverability.** With the glow no longer tappable, the only hint is the glow itself and the first-time auto-hide tip. The tip's text should say "swipe in from the edge", not "tap".
-- **Top bar in sideways products.** While it is hidden, the product's name and the connection status are off screen. Is that fine for the whole session, or should a bad connection bring the bar (or just the status) back on its own?
