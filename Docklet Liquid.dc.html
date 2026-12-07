@@ -49,11 +49,17 @@
 /* the ID bar's title lies along the left edge about its left end, moved 24 pt off the edge (it blurs over, it doesn't
    turn); the status indicator turns about its own centre, like the icons */
 [data-ti="l"] { transform-origin: 0 50%; }
-:root[data-turn="on"] [data-ti="l"] { translate: 28px -16px; }
+:root[data-turn="on"] [data-ti="l"] { translate: var(--tiX, 28px -16px); }
+/* the product's icon before the title lies along the edge with it, as one line: the icon at the top where the title's
+   end was, the title after it (--iaX / --tiX are set when the game turns, from the icon's size and the gap). The press
+   pill under both turns about its left end the same way */
+:root[data-turn="on"] [data-idapp] { rotate: 90deg; translate: var(--iaX, 8px 4px); }
+:root[data-turn="on"] [data-idbar] > [data-lqglass] { rotate: 90deg; translate: 28px -16px; transform-origin: 0 50%; }
 /* the title's tap area: past the plate to the bar's height (upright; a title with a subtitle fills it already), and a wide strip along the edge when it lies
    on its side in Autumn Fortress; there the bar's empty row (and the row the title came from) lets taps through to the
    game, only its buttons still take them */
 /* the network indicator takes a tap 8 past its edge on every side */
+[data-ctxbtn]::after { content: ""; position: absolute; inset: -8px; }
 [data-stathit] { position: absolute; inset: -8px; z-index: -1; }
 [data-idhit] { position: absolute; inset: -9px 0; }
 [data-ti="l"]:has([data-idsub]) > [data-idhit] { inset: 0; }
@@ -202,7 +208,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 </style>
 </helmet>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ai-game" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9a4.5 4.5 0 0 1 4.4 5.4l-.9 4.3a2.3 2.3 0 0 1-3.9 1.1L14.2 16H9.8l-1.9 1.8A2.3 2.3 0 0 1 4 16.7l-.9-4.3A4.5 4.5 0 0 1 7.5 7z"></path><path d="M8 10.2v3M6.5 11.7h3"></path></g><circle cx="15.6" cy="10.6" r="1" fill="currentColor"></circle><circle cx="17.4" cy="12.6" r="1" fill="currentColor"></circle></symbol><symbol id="ai-collect" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 4h9.6l3.7 4.6L12 20 3.5 8.6z"></path><path d="M3.5 8.6h17M9.4 8.6 12 20l2.6-11.4M9.4 8.6 12 4l2.6 4.6"></path></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ai-playrev" viewBox="0 0 24 24"><path transform="translate(24 0) scale(-1 1)" d="M8 5.6v12.8c0 .9 1 1.4 1.7.9l9.4-6.4c.7-.5.7-1.4 0-1.9L9.7 4.7C9 4.2 8 4.7 8 5.6z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></symbol><symbol id="ai-game" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9a4.5 4.5 0 0 1 4.4 5.4l-.9 4.3a2.3 2.3 0 0 1-3.9 1.1L14.2 16H9.8l-1.9 1.8A2.3 2.3 0 0 1 4 16.7l-.9-4.3A4.5 4.5 0 0 1 7.5 7z"></path><path d="M8 10.2v3M6.5 11.7h3"></path></g><circle cx="15.6" cy="10.6" r="1" fill="currentColor"></circle><circle cx="17.4" cy="12.6" r="1" fill="currentColor"></circle></symbol><symbol id="ai-collect" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 4h9.6l3.7 4.6L12 20 3.5 8.6z"></path><path d="M3.5 8.6h17M9.4 8.6 12 20l2.6-11.4M9.4 8.6 12 4l2.6 4.6"></path></g></symbol></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ai-news" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="15" rx="2.5"></rect><path d="M8 9h8M8 12.5h8M8 16h5"></path></g></symbol><symbol id="ai-gallery" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="15" rx="2.5"></rect><path d="M4.5 16.5l4.5-4.5 4 4 2.5-2.5 4 4"></path></g><circle cx="15.5" cy="9" r="1.6" fill="currentColor"></circle></symbol></svg>
 <div style="{{ shellStyle }}">
 <div onClick="{{ onTogglePanel }}" style="{{ fabStyle }}">{{ panelLabel }}</div>
@@ -1121,6 +1127,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 </sc-if>
 
 <sc-if value="{{ miniIconShown }}"><div style="{{ miniIconStyle }}"><svg data-ti="1" viewBox="0 0 24 24" style="width:28px;height:28px;display:block"><use href="{{ miniIconHref }}"></use></svg></div></sc-if>
+<sc-if value="{{ miniPlayShown }}"><div style="{{ miniIconStyle }}"><svg data-ti="1" viewBox="0 0 24 24" style="width:28px;height:28px;display:block"><path transform="translate(24 0) scale(-1 1)" d="M8 5.6v12.8c0 .9 1 1.4 1.7.9l9.4-6.4c.7-.5.7-1.4 0-1.9L9.7 4.7C9 4.2 8 4.7 8 5.6z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></div></sc-if>
 <sc-if value="{{ miniHitShown }}"><div data-minihit="1" onPointerDown="{{ onMiniDown }}" onClick="{{ onMiniTap }}" style="{{ miniHitStyle }}"></div></sc-if>
 <div style="display:contents"><sc-for list="{{ miniRecentItems }}" as="r" hint-placeholder-count="3"><div data-minirecent="1" data-nopress="1" onClick="{{ r.onTap }}" style="{{ r.style }}"><div style="{{ r.iconBox }}"><svg data-ti="1" viewBox="0 0 24 24" style="width:24px;height:24px;display:block"><use href="{{ r.icon }}"></use></svg></div><span style="{{ r.nameStyle }}">{{ r.name }}</span></div></sc-for></div>
 <sc-if value="{{ ctxShown }}"><div data-ctxpill="1" onClick="{{ onCtxTap }}" style="{{ ctxStyle }}"><div data-lqglass="dock" data-ctxglass="1" style="{{ ctxGlassStyle }}"></div><div style="{{ ctxArtStyle }}"><div style="{{ ctxArtGlyph }}"></div></div><div style="{{ ctxTextStyle }}"><span style="{{ ctxTitleStyle }}">{{ ctxTitle }}</span><span style="{{ ctxSubStyle }}">{{ ctxSub }}</span></div><div onClick="{{ onCtxAct }}" style="{{ ctxActStyle }}"><div style="{{ ctxActIcon }}"></div></div></div></sc-if>
@@ -1217,7 +1224,7 @@ barWidth:382,barHeight:62,radius:32,itemGap:-8,pad:4,bottom:27,pillGap:8,
 pillMode:"center",barAlign:"center",labels:true,selection:"pill",selOp:0.14,
 shape:"rounded",pillSide:"right",iconOffset:12,splitGap:8,expanded:false,complement:true,pillHue:38,pillSat:0,pillLum:46,iconHue:50,iconSat:0,iconLum:92,iconLink:false,iconSatOffset:0,
 barRetract:"none",pillRetract:"none",hidden:false,autoHide:false,peek:10,gate:"none",lastGate:"left",mode:"gate",anchored:true,leftHanded:false,gatePeek:false,slidePeek:true,hiddenMark:"glow",
-netPeople:"ok",netHub:"ok",netBulletin:"ok",netStore:"ok",netScene:"healthy",netLive:false,vouchers:50,vFiles:18,vTx:9,vScene:null,idInd:"c4",isOk:"dots",aaOn:false,dockMode:"mini",ctxPill:true,ctxBtn:true,chatNoDock:true,edgeDock:true,miniSide:"left",dockAutoHide:true,dockDown:false,dockUp:false,tbVar:"std",tbBtnSz:40,tbEdge:false,tbBtns:2,tbPinMode:"app",tbCert:true,tbIndC:true,
+netPeople:"ok",netHub:"ok",netBulletin:"ok",netStore:"ok",netScene:"healthy",netLive:false,vouchers:50,vFiles:18,vTx:9,vScene:null,idInd:"c4",isOk:"dots",aaOn:false,dockMode:"mini",ctxPill:true,ctxBtn:true,chatNoDock:true,edgeDock:true,miniSide:"right",dockAutoHide:true,dockDown:false,dockUp:false,tbVar:"std",tbBtnSz:40,tbEdge:false,tbBtns:2,tbPinMode:"app",tbCert:true,tbIndC:true,
 };
 // the three allowances behind the newer indicators: state key, name, the ticker's short name, allowance. Messages is
 // the old single allowance, so the first three indicators keep reading it alone
@@ -1588,7 +1595,7 @@ else{this.driveGlass();setTimeout(()=>{if(tr)tr.style.transition="";if(rv)rv.sty
 appPress(e,withLong){const bar=e&&e.currentTarget&&e.currentTarget.closest?e.currentTarget.closest("[data-idbar]"):null;
 const btn=bar&&bar.querySelector("[data-idapp]"),plate=bar&&bar.querySelector("[data-idlogo] > div");
 if(btn&&plate){const k=bar.getBoundingClientRect().width / 402||1,b=btn.getBoundingClientRect(),pr=plate.getBoundingClientRect();
-this.ss({idPress:true,idPressW:Math.max(b.width / k,Math.round((pr.right - b.left)/ k+8))});}
+const tn=document.documentElement.dataset.turn==="on";this.ss({idPress:true,idPressW:Math.max((tn?b.height:b.width)/ k,Math.round(((tn?pr.bottom - b.top:pr.right - b.left))/ k+8))});}
 else this.ss({idPress:true});
 if(withLong)return;const x0=e.clientX,y0=e.clientY;
 const end=()=>{if(this.state.idPress)this.ss({idPress:false});window.removeEventListener("pointermove",mv,true);window.removeEventListener("pointerup",end,true);window.removeEventListener("pointercancel",end,true);};
@@ -1702,10 +1709,18 @@ if(k!==this._tabCk){this._tabCk=k;this._tabC=cs;if(st.dockMini)this.forceUpdate(
 if(gOn!==!!this._gTurn){this._gTurn=gOn;clearTimeout(this._gTurnT);if(!gOn&&(st.gPlay||st.gTap))setTimeout(()=>this.ss({gPlay:false,gTap:0,gPress:false}),500);const cur=rt.dataset.turn;
 // in: with the logo's turn (36 to 60 % of the 2.4 s splash); out: at once, when the game closes
 // the ID bar's title doesn't turn: it blurs out quickly and blurs in already lying along the edge, 24 pt off it and 16 up, nearer the status bar (TI_X)
-const SEL="[data-tc], [data-tg], [data-ti]:not([data-ti='l'])",TI_X="28px -16px",
-ttl=(dir)=>{const A={rotate:"0deg",translate:"0px 0"},B={rotate:"90deg",translate:TI_X},f=dir>0?[A,B]:[B,A];const tl=document.querySelector("[data-ti='l']");
-return tl?tl.animate([Object.assign({opacity:1,filter:"blur(0px)"},f[0]),Object.assign({opacity:0,filter:"blur(10px)",offset:0.38,easing:"steps(1,end)"},f[0]),Object.assign({opacity:0,filter:"blur(10px)",offset:0.46},f[1]),Object.assign({opacity:1,filter:"blur(0px)"},f[1])],{duration:440,easing:"linear",fill:"both"}):null;},
-play=(k,ms,dir)=>{(this._gAnims||[]).forEach((a)=>a.cancel());this._gAnims=[...document.querySelectorAll(SEL)].map((el)=>el.animate(k,{duration:ms,easing:"cubic-bezier(.65,0,.3,1)",fill:"both"}));const t=ttl(dir);if(t)this._gAnims.push(t);};
+// with the product's icon before it, the icon goes where the title's end was and the title follows it down the edge:
+// turning the pair about the icon's left end is the same as each turning about its own pivot and moving (measured
+// upright, on the way in)
+const SEL="[data-tc], [data-tg], [data-ti]:not([data-ti='l'])",
+tiV=()=>{if(this._tiV&&cur==="on")return this._tiV;const tl=document.querySelector("[data-ti='l']"),ia=document.querySelector("[data-idapp]"),sc=document.querySelector("[data-screen]");
+let v={ti:"28px -16px",ia:"8px 4px"};if(tl&&ia&&sc){const k=sc.getBoundingClientRect().width / 402||1,a=ia.getBoundingClientRect(),d=Math.round((tl.getBoundingClientRect().left - a.left)/ k),w=Math.round(a.width / k);
+v={ti:(28 - d)+"px "+(-16+d)+"px",ia:(28 - w / 2)+"px "+(-16+w / 2)+"px"};}this._tiV=v;rt.style.setProperty("--tiX",v.ti);rt.style.setProperty("--iaX",v.ia);return v;},
+swap=(el,B,dir)=>{const A={rotate:"0deg",translate:"0px 0px"},f=dir>0?[A,B]:[B,A];
+return el.animate([Object.assign({opacity:1,filter:"blur(0px)"},f[0]),Object.assign({opacity:0,filter:"blur(10px)",offset:0.38,easing:"steps(1,end)"},f[0]),Object.assign({opacity:0,filter:"blur(10px)",offset:0.46},f[1]),Object.assign({opacity:1,filter:"blur(0px)"},f[1])],{duration:440,easing:"linear",fill:"both"});},
+ttl=(dir)=>{const v=tiV(),tl=document.querySelector("[data-ti='l']"),ia=document.querySelector("[data-idapp]");
+return[tl?swap(tl,{rotate:"90deg",translate:v.ti},dir):null,ia?swap(ia,{rotate:"90deg",translate:v.ia},dir):null].filter(Boolean);},
+play=(k,ms,dir)=>{(this._gAnims||[]).forEach((a)=>a.cancel());this._gAnims=[...document.querySelectorAll(SEL)].map((el)=>el.animate(k,{duration:ms,easing:"cubic-bezier(.65,0,.3,1)",fill:"both"}));this._gAnims.push(...ttl(dir));};
 if(gOn)this._gTurnT=setTimeout(()=>{play([{rotate:"0deg"},{rotate:"90deg"}],576,1);this._gTurnT=setTimeout(()=>{rt.dataset.turn="on";(this._gAnims||[]).forEach((a)=>a.cancel());this._gAnims=null;},600);},864);
 else{if(cur==="on"||this._gAnims)play([{rotate:"90deg"},{rotate:"0deg"}],480,-1);delete rt.dataset.turn;this._gTurnT=setTimeout(()=>{(this._gAnims||[]).forEach((a)=>a.cancel());this._gAnims=null;},520);}}}
 {const ea=this.edgeApp();
@@ -2049,7 +2064,7 @@ const nw=tallOn&&s.tbIndC!==false,gW=nw?26:GP_W,tc=ind==="c1"?"one":ind==="c2"?"
 const BS=s.tbBtnSz||40,BR=BS / 2;
 // no back chevron in a product (it leaves by system Back or the dock); a chat, Cash, Settings and a product's inner page keep theirs
 // Settings is a tab of its own, not a pushed page: no back button there in any mode (the dock leads out)
-const stdBack=std&&!tweak&&pushed,appBtn=std&&spa&&!tweak&&this.isPin2(s),stdL=16+(stdBack?BS:0)+(appBtn?BS+(stdBack?8:0):0),stdR=16+(cm?BS:64)+inBar.reduce((w)=>w+BS+4,0)+(tweak?120:0);
+const stdBack=std&&!tweak&&pushed,appBtn=std&&spa&&!tweak,stdL=16+(stdBack?BS:0)+(appBtn?BS+(stdBack?8:0):0),stdR=16+(cm?BS:64)+inBar.reduce((w)=>w+BS+4,0)+(tweak?120:0);
 // no centred titles: every product starts its title at the left, next to the product button (TB_STD's "c"/"l" is ignored)
 const stdC=false,stdSym=Math.max(stdL,stdR)+8,stdCW=SCREEN_W - 2*stdSym,stdLR=stdCW>=72?[stdSym,stdSym]:[stdL+8,stdR+8];
 this._aaSpa=!!s.aaOn&&spa&&!tweak&&miniDef.id!=="settings";
@@ -2274,14 +2289,14 @@ const moveT=nm?"transform "+M.W+"ms cubic-bezier(.3,1,.3,1) "+(ni?60:0)+"ms, opa
 // in the row: the right end of the dock, centred on its height, as big as the dock's button
 const rT=s.barAlign==="left"?SCREEN_W - 12 - s.barWidth:s.barAlign==="right"?12:(SCREEN_W - s.barWidth)/ 2,bT=s.bottom+(s.barHeight - D)/ 2,
 lT=s.barAlign==="left"?12:s.barAlign==="right"?SCREEN_W - 12 - s.barWidth:(SCREEN_W - s.barWidth)/ 2,ncR=this.miniR(),
-// right-handed (Collapses to → Right) the button is mirrored: it stands at the left and drops into the dock's left end
-dx=ncR?(lT+D / 2)-(27+22):(SCREEN_W - rT - D / 2)-(SCREEN_W - 27 - 22),dy=(SCREEN_H - bT - D / 2)-(SCREEN_H - 34 - 22),sc=D / 44;
+// Collapses to → Right: the button stays where it is, up over the dock's button, and doesn't drop into the row
+dx=(SCREEN_W - rT - D / 2)-(SCREEN_W - 27 - 22),dy=(SCREEN_H - bT - D / 2)-(SCREEN_H - 34 - 22),sc=D / 44;
 // up: the same column, its bottom edge where the round button's was (15 pt above the dock)
 const upY=-lift+22 - D / 2;
 this._ncScale=nm?sc:1;
 return{
-newChatStyle:{position:"absolute",zIndex:4,...(ncR?{left:27}:{right:27}),bottom:34+(s.aaOn&&s.activeApp&&s.activeApp!=="settings"&&!s.appFg?66:0),width:44,height:44,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",boxSizing:"border-box",
-transform:nm?"translate("+dx.toFixed(1)+"px,"+(ni?dy:upY).toFixed(1)+"px) scale("+(away?sc*0.8:sc).toFixed(3)+")":"translateY("+(down?0:-lift)+"px)"+(away?" scale(0.8)":""),pointerEvents:away?"none":"auto",transition:moveT},
+newChatStyle:{position:"absolute",zIndex:4,right:27,bottom:34+(s.aaOn&&s.activeApp&&s.activeApp!=="settings"&&!s.appFg?66:0),width:44,height:44,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",boxSizing:"border-box",
+transform:nm?"translate("+dx.toFixed(1)+"px,"+(ni&&!ncR?dy:upY).toFixed(1)+"px) scale("+(away?sc*0.8:sc).toFixed(3)+")":"translateY("+(down?0:-lift)+"px)"+(away?" scale(0.8)":""),pointerEvents:away?"none":"auto",transition:moveT},
 newChatGlassStyle:Object.assign({position:"absolute",inset:0,borderRadius:"50%",pointerEvents:"none",
 background:"color-mix(in srgb, var(--bgSurfaceContainer) 60%, transparent)",backdropFilter:"blur(12px) saturate(160%)",WebkitBackdropFilter:"blur(12px) saturate(160%)",
 boxShadow:"inset 0 0 0 1px var(--strokeGlass), 0 8px 24px #0000001f"},fade(!nm,0,0)),
@@ -2669,14 +2684,15 @@ this._gTheme=null;this.guestSync(true);if(this._book)this.bookFlat(true);
 // move the product dock, so it goes straight into the row (it was left above the Docklet, over the content)
 if(this.state.dockMode==="mini"&&this.state.dockMini)this.guestMini(true,true);
 }
-// Collapses: the product's own dock (and what floats over it) drops into the Docklet's row with the Docklet: right of
-// the collapsed button, centred on the row, narrowed to the row's width; back above the Docklet when it opens
+// Collapses: the product's own dock (and what floats over it) drops into the Docklet's row with the Docklet: beside
+// the collapsed button (right of it, or left of it when collapsing to the right), centred on the row, narrowed to the row's width; back above the Docklet when it opens
 guestMini(mi,now){const G=this._gw;if(!G)return;const pd=G.d.querySelector(".dock"),L=this.guestLift();if(!pd||!L)return;
 const s=this.state,M=this.miniT(),pr=EASINGS[s.easing]||EASINGS[{spring:"iosBounce",expo:"fluent",linear:"smooth"}[s.easing]]||EASINGS.smooth,cv=pr.c,ms=this.navMs(M.W),dl=this.navMs(mi?M.ctxD:0);
 const MD=s.barHeight,MB=Math.round(MD*M.K),dockL=s.barAlign==="left"?12:s.barAlign==="right"?SCREEN_W - 12 - s.barWidth:(SCREEN_W - s.barWidth)/ 2;
 // its own centring is a transform (translateX(-50%)), so this moves it by the separate translate and scale properties
 if(this._gC0==null){const r=pd.getBoundingClientRect(),fx=parseFloat(pd.style.translate)||0;this._gC0=r.left+r.width / 2 - fx;}
-const x0=dockL+MB+8,x1=dockL+s.barWidth,w=pd.offsetWidth||1,h=pd.offsetHeight||54,k=Math.min(1,(x1 - x0)/ w,MB / h);
+// Collapses to → Right: the button is at the row's right end, so the product dock goes left of it
+const rt=this.miniR(),x0=rt?dockL:dockL+MB+8,x1=rt?dockL+s.barWidth - MB - 8:dockL+s.barWidth,w=pd.offsetWidth||1,h=pd.offsetHeight||54,k=Math.min(1,(x1 - x0)/ w,MB / h);
 // the scale applies before its own transform, so that transform's shift (tx) shrinks with it: allow for that
 const tm=(G.w.getComputedStyle(pd).transform||"").match(/matrix\(([^)]+)\)/),tx=tm?parseFloat(tm[1].split(",")[4])||0:0;
 const y=mi?-(L -(8+MD / 2+h / 2)):-L,dx=mi?(x0+x1)/ 2 - this._gC0+tx*(1 - k):0,tr=now?"none":"translate "+ms+"ms "+cv+" "+dl+"ms, scale "+ms+"ms "+cv+" "+dl+"ms";
@@ -3441,6 +3457,8 @@ transition:"opacity "+dur+"ms ease "+d+"ms, transform "+dur+"ms cubic-bezier(.3,
 // and grows to the row's height. A tap on it: placeholder; its button does the one thing it offers
 // the product's own button for the dock's row (some products have one): above the open dock it stands to the right of
 // the context pill (or alone), and drops into the row with it when the dock closes
+// with the dock collapsing to the right, the button stays up where it was, over the dock's button, and only the pill
+// drops into the row, keeping its width (the room the button left)
 ctxBtnFor(id,s){s=s||this.state;if(s.ctxBtn===false)return null;
 const B={news:{a:"listen",i:"./assets/idbar/play.svg",l:"Listen"},gallery:{a:"filter",i:"./assets/idbar/filter.svg",l:"Filter"},tally:{a:"count",i:"./assets/idbar/plus.svg",l:"Count"}},b=B[id];
 if(!b)return null;
@@ -3472,15 +3490,15 @@ fade={opacity:away?0:1,transition:"opacity 220ms ease",animation:"ctxFade"+fl+" 
 mask=(n)=>({background:"var(--fgPrimary)",WebkitMask:"url("+CI[n]+") center / contain no-repeat",mask:"url("+CI[n]+") center / contain no-repeat"});
 const rise="ctxRise"+fl+" "+M.W+"ms cubic-bezier(.3,1,.3,1) "+inD+"ms backwards",dropY=mi?"translateY("+(GAP+H0+(G.MD - G.MB)/ 2)+"px)":"translateY(0px)";
 return{ctxShown:!!c0,ctxBtnShown:!!b,
-ctxBtnStyle:b?{position:"absolute",right:G.W -(G.barX+G.barW)+(rt&&mi?G.MB+8:0),top:G.barTop - GAP - H0,width:H0,height:H0,borderRadius:"50%",boxSizing:"border-box",display:"flex",alignItems:"center",justifyContent:"center",
-transform:dropY,pointerEvents:away?"none":"auto",cursor:"pointer",transition:"transform "+PT+"ms"+ez+(mi?M.ctxD:0)+"ms, right "+PW+"ms"+ez+(mi?110:60)+"ms",animation:rise}:{display:"none"},
+ctxBtnStyle:b?{position:"absolute",right:G.W -(G.barX+G.barW),top:G.barTop - GAP - H0,width:H0,height:H0,borderRadius:"50%",boxSizing:"border-box",display:"flex",alignItems:"center",justifyContent:"center",
+transform:rt?"translateY(0px)":dropY,pointerEvents:away?"none":"auto",cursor:"pointer",transition:"transform "+PT+"ms"+ez+(mi?M.ctxD:0)+"ms, right "+PW+"ms"+ez+(mi?110:60)+"ms",animation:rise}:{display:"none"},
 ctxBtnGlass:Object.assign({position:"absolute",inset:0,borderRadius:"50%",boxSizing:"border-box",pointerEvents:"none",borderStyle:"solid",borderColor:"var(--strokeGlass)",borderWidth:"0.5px",
 background:"radial-gradient(169.988px 61.872px at 50% 0%, #91919133, #2b2b2b33)",backdropFilter:"blur(10px) saturate(150%)",WebkitBackdropFilter:"blur(10px) saturate(150%)",
 boxShadow:"inset 0 1px 0.5px -0.5px rgba(255,255,255,0.45), inset 0 -1px 0.5px -0.5px rgba(255,255,255,0.22)"},fade),
 ctxBtnIcon:b?Object.assign({position:"relative",width:Math.round(H0*0.46),height:Math.round(H0*0.46)},fade,{background:"var(--fgPrimary)",WebkitMask:"url("+b.i+") center / contain no-repeat",mask:"url("+b.i+") center / contain no-repeat"}):{},
 onCtxBtn:(e)=>{if(e&&e.stopPropagation)e.stopPropagation();this.haptic("light");if(b)this.toast(b.l+" · "+app.name+" action");},
 ctxTitle:c.t,ctxSub:c.u,ctxArtHref:app.icon,
-ctxStyle:{position:"absolute",...(rt?{left:G.barX}:{right:G.W -(G.barX+G.barW)+BW}),top:G.barTop - GAP - H0,width:mi?G.barW - G.MB - 8 - BW:G.barW - BW,height:H0,borderRadius:H0 / 2,boxSizing:"border-box",
+ctxStyle:{position:"absolute",...(rt?{left:G.barX}:{right:G.W -(G.barX+G.barW)+BW}),top:G.barTop - GAP - H0,width:mi?G.barW - G.MB - 8 -(rt?0:BW):G.barW - BW,height:H0,borderRadius:H0 / 2,boxSizing:"border-box",
 transform:mi?"translateY("+(GAP+H0+(G.MD - G.MB)/ 2)+"px)":"translateY(0px)",
 display:"flex",alignItems:"center",gap:10,padding:"0 5px 0 7px",pointerEvents:away?"none":"auto",cursor:"pointer",transition:tr,
 animation:"ctxRise"+fl+" "+M.W+"ms cubic-bezier(.3,1,.3,1) "+inD+"ms backwards"},
@@ -4747,15 +4765,17 @@ const on=ctx?false:(activeAppDef&&s.appFg
 // Figma "New Tabbar Colors": every icon fg/primary, selected or not (dimmed only behind an open card)
 const col=(s.expanded||s.inputMode)?"var(--fgSecondary)":"var(--fgPrimary)";
 const shown=pinned||slotIcon;
+// the highlighted slot, as the collapsed dock's button (Chats, Pocket or a product): the play triangle the other way round
+const mc=on&&s.dockMode==="mini"&&!!s.dockMini;
 return{
 label:shown?shown.name:emptySlot?"Apps":t.label,labelShown:s.labels&&s.labelWhere!=="launcher"&&!!(shown?shown.name:emptySlot?"Apps":t.label),
-icon:shown?null:emptySlot?"#ic-apps":ctx?"#ic-ellipsis":(switcher&&s.appsIcon==="lines"?"#ic-lines":switcher&&s.appsIcon==="grid"?"#ic-apps":t.icon),viewBox:emptySlot?"0 0 24 24":ctx?"0 0 20 20":t.viewBox,iconSize:t.iconSize,
-appIcon:!!shown,
+icon:shown||mc?null:emptySlot?"#ic-apps":ctx?"#ic-ellipsis":(switcher&&s.appsIcon==="lines"?"#ic-lines":switcher&&s.appsIcon==="grid"?"#ic-apps":t.icon),viewBox:emptySlot?"0 0 24 24":ctx?"0 0 20 20":t.viewBox,iconSize:t.iconSize,
+appIcon:!!shown||mc,
 appInitial:shown?shown.initial:"",
 appFav:false,
-appBoxStyle:shown?{position:"relative",width:28,height:28,display:"flex",alignItems:"center",justifyContent:"center"}:null,
-appIconHref:shown?shown.icon:"",
-appSvgStyle:shown?{width:28,height:28,color:col,display:"block",transition:"color 280ms "+HC,animation:on?"iconPop 420ms cubic-bezier(.34,1.4,.64,1) backwards":"iconSettle 280ms "+HC+" backwards"}:null,
+appBoxStyle:shown||mc?{position:"relative",width:28,height:28,display:"flex",alignItems:"center",justifyContent:"center"}:null,
+appIconHref:mc?"#ai-playrev":shown?shown.icon:"",
+appSvgStyle:shown||mc?{width:28,height:28,color:col,display:"block",transition:"color 280ms "+HC,animation:on?"iconPop 420ms cubic-bezier(.34,1.4,.64,1) backwards":"iconSettle 280ms "+HC+" backwards"}:null,
 appId:pinned?pinned.id:"",
 onDown:pinned?this.holdApp(pinned.id,true):(on&&mm&&!s.dockMini?this.holdApp(switcher&&slotIcon?slotIcon.id:(["@chats","@pocket","@pin"][i]||"@chats"),false):null),
 onClick:(e)=>{
@@ -5733,15 +5753,16 @@ borderStyle:"solid",borderColor:"var(--strokeGlass)",borderWidth:"0.5px",boxShad
 opacity:mi?1:0,transition:mi?"opacity 120ms ease "+Math.round(M.wD+M.W*(1 - Math.pow(1 -(barW -(barW / 2 - 40))/(barW - MB),1 / 3)))+"ms":"opacity 60ms ease 0ms"},
 };})(),
 // where you are has no tab (a product open from the top bar, not pinned): its icon appears in the button instead
-miniIconShown:mm&&!anyOn&&!!miniDef,miniIconHref:miniDef?miniDef.icon:"",
+// in a product the collapsed button shows the play triangle turned the other way instead of the product's icon
+miniIconShown:false,miniPlayShown:mm&&!anyOn&&!!miniDef,miniIconHref:miniDef?miniDef.icon:"",
 miniIconStyle:{position:"absolute",left:mCx - 14,top:barTop+MD / 2 - 14,width:28,height:28,color:"var(--fgPrimary)",pointerEvents:"none",
 opacity:mi?1:0,transform:mi?"scale("+M.K+")":"scale(0.4)",transition:"opacity "+M.selF+"ms ease "+(mi?M.selInD:0)+"ms, transform "+M.selF+"ms cubic-bezier(.3,1,.3,1) "+(mi?M.selInD:0)+"ms"},
 miniHitShown:mi,
 miniHitStyle:{position:"absolute",left:mX - 8,top:barTop+(MD - MB)/ 2 - 8,width:MB+16,height:MB+16,borderRadius:"50%",pointerEvents:this.edgeAway()?"none":"auto",cursor:"pointer",touchAction:"none"},
-// a swipe up on the collapsed button opens the last three products above it; a tap opens the dock (or, with the
-// recents up, just puts them away)
+// a tap on the collapsed button opens the dock; a swipe up on it does nothing (it used to open the recent products;
+// that is gone) and is not taken for a tap
 onMiniDown:(e)=>{if(!e||(e.pointerType==="mouse"&&e.button!==0))return;const y0=e.clientY,x0=e.clientX,sc=(this.state.scale||1);this._miniSw=false;
-const mv=(ev)=>{const dy=(ev.clientY - y0)/ sc,dx=(ev.clientX - x0)/ sc;if(!this._miniSw&&dy< -10&&Math.abs(dy)>Math.abs(dx)){this._miniSw=true;this.haptic("medium");this.ss({miniRecents:true});fin();}};
+const mv=(ev)=>{const dy=(ev.clientY - y0)/ sc,dx=(ev.clientX - x0)/ sc;if(!this._miniSw&&dy< -10&&Math.abs(dy)>Math.abs(dx)){this._miniSw=true;fin();}};
 const fin=()=>{window.removeEventListener("pointermove",mv,true);window.removeEventListener("pointerup",fin,true);window.removeEventListener("pointercancel",fin,true);};
 window.addEventListener("pointermove",mv,true);window.addEventListener("pointerup",fin,true);window.addEventListener("pointercancel",fin,true);},
 onMiniTap:(e)=>{if(e&&e.stopPropagation)e.stopPropagation();if(this._miniSw){this._miniSw=false;return;}this.haptic("light");if(this.state.miniRecents){this.ss({miniRecents:false});return;}this.ss({dockMini:false});},
