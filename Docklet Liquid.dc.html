@@ -46,20 +46,38 @@
    the splash logo (a launcher cell turns whole, so its name goes with its icon) and turn back when the game closes (componentDidUpdate plays both with element.animate, since many
    icons carry an inline animation that a CSS one would lose to). The rotate property adds to their own transform */
 :root[data-turn="on"] :is([data-tc], [data-tg], [data-ti]) { rotate: 90deg; }
+/* except the collapsed Docklet's play-back arrow: it points the way the dock opens, and on its side the dock opens
+   down the phone's long edge (right to left in portrait), so unturned it points down for someone holding it sideways */
+:root[data-turn="on"] :is([data-tg], svg[data-ti]):has(use:is([href="#ai-playrev"], [href="#ai-dchev"])) { rotate: 0deg; }
 /* the ID bar's title lies along the left edge about its left end, moved 24 pt off the edge (it blurs over, it doesn't
    turn); the status indicator turns about its own centre, like the icons */
 [data-ti="l"] { transform-origin: 0 50%; }
-:root[data-turn="on"] [data-ti="l"] { translate: var(--tiX, 28px -16px); }
+:root[data-turn="on"] [data-ti="l"] { translate: var(--tiX, 34px -16px); }
 /* the product's icon before the title lies along the edge with it, as one line: the icon at the top where the title's
    end was, the title after it (--iaX / --tiX are set when the game turns, from the icon's size and the gap). The press
    pill under both turns about its left end the same way */
-:root[data-turn="on"] [data-idapp] { rotate: 90deg; translate: var(--iaX, 8px 4px); }
-:root[data-turn="on"] [data-idbar] > [data-lqglass] { rotate: 90deg; translate: 28px -16px; transform-origin: 0 50%; }
+:root[data-turn="on"] [data-idapp] { rotate: 90deg; translate: var(--iaX, 14px 4px); }
+:root[data-turn="on"] [data-idbar] > [data-lqglass] { rotate: 90deg; translate: 34px -16px; transform-origin: 0 50%; }
 /* the title's tap area: past the plate to the bar's height (upright; a title with a subtitle fills it already), and a wide strip along the edge when it lies
    on its side in Autumn Fortress; there the bar's empty row (and the row the title came from) lets taps through to the
    game, only its buttons still take them */
 /* the network indicator takes a tap 8 past its edge on every side */
 [data-ctxbtn]::after { content: ""; position: absolute; inset: -8px; }
+/* Liquid glass on every button (the ID bar's, the title pill, new chat, the context pill and button, the chat composer):
+   the dock's rim light, brightest at the top left and bottom right corners and faint along the sides (lqRimV) */
+[data-lqbtn]:not([data-lqbtn="0"])::after { content: ""; position: absolute; inset: -0.5px; border-radius: inherit; padding: 1.2px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,.22) 12%, rgba(255,255,255,.05) 34%, rgba(255,255,255,.04) 62%, rgba(255,255,255,.2) 86%, rgba(255,255,255,.45) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+[data-glass="tokens"] [data-lqbtn]::after { display: none; }
+/* One press for the floating controls (glass buttons and pills): the button's glass swells 3 pt all round and lights a
+   little, and it stays so while the menu or popover it opened is up (data-gopen). Nothing on the button changes its
+   opacity: an opacity under 1 on the wrapper makes it the glass's backdrop root and the blur goes for the press */
+[style*="cursor: pointer"] > [data-lqbtn="1"]:not([data-idring]) { transition: all 260ms ease, inset 340ms cubic-bezier(.3,1.25,.5,1), filter 180ms ease !important; }
+[data-gpress="1"] > [data-lqbtn="1"]:not([data-idring]), [data-gopen="1"] > [data-lqbtn="1"]:not([data-idring]) { inset: -3px !important; filter: brightness(1.2) !important;
+  /* every glass button is a circle or a pill: grown 3 a side, a radius given in px (the status button's 20) would leave
+     it a rounded square, so it stays fully round */
+  border-radius: 9999px !important; }
+@media (prefers-reduced-motion: reduce) { [data-gpress="1"] > [data-lqbtn="1"]:not([data-idring]), [data-gopen="1"] > [data-lqbtn="1"]:not([data-idring]) { inset: 0 !important; } }
 [data-stathit] { position: absolute; inset: -8px; z-index: -1; }
 [data-idhit] { position: absolute; inset: -9px 0; }
 [data-ti="l"]:has([data-idsub]) > [data-idhit] { inset: 0; }
@@ -88,22 +106,20 @@ body { touch-action: none; }
    when the card body takes over, and clip-path does not clip a blur in Android WebView, so forcing it on leaked blur */
 /* A theme switch is instant: no colour transitions start from it (WebView kept stale theme colours on them) */
 [data-theming] *, [data-theming] *::before, [data-theming] *::after { transition: none !important; }
-/* Dock glass (Figma "New Tabbar Colors"): bg/surface/container at 50 %, no grey gradient, in every theme. Covers the dock,
-   the Pill at rest, the collapsed row (button, new chat, context pill, recents) and the top bar buttons */
-[data-glass="liquid"] [data-lqglass="dock"]:not([style*="backdrop-filter: none"]) { background-color: color-mix(in srgb, var(--bgSurfaceContainer) 50%, transparent) !important; background-image: none !important; }
-[data-glass="liquid"] [data-lqglass="card"][data-lqrest="1"]:not([style*="backdrop-filter: none"]) { background-color: color-mix(in srgb, var(--bgSurfaceContainer) 50%, transparent) !important; background-image: none !important; }
-[data-glass="liquid"] [data-lqglass="card"]:not([data-lqrest="1"]):not([style*="backdrop-filter: none"]) { background-color: var(--matCenter) !important; }
+/* One glass for everything on the screen (Liquid): the dock, the Pill, the collapsed row, the launcher and the search card,
+   the ID bar's buttons and title pill, new chat, the context pill and button, the chat composer. The same tint
+   (bg/surface/container at 50 %), the same blur and saturation, no inner shadows, no outline of their own: the edge is the
+   one rim light below (the dock's lqRimV gradient, the buttons' ::after) */
+[data-glass="liquid"] [data-lqglass]:not([style*="backdrop-filter: none"]) { background-color: color-mix(in srgb, var(--bgSurfaceContainer) 50%, transparent) !important; background-image: none !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important; backdrop-filter: blur(18px) saturate(1.6) !important; box-shadow: none !important; border-color: transparent !important; }
 /* Liquid on the light themes: drop the Night grey tint and dark inner shadows, frost with white instead */
 [data-glass="liquid"]:not([data-theme="berlinNight"]) [data-lqglass]:not([style*="backdrop-filter: none"]) { background-image: none !important; box-shadow: inset 0 0.5px 0 #FFFFFFB3 !important; }
 [data-screen] path[stroke="#000"] { opacity: 0 !important; }
-/* One outline token for the dock, the Pill, the launcher and the search card, in every theme and both glasses: strokeGlass
-   (new; its value is bgSurfaceContainerInverted at 12 %). Themes change only its value */
-[data-screen] path[stroke="url(#lqRimV)"], [data-screen] path[stroke="url(#lqCardRim)"], [data-screen] path[stroke="url(#lqNotch)"] { stroke: var(--strokeGlass) !important; }
+/* the outline: in Liquid the rim light (the dock's gradients as drawn, the buttons' ::after the same gradient), in Tokens
+   the flat strokeGlass outline (its rules below) */
 /* Glass: Tokens = the native tab bar below iOS 26 (DSGlassBackgroundView): bgSurfaceContainer at 70 % over a blur,
    a strokeGlass outline, no white rim, lens or specular. Liquid = the prototype's own glass, untouched */
 [data-glass="tokens"] [data-lqglass]:not([style*="backdrop-filter: none"]) { background: color-mix(in srgb, var(--bgSurfaceContainer) 70%, transparent) !important; -webkit-backdrop-filter: blur(20px) saturate(1.2) !important; backdrop-filter: blur(20px) saturate(1.2) !important; }
-/* the context pill sits over the product's own content (a white photo, a bright article): a denser tint and a stronger blur than the dock, so its second line stays readable */
-[data-glass] [data-lqglass="dock"][data-ctxglass]:not([style*="backdrop-filter: none"]) { background-color: color-mix(in srgb, var(--bgSurfaceContainer) 74%, transparent) !important; -webkit-backdrop-filter: blur(22px) saturate(1.4) !important; backdrop-filter: blur(22px) saturate(1.4) !important; }
 [data-glass="tokens"] path[stroke="url(#lqRimV)"] { stroke: var(--strokeGlass) !important; stroke-width: 1.6px !important; }
 [data-glass="tokens"] path[stroke="url(#lqCardRim)"] { stroke: var(--strokeGlass) !important; stroke-width: 0.8px !important; }
 [data-glass="tokens"] path[stroke="url(#lqNotch)"], [data-glass="tokens"] path[fill="url(#lqLens)"], [data-glass="tokens"] path[stroke="#000"], [data-glass="tokens"] path[stroke="#fff"] { opacity: 0 !important; }
@@ -153,6 +169,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 0% { opacity: 0; filter: blur(5px); transform: translateY(5px); }
 100% { opacity: 1; filter: blur(0); transform: none; }
 }
+@keyframes sigScan { 0%, 100% { opacity: 0.25; } 35% { opacity: 1; } }
 @keyframes idPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 @keyframes bookShimmer { from { transform: translateX(-230px); } to { transform: translateX(330px); } }
 @keyframes aaSheetIn { 0% { transform: translateY(100%); } 100% { transform: none; } }
@@ -164,6 +181,9 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 0% { opacity: 0; transform: scale(0.84) translateY(6px); }
 100% { opacity: 1; transform: scale(1) translateY(0); }
 }
+@keyframes menuOut { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(0.84) translateY(6px); } }
+@keyframes menuDimIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes menuDimOut { 0% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes hsNudge {
 0%, 100% { transform: translateY(3px); opacity: 0.45; }
 50% { transform: translateY(-3px); opacity: 1; }
@@ -199,17 +219,140 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 @keyframes ctxFadeA { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ctxFadeB { from { opacity: 0; } to { opacity: 1; } }
 @keyframes selIn { 0% { opacity: 0.35; transform: scale(0.84, 0.8); } 60% { opacity: 1; transform: scale(1.03, 1.04); } 100% { opacity: 1; transform: none; } }
+@keyframes idDetIn { from { opacity: 0; transform: translateY(-6px); } }
 @keyframes iconPop { 0% { transform: scale(0.88); } 55% { transform: scale(1.1); } 100% { transform: none; } }
 @keyframes iconSettle { 0% { transform: scale(0.94); } 100% { transform: none; } }
 @keyframes camSpin { to { transform: rotate(360deg); } }
 @keyframes camPopA { 0% { opacity: 0; transform: scale(0.92); } 100% { opacity: 1; transform: none; } }
 @keyframes camPopB { 0% { opacity: 0; transform: scale(0.92); } 100% { opacity: 1; transform: none; } }
 @keyframes caretBlink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+/* Reduce Motion: menus, popovers and tips only fade (no scaling, no sliding, no blur) */
+@media (prefers-reduced-motion: reduce) {
+@keyframes menuPop { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes menuOut { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes tipIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes softIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+}
+/* Dock icons answer a tap with a motion of their own (as tab bar symbols do): Chats pops, Pocket's cards slide out of the
+   wallet, Pin's plus turns, the launcher's tiles open out, a product's icon hops. The parts of an icon move by these
+   inherited properties, which reach into the <use> copy of its symbol */
+@property --fxA { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --fxB { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --fxC { syntax: "<number>"; inherits: true; initial-value: 0; }
+[data-dockrow] svg { overflow: visible; }
+[data-fx="chats"] { transform-origin: 22% 88%; animation: fxChats 480ms cubic-bezier(.3,.7,.4,1) both !important; }
+@keyframes fxChats { 0% { scale: 1; rotate: 0deg; } 20% { scale: .84 .88; rotate: 0deg; } 48% { scale: 1.12 1.08; rotate: -6deg; } 72% { scale: .97; rotate: 2deg; } 100% { scale: 1; rotate: 0deg; } }
+[data-fx="wallet"] { animation: fxWallet 620ms ease-in-out both !important; }
+@keyframes fxWallet { 0% { --fxA: 0; --fxB: 0; --fxC: 0; } 18% { --fxA: 0; --fxB: 0; --fxC: 1; } 40% { --fxA: .7; --fxB: 1; --fxC: -.35; } 56% { --fxA: 1.15; --fxB: .85; --fxC: .1; } 78% { --fxA: -.12; --fxB: -.1; --fxC: 0; } 100% { --fxA: 0; --fxB: 0; --fxC: 0; } }
+[data-fx="pin"] { animation: fxPin 560ms cubic-bezier(.3,.7,.4,1) both !important; }
+@keyframes fxPin { 0% { --fxA: 0; --fxB: 0; --fxC: 0; } 25% { --fxA: 1; --fxC: .6; } 55% { --fxA: -.25; --fxC: 1; } 80% { --fxA: .05; --fxB: 1; --fxC: 0; } 100% { --fxA: 0; --fxB: 1; --fxC: 0; } }
+[data-fx="apps"] { animation: fxApps 560ms cubic-bezier(.3,.7,.4,1) both !important; }
+@keyframes fxApps { 0% { --fxA: 0; } 32% { --fxA: 1; } 58% { --fxA: -.3; } 80% { --fxA: .08; } 100% { --fxA: 0; } }
+[data-fx="dots"] { animation: fxDots 520ms ease-in-out both !important; }
+@keyframes fxDots { 0% { --fxA: 0; --fxB: 0; --fxC: 0; } 20% { --fxA: 1; } 40% { --fxA: 0; --fxB: 1; } 60% { --fxB: 0; --fxC: 1; } 80%, 100% { --fxA: 0; --fxB: 0; --fxC: 0; } }
+[data-fx="app"] { transform-origin: 50% 100%; animation: fxHop 600ms linear both !important; }
+@keyframes fxHop { 0% { translate: 0 0; scale: 1; animation-timing-function: cubic-bezier(.2,.6,.4,1); } 12% { translate: 0 1px; scale: 1.06 .92; animation-timing-function: cubic-bezier(.2,.7,.4,1); } 42% { translate: 0 -8px; scale: .97 1.04; animation-timing-function: cubic-bezier(.6,0,.8,.4); } 68% { translate: 0 0; scale: 1.05 .94; animation-timing-function: cubic-bezier(.2,.7,.4,1); } 84% { translate: 0 -2px; scale: 1; animation-timing-function: cubic-bezier(.6,0,.8,.4); } 100% { translate: 0 0; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { [data-fx] { animation: none !important; } }
+/* the collapsed button's glyph knocks into the wall the dock folded toward: it rides with the window, and almost at
+   once (60 ms in) it runs on ahead inside the button to its edge, squashes flat against it (from the side
+   that hits: the triangle's flat back at 67 % of its box, its point at 18 %), and springs back out to the centre */
+[data-fold="bumpR"] > :first-child { transform-origin: 67% 50%; animation: fxBumpR 420ms linear 60ms both !important; }
+[data-fold="bumpL"] > :first-child { transform-origin: 18% 50%; animation: fxBumpL 420ms linear 60ms both !important; }
+[data-fold^="bump"] svg { animation: none !important; }
+/* two moves: it speeds into the wall (x = 20 u²) and squashes flat against it (to 0.58 wide); then it unsquashes as it
+   eases back to the centre (cubic ease-out) and stops there, no overshoot, no wobble */
+@keyframes fxBumpR {
+ 0% { translate: 0.00px 0; scale: 1.000 1.000; }
+ 2.5% { translate: 0.11px 0; scale: 1.000 1.000; }
+ 5% { translate: 0.43px 0; scale: 1.000 1.000; }
+ 7.5% { translate: 0.97px 0; scale: 1.000 1.000; }
+ 10% { translate: 1.73px 0; scale: 1.000 1.000; }
+ 12.5% { translate: 2.70px 0; scale: 1.000 1.000; }
+ 15% { translate: 3.89px 0; scale: 1.000 1.000; }
+ 17.5% { translate: 5.30px 0; scale: 1.000 1.000; }
+ 20% { translate: 6.92px 0; scale: 1.000 1.000; }
+ 22.5% { translate: 8.76px 0; scale: 1.000 1.000; }
+ 25% { translate: 10.81px 0; scale: 1.000 1.000; }
+ 27.5% { translate: 13.08px 0; scale: 1.000 1.000; }
+ 30% { translate: 15.57px 0; scale: 1.000 1.000; }
+ 32.5% { translate: 18.27px 0; scale: 1.000 1.000; }
+ 35% { translate: 20.00px 0; scale: 0.945 1.017; }
+ 37.5% { translate: 20.00px 0; scale: 0.814 1.057; }
+ 40% { translate: 20.00px 0; scale: 0.703 1.092; }
+ 42.5% { translate: 20.00px 0; scale: 0.623 1.117; }
+ 45% { translate: 20.00px 0; scale: 0.584 1.129; }
+ 47.5% { translate: 18.38px 0; scale: 0.636 1.113; }
+ 50% { translate: 15.88px 0; scale: 0.717 1.088; }
+ 52.5% { translate: 13.61px 0; scale: 0.785 1.066; }
+ 55% { translate: 11.57px 0; scale: 0.842 1.049; }
+ 57.5% { translate: 9.75px 0; scale: 0.887 1.035; }
+ 60% { translate: 8.13px 0; scale: 0.923 1.024; }
+ 62.5% { translate: 6.70px 0; scale: 0.950 1.015; }
+ 65% { translate: 5.45px 0; scale: 0.970 1.009; }
+ 67.5% { translate: 4.36px 0; scale: 0.984 1.005; }
+ 70% { translate: 3.43px 0; scale: 0.993 1.002; }
+ 72.5% { translate: 2.64px 0; scale: 0.997 1.001; }
+ 75% { translate: 1.98px 0; scale: 1.000 1.000; }
+ 77.5% { translate: 1.45px 0; scale: 1.000 1.000; }
+ 80% { translate: 1.02px 0; scale: 1.000 1.000; }
+ 82.5% { translate: 0.68px 0; scale: 1.000 1.000; }
+ 85% { translate: 0.43px 0; scale: 1.000 1.000; }
+ 87.5% { translate: 0.25px 0; scale: 1.000 1.000; }
+ 90% { translate: 0.13px 0; scale: 1.000 1.000; }
+ 92.5% { translate: 0.05px 0; scale: 1.000 1.000; }
+ 95% { translate: 0.02px 0; scale: 1.000 1.000; }
+ 97.5% { translate: 0.00px 0; scale: 1.000 1.000; }
+ 100% { translate: 0.00px 0; scale: 1.000 1.000; }
+}
+@keyframes fxBumpL {
+ 0% { translate: -0.00px 0; scale: 1.000 1.000; }
+ 2.5% { translate: -0.11px 0; scale: 1.000 1.000; }
+ 5% { translate: -0.43px 0; scale: 1.000 1.000; }
+ 7.5% { translate: -0.97px 0; scale: 1.000 1.000; }
+ 10% { translate: -1.73px 0; scale: 1.000 1.000; }
+ 12.5% { translate: -2.70px 0; scale: 1.000 1.000; }
+ 15% { translate: -3.89px 0; scale: 1.000 1.000; }
+ 17.5% { translate: -5.30px 0; scale: 1.000 1.000; }
+ 20% { translate: -6.92px 0; scale: 1.000 1.000; }
+ 22.5% { translate: -8.76px 0; scale: 1.000 1.000; }
+ 25% { translate: -10.81px 0; scale: 1.000 1.000; }
+ 27.5% { translate: -13.08px 0; scale: 1.000 1.000; }
+ 30% { translate: -15.57px 0; scale: 1.000 1.000; }
+ 32.5% { translate: -18.27px 0; scale: 1.000 1.000; }
+ 35% { translate: -20.00px 0; scale: 0.945 1.017; }
+ 37.5% { translate: -20.00px 0; scale: 0.814 1.057; }
+ 40% { translate: -20.00px 0; scale: 0.703 1.092; }
+ 42.5% { translate: -20.00px 0; scale: 0.623 1.117; }
+ 45% { translate: -20.00px 0; scale: 0.584 1.129; }
+ 47.5% { translate: -18.38px 0; scale: 0.636 1.113; }
+ 50% { translate: -15.88px 0; scale: 0.717 1.088; }
+ 52.5% { translate: -13.61px 0; scale: 0.785 1.066; }
+ 55% { translate: -11.57px 0; scale: 0.842 1.049; }
+ 57.5% { translate: -9.75px 0; scale: 0.887 1.035; }
+ 60% { translate: -8.13px 0; scale: 0.923 1.024; }
+ 62.5% { translate: -6.70px 0; scale: 0.950 1.015; }
+ 65% { translate: -5.45px 0; scale: 0.970 1.009; }
+ 67.5% { translate: -4.36px 0; scale: 0.984 1.005; }
+ 70% { translate: -3.43px 0; scale: 0.993 1.002; }
+ 72.5% { translate: -2.64px 0; scale: 0.997 1.001; }
+ 75% { translate: -1.98px 0; scale: 1.000 1.000; }
+ 77.5% { translate: -1.45px 0; scale: 1.000 1.000; }
+ 80% { translate: -1.02px 0; scale: 1.000 1.000; }
+ 82.5% { translate: -0.68px 0; scale: 1.000 1.000; }
+ 85% { translate: -0.43px 0; scale: 1.000 1.000; }
+ 87.5% { translate: -0.25px 0; scale: 1.000 1.000; }
+ 90% { translate: -0.13px 0; scale: 1.000 1.000; }
+ 92.5% { translate: -0.05px 0; scale: 1.000 1.000; }
+ 95% { translate: -0.02px 0; scale: 1.000 1.000; }
+ 97.5% { translate: -0.00px 0; scale: 1.000 1.000; }
+ 100% { translate: -0.00px 0; scale: 1.000 1.000; }
+}
 </style>
 </helmet>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ai-playrev" viewBox="0 0 24 24"><path transform="translate(24 0) scale(-1 1)" d="M8 5.6v12.8c0 .9 1 1.4 1.7.9l9.4-6.4c.7-.5.7-1.4 0-1.9L9.7 4.7C9 4.2 8 4.7 8 5.6z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></symbol><symbol id="ai-game" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9a4.5 4.5 0 0 1 4.4 5.4l-.9 4.3a2.3 2.3 0 0 1-3.9 1.1L14.2 16H9.8l-1.9 1.8A2.3 2.3 0 0 1 4 16.7l-.9-4.3A4.5 4.5 0 0 1 7.5 7z"></path><path d="M8 10.2v3M6.5 11.7h3"></path></g><circle cx="15.6" cy="10.6" r="1" fill="currentColor"></circle><circle cx="17.4" cy="12.6" r="1" fill="currentColor"></circle></symbol><symbol id="ai-collect" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 4h9.6l3.7 4.6L12 20 3.5 8.6z"></path><path d="M3.5 8.6h17M9.4 8.6 12 20l2.6-11.4M9.4 8.6 12 4l2.6 4.6"></path></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ai-playrev" viewBox="0 0 24 24"><path transform="translate(24 0) scale(-1 1)" d="M8 5.6v12.8c0 .9 1 1.4 1.7.9l9.4-6.4c.7-.5.7-1.4 0-1.9L9.7 4.7C9 4.2 8 4.7 8 5.6z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></symbol><symbol id="ai-dchev" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 5.5 4.6 12l5.9 6.5"></path><path d="M16.3 5.5 10.4 12l5.9 6.5"></path></g></symbol><symbol id="ai-game" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9a4.5 4.5 0 0 1 4.4 5.4l-.9 4.3a2.3 2.3 0 0 1-3.9 1.1L14.2 16H9.8l-1.9 1.8A2.3 2.3 0 0 1 4 16.7l-.9-4.3A4.5 4.5 0 0 1 7.5 7z"></path><path d="M8 10.2v3M6.5 11.7h3"></path></g><circle cx="15.6" cy="10.6" r="1" fill="currentColor"></circle><circle cx="17.4" cy="12.6" r="1" fill="currentColor"></circle></symbol><symbol id="ai-collect" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 4h9.6l3.7 4.6L12 20 3.5 8.6z"></path><path d="M3.5 8.6h17M9.4 8.6 12 20l2.6-11.4M9.4 8.6 12 4l2.6 4.6"></path></g></symbol></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ai-news" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="15" rx="2.5"></rect><path d="M8 9h8M8 12.5h8M8 16h5"></path></g></symbol><symbol id="ai-gallery" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="15" rx="2.5"></rect><path d="M4.5 16.5l4.5-4.5 4 4 2.5-2.5 4 4"></path></g><circle cx="15.5" cy="9" r="1.6" fill="currentColor"></circle></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fx-wallet" viewBox="0 0 24 24" overflow="visible"><g transform="translate(2.25 3)" fill="currentColor"><path d="M 3 1.5C1.9 1.5 0.8 1.9 0 2.6C0.2 1.1 1.5 0 3 0L16.5 0C18 0 19.3 1.1 19.5 2.6C18.7 1.9 17.6 1.5 16.5 1.5L3 1.5Z" style="translate:0 calc(var(--fxA) * -3.2px)"></path><path d="M 3 4.5C1.9 4.5 0.8 4.9 0 5.6C0.2 4.1 1.5 3 3 3L16.5 3C18 3 19.3 4.1 19.5 5.6C18.7 4.9 17.6 4.5 16.5 4.5L3 4.5Z" style="translate:0 calc(var(--fxB) * -2.2px)"></path><path d="M 0 9C0 7.3 1.3 6 3 6L6.8 6C7.2 6 7.5 6.3 7.5 6.8C7.5 8 8.5 9 9.8 9C11 9 12 8 12 6.8C12 6.3 12.3 6 12.8 6L16.5 6C18.2 6 19.5 7.3 19.5 9L19.5 15C19.5 16.7 18.2 18 16.5 18L3 18C1.3 18 0 16.7 0 15L0 9 Z" fill-rule="evenodd" style="transform-box:fill-box;transform-origin:50% 100%;scale:calc(1 + var(--fxC) * 0.04) calc(1 - var(--fxC) * 0.1)"></path></g></symbol><symbol id="fx-pin" viewBox="0 0 28 28" overflow="visible"><rect x="3.5" y="3.5" width="21" height="21" rx="7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3.2 2.6" style="transform-box:fill-box;transform-origin:center;scale:calc(1 - var(--fxA) * 0.16)"></rect><path d="M14 9.5v9M9.5 14h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="transform-box:fill-box;transform-origin:center;rotate:calc(var(--fxB) * 180deg);scale:calc(1 + var(--fxC) * 0.3)"></path></symbol><symbol id="fx-apps" viewBox="0 0 24 24" overflow="visible"><rect x="3.5" y="3.5" width="7" height="7" rx="2.2" fill="currentColor" style="transform-box:fill-box;transform-origin:center;translate:calc(var(--fxA) * -2.2px) calc(var(--fxA) * -2.2px);scale:calc(1 - var(--fxA) * 0.14)"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="2.2" fill="currentColor" style="transform-box:fill-box;transform-origin:center;translate:calc(var(--fxA) * 2.2px) calc(var(--fxA) * -2.2px);scale:calc(1 - var(--fxA) * 0.14)"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="2.2" fill="currentColor" style="transform-box:fill-box;transform-origin:center;translate:calc(var(--fxA) * -2.2px) calc(var(--fxA) * 2.2px);scale:calc(1 - var(--fxA) * 0.14)"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="2.2" fill="currentColor" style="transform-box:fill-box;transform-origin:center;translate:calc(var(--fxA) * 2.2px) calc(var(--fxA) * 2.2px);scale:calc(1 - var(--fxA) * 0.14)"></rect></symbol><symbol id="fx-dots" viewBox="0 0 20 20" overflow="visible"><circle cx="10" cy="4.5" r="1.5" fill="currentColor" style="transform-box:fill-box;transform-origin:center;scale:calc(1 + var(--fxA) * 0.6)"></circle><circle cx="10" cy="10" r="1.5" fill="currentColor" style="transform-box:fill-box;transform-origin:center;scale:calc(1 + var(--fxB) * 0.6)"></circle><circle cx="10" cy="15.5" r="1.5" fill="currentColor" style="transform-box:fill-box;transform-origin:center;scale:calc(1 + var(--fxC) * 0.6)"></circle></symbol></svg>
 <div style="{{ shellStyle }}">
 <div onClick="{{ onTogglePanel }}" style="{{ fabStyle }}">{{ panelLabel }}</div>
 <div onClick="{{ onToggleImmersive }}" style="{{ fsBtnStyle }}">{{ fsLabel }}</div>
@@ -411,13 +554,13 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 </sc-if>
 <div style="position:absolute;left:0;right:0;bottom:0;height:98px;background:linear-gradient(180deg,color-mix(in srgb, var(--bgSurfaceMain) 0%, transparent) 0%,color-mix(in srgb, var(--bgSurfaceMain) 85%, transparent) 45%,var(--bgSurfaceMain) 100%);pointer-events:none"></div>
 <div style="{{ chatBarStyle }}">
-<div style="position:relative;isolation:isolate;width:48px;height:48px;border-radius:9999px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--fgPrimary);cursor:pointer"><div data-lqglass="dock" style="{{ chatGlassStyle }}"></div>
+<div style="position:relative;isolation:isolate;width:48px;height:48px;border-radius:9999px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--fgPrimary);cursor:pointer"><div data-lqglass="dock" data-lqbtn="1" style="{{ chatGlassStyle }}"></div>
 <svg viewBox="0 0 24 24" style="width:24px;height:24px;display:block"><use href="#ci-plus"></use></svg>
 </div>
-<div style="position:relative;isolation:isolate;width:48px;height:48px;border-radius:9999px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--fgPrimary);cursor:pointer"><div data-lqglass="dock" style="{{ chatGlassStyle }}"></div>
+<div style="position:relative;isolation:isolate;width:48px;height:48px;border-radius:9999px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--fgPrimary);cursor:pointer"><div data-lqglass="dock" data-lqbtn="1" style="{{ chatGlassStyle }}"></div>
 <svg viewBox="0 0 24 24" style="width:24px;height:24px;display:block"><use href="#ci-image"></use></svg>
 </div>
-<div style="position:relative;isolation:isolate;flex:1;min-width:0;height:48px;border-radius:24px;display:flex;align-items:center;padding:0 6px 0 16px;box-sizing:border-box;gap:8px"><div data-lqglass="dock" style="{{ chatGlassStyle }}"></div>
+<div style="position:relative;isolation:isolate;flex:1;min-width:0;height:48px;border-radius:24px;display:flex;align-items:center;padding:0 6px 0 16px;box-sizing:border-box;gap:8px"><div data-lqglass="dock" data-lqbtn="1" style="{{ chatGlassStyle }}"></div>
 <input value="{{ chatDraft }}" onInput="{{ onChatDraft }}" onKeyDown="{{ onChatKey }}" onFocus="{{ onChatFocus }}" inputMode="none" placeholder="Write a message..." style="flex:1;min-width:0;background:transparent;border:none;outline:none;font-family:inherit;font-size:16px;line-height:20px;color:var(--fgPrimary);caret-color:var(--fgPrimary);padding:0">
 <sc-if value="{{ chatCanSend }}">
 <div onClick="{{ onChatSend }}" style="width:36px;height:36px;border-radius:9999px;background:var(--bgSurfaceNestedInverted);color:var(--fgPrimaryInverted);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer">
@@ -633,16 +776,17 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 </div>
 </sc-if>
 <div data-idbar="1" onPointerDown="{{ onIdBarDown }}" style="{{ idBarStyle }}">
-<sc-if value="{{ idAppBtnShown }}"><div data-lqglass="dock" style="{{ idPressPill }}"></div></sc-if>
+<sc-if value="{{ idAppBtnShown }}"><div data-lqglass="dock" data-lqbtn="1" style="{{ idPressPill }}"></div></sc-if>
 <sc-if value="{{ aaGrabShown }}"><div data-idgrab="1" onClick="{{ onAaGrab }}" style="{{ aaGrabHitStyle }}"><div style="{{ aaGrabStyle }}"></div></div></sc-if>
 <sc-if value="{{ idBackShown }}">
-<div data-idback="1" onClick="{{ onIdBack }}" style="{{ idBackHitStyle }}"><div style="{{ idBackPillStyle }}"><div style="{{ idPillBgStyle }}"></div><sc-if value="{{ stdGlassOn }}"><div data-lqglass="dock" style="{{ stdBackGlass }}"></div></sc-if><div style="{{ idBackGlyphStyle }}"></div><sc-if value="{{ idBackTitle }}"><span style="{{ idBackTitleStyle }}">{{ idBackTitle }}</span></sc-if><sc-if value="{{ idPersonShown }}"><div data-idperson="1" style="{{ idPersonStyle }}"><div style="{{ idPersonAvatarStyle }}">{{ idPersonInitial }}</div><span style="{{ idPersonNameStyle }}">{{ idPersonName }}</span></div></sc-if></div></div>
+<div data-idback="1" onClick="{{ onIdBack }}" style="{{ idBackHitStyle }}"><div style="{{ idBackPillStyle }}"><div style="{{ idPillBgStyle }}"></div><sc-if value="{{ stdGlassOn }}"><div data-lqglass="dock" data-lqbtn="1" style="{{ stdBackGlass }}"></div></sc-if><div style="{{ idBackGlyphStyle }}"></div><sc-if value="{{ idBackTitle }}"><span style="{{ idBackTitleStyle }}">{{ idBackTitle }}</span></sc-if><sc-if value="{{ idPersonShown }}"><div data-idperson="1" style="{{ idPersonStyle }}"><div style="{{ idPersonAvatarStyle }}">{{ idPersonInitial }}</div><span style="{{ idPersonNameStyle }}">{{ idPersonName }}</span></div></sc-if></div></div>
 </sc-if>
-<sc-if value="{{ idAppBtnShown }}"><div data-idapp="1" onPointerDown="{{ onIdAppDown }}" onClick="{{ onIdApp }}" style="{{ idAppBtnStyle }}"><div data-lqglass="dock" style="{{ idAppBtnGlass }}"></div><svg viewBox="0 0 24 24" style="{{ idAppIconStyle }}"><use href="{{ idAppIconHref }}"></use></svg></div></sc-if>
+<sc-if value="{{ idAppBtnShown }}"><div data-idapp="1" data-nopress="{{ idAppNoPress }}" onPointerDown="{{ onIdAppDown }}" onClick="{{ onIdApp }}" style="{{ idAppBtnStyle }}"><div data-lqglass="dock" data-lqbtn="1" style="{{ idAppBtnGlass }}"></div><div data-idring="1" data-lqbtn="1" style="{{ idAppRingStyle }}"></div><sc-if value="{{ idAppIconShown }}"><svg viewBox="0 0 24 24" style="{{ idAppIconStyle }}"><use href="{{ idAppIconHref }}"></use></svg></sc-if><sc-if value="{{ idAppBackShown }}"><div style="{{ idAppBackGlyph }}"></div></sc-if></div></sc-if>
 <sc-if value="{{ idLeftShown }}">
-<div data-idlogo="1" onPointerDown="{{ onIdDown }}" onClick="{{ onIdLogo }}" style="{{ idLeftStyle }}">
+<div data-idlogo="1" data-nopress="{{ idNoPress }}" onPointerDown="{{ onIdDown }}" onClick="{{ onIdLogo }}" style="{{ idLeftStyle }}">
 <div data-ti="l" style="{{ idPlateStyle }}">
 <div style="{{ idPlateBgStyle }}"></div>
+<div data-lqglass="dock" data-lqbtn="{{ idPlateRim }}" style="{{ idPlateGlass }}"></div>
 <div data-idhit="1" aria-hidden="true"></div>
 <sc-if value="{{ idAvShown }}"><div style="{{ idAvStyle }}">{{ idPersonInitial }}</div></sc-if>
 <sc-if value="{{ idLogoShown }}"><div style="{{ idLogoSlotStyle }}"><div style="{{ idLogoStyle }}"></div></div></sc-if>
@@ -661,11 +805,11 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 <sc-if value="{{ tweakDone }}">
 <div onClick="{{ onSwitchScreen }}" style="{{ screenBtnStyle }}">Done</div>
 </sc-if>
-<div style="{{ tbActsWrapStyle }}"><sc-for list="{{ tbActs }}" as="a" hint-placeholder-count="2"><div data-idact="1" onClick="{{ a.onTap }}" style="{{ a.box }}"><div style="{{ a.bg }}"></div><sc-if value="{{ a.lqOn }}"><div data-lqglass="dock" style="{{ a.lqStyle }}"></div></sc-if><div style="{{ a.glyph }}"></div></div></sc-for></div>
-<div data-idstat="1" data-ti="1" onClick="{{ onIdStatus }}" style="{{ idRightStyle }}"><div data-stathit="1" aria-hidden="true"></div>
-<div data-lqglass="dock" style="{{ idStatGlassStyle }}"></div>
+<div style="{{ tbActsWrapStyle }}"><sc-for list="{{ tbActs }}" as="a" hint-placeholder-count="2"><div data-idact="1" onClick="{{ a.onTap }}" style="{{ a.box }}"><div style="{{ a.bg }}"></div><sc-if value="{{ a.lqOn }}"><div data-lqglass="dock" data-lqbtn="1" style="{{ a.lqStyle }}"></div></sc-if><div style="{{ a.glyph }}"></div></div></sc-for></div>
+<div data-idstat="1" data-ti="1" data-gopen="{{ idStatOpen }}" onClick="{{ onIdStatus }}" style="{{ idRightStyle }}"><div data-stathit="1" aria-hidden="true"></div>
+<div data-lqglass="dock" data-lqbtn="1" style="{{ idStatGlassStyle }}"></div>
 <sc-if value="{{ indSplit }}">
-<svg width="34" height="34" viewBox="0 0 34 34" style="{{ isSvgStyle }}"><circle cx="17" cy="17" r="15.5" fill="none" pathLength="100" stroke-linecap="round" style="{{ isTrack }}"></circle><circle cx="17" cy="17" r="15.5" fill="none" pathLength="100" stroke-linecap="round" style="{{ isMed }}"></circle><circle cx="17" cy="17" r="15.5" fill="none" pathLength="100" stroke-linecap="round" style="{{ isMin }}"></circle><circle cx="17" cy="17" r="15.5" fill="none" pathLength="100" stroke-linecap="round" style="{{ isSeg }}"></circle><circle style="{{ isD0 }}"></circle><circle style="{{ isD1 }}"></circle><circle style="{{ isD2 }}"></circle><circle style="{{ isD3 }}"></circle><path d="M12.9 12.9L21.1 21.1M21.1 12.9L12.9 21.1" fill="none" stroke-linecap="round" style="{{ isX }}"></path><path d="M17 10.2V18.4M17 22.9V22.95" fill="none" stroke-linecap="round" style="{{ isBang }}"></path></svg>
+<svg width="34" height="34" viewBox="0 0 34 34" style="{{ isSvgStyle }}"><circle cx="17" cy="17" r="15.5" fill="none" pathLength="100" stroke-linecap="round" style="{{ isTrack }}"></circle><circle cx="17" cy="17" r="15.5" fill="none" pathLength="100" stroke-linecap="round" style="{{ isMed }}"></circle><circle cx="17" cy="17" r="15.5" fill="none" pathLength="100" stroke-linecap="round" style="{{ isMin }}"></circle><circle cx="17" cy="17" r="15.5" fill="none" pathLength="100" stroke-linecap="round" style="{{ isSeg }}"></circle><circle style="{{ isD0 }}"></circle><circle style="{{ isD1 }}"></circle><circle style="{{ isD2 }}"></circle><circle style="{{ isD3 }}"></circle><path d="M12.9 12.9L21.1 21.1M21.1 12.9L12.9 21.1" fill="none" stroke-linecap="round" style="{{ isX }}"></path><path d="M17 10.2V18.4M17 22.9V22.95" fill="none" stroke-linecap="round" style="{{ isBang }}"></path><g style="{{ isSigG }}"><rect x="10.8" y="18.5" width="2.2" height="3" rx="0.8" style="{{ isSig0 }}"></rect><rect x="14.2" y="16.5" width="2.2" height="5" rx="0.8" style="{{ isSig1 }}"></rect><rect x="17.6" y="14.5" width="2.2" height="7" rx="0.8" style="{{ isSig2 }}"></rect><rect x="21" y="12.5" width="2.2" height="9" rx="0.8" style="{{ isSig3 }}"></rect></g></svg>
 <div style="{{ isIconStyle }}"></div>
 </sc-if>
 <sc-if value="{{ indCircle }}">
@@ -712,7 +856,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 </sc-if>
 <sc-if value="{{ newChatShown }}">
 <div data-newchat="1" ref="{{ newChatRef }}" onClick="{{ onNewChat }}" style="{{ newChatStyle }}">
-<div style="{{ newChatGlassStyle }}"></div><div data-lqglass="dock" style="{{ newChatDockGlassStyle }}"></div>
+<div style="{{ newChatGlassStyle }}"></div><div data-lqglass="dock" data-lqbtn="1" style="{{ newChatDockGlassStyle }}"></div>
 <div style="{{ newChatIconStyle }}"></div>
 </div>
 </sc-if>
@@ -720,49 +864,70 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 <div onClick="{{ onIdSheetClose }}" style="position:absolute;inset:0;z-index:80"></div>
 </sc-if>
 <sc-if value="{{ idMenuOpen }}">
-<div style="{{ idMenuStyle }}">
+<div role="menu" style="{{ idMenuStyle }}">
+<div style="{{ idMenuBody }}">
+<sc-if value="{{ idMenuApp }}">
+<div style="{{ idMenuColA }}">
+<div data-idmenuhead="1" style="position:relative;display:flex;flex-direction:column;padding:8px 12px 0">
+<span style="font-size:17px;line-height:22px;font-weight:600;color:var(--fgPrimary);overflow-wrap:anywhere">{{ idMenuDot }}</span>
+<span style="font-size:13px;line-height:18px;color:color-mix(in srgb, var(--fgSecondary) 45%, var(--fgPrimary))">{{ idMenuPub }}</span>
+<div role="list" aria-label="Certifications and attestations" style="display:flex;gap:4px;margin:4px 0 0 -8px"><sc-for list="{{ idMenuBadges }}" as="b" hint-placeholder-count="5"><div role="listitem" style="display:flex"><div role="button" aria-label="{{ b.aria }}" onClick="{{ b.onTap }}" style="{{ b.hit }}"><span aria-hidden="true" style="{{ b.icon }}"></span></div></div></sc-for></div>
+<sc-if value="{{ idMenuTipOn }}"><div role="status" style="{{ idMenuTipSt }}"><div aria-hidden="true" style="{{ idMenuTipArrow }}"></div>{{ idMenuTipText }}</div></sc-if>
+</div>
+<div data-idmenuchart="1" style="display:flex;flex-direction:column;padding:10px 8px 2px">
+<div style="display:flex;gap:6px"><sc-for list="{{ idMenuTiles }}" as="t" hint-placeholder-count="2">
+<div role="button" aria-expanded="{{ t.open }}" aria-label="{{ t.aria }}" onClick="{{ t.onTap }}" style="{{ t.style }}" style-active="scale:0.97">
+<span style="{{ t.numSt }}">{{ t.num }}</span><span style="{{ t.labSt }}">{{ t.label }}</span>
+</div></sc-for></div>
+<sc-if value="{{ idMenuDetOn }}"><div role="list" aria-label="{{ idMenuDetAria }}" style="{{ idMenuDetSt }}"><sc-for list="{{ idMenuDetRows }}" as="d" hint-placeholder-count="3"><div role="listitem" style="display:flex;align-items:center;gap:12px;min-height:36px;padding:0 4px">
+<sc-if value="{{ d.icon }}"><span aria-hidden="true" style="{{ d.icon }}"></span></sc-if>
+<span style="flex:1;min-width:0;font-size:16px;line-height:22px;color:var(--fgPrimary)">{{ d.label }}</span>
+<sc-if value="{{ d.val }}"><span style="font-size:13px;line-height:18px;color:color-mix(in srgb, var(--fgSecondary) 45%, var(--fgPrimary));font-variant-numeric:tabular-nums">{{ d.val }}</span></sc-if>
+</div></sc-for></div></sc-if>
+</div>
+</div>
+<sc-if value="{{ idMenuSepA }}"><div style="height:17px;display:flex;align-items:center;padding:0 8px"><div style="flex:1;height:1px;background:color-mix(in srgb, var(--fgTertiary) 50%, transparent)"></div></div></sc-if>
+</sc-if>
+<div style="{{ idMenuColB }}">
 <sc-for list="{{ idMenuItems }}" as="m" hint-placeholder-count="4">
-<sc-if value="{{ m.sep }}"><div style="height:21px;display:flex;align-items:center;padding:0 8px"><div style="flex:1;height:1px;background:color-mix(in srgb, var(--fgTertiary) 50%, transparent)"></div></div></sc-if>
+<sc-if value="{{ m.sep }}"><div style="{{ m.sepSt }}"><div style="flex:1;height:1px;background:color-mix(in srgb, var(--fgTertiary) 50%, transparent)"></div></div></sc-if>
 <sc-if value="{{ m.label }}">
-<div onClick="{{ m.onTap }}" style="display:flex;align-items:center;gap:12px;padding:0 8px 0 12px;min-height:40px;cursor:pointer;border-radius:12px" style-active="background:color-mix(in srgb, var(--bgSurfaceContainerInverted) 8%, transparent)">
-<div style="{{ m.iconStyle }}"></div>
-<span style="font-size:16px;line-height:24px;color:var(--fgPrimary);padding:8px 0">{{ m.label }}</span>
+<div role="{{ m.role }}" aria-checked="{{ m.checked }}" onClick="{{ m.onTap }}" style="{{ m.rowSt }}" style-active="background:color-mix(in srgb, var(--bgSurfaceContainerInverted) 8%, transparent)">
+<div aria-hidden="true" style="{{ m.iconStyle }}"></div>
+<div style="display:flex;flex-direction:column;flex:1;min-width:0;padding:8px 0">
+<span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">{{ m.label }}</span>
+<sc-if value="{{ m.sub }}"><span style="font-size:13px;line-height:18px;color:color-mix(in srgb, var(--fgSecondary) 45%, var(--fgPrimary))">{{ m.sub }}</span></sc-if>
+</div>
+<sc-if value="{{ m.sw }}"><div aria-hidden="true" style="{{ m.swTrack }}"><div style="{{ m.swKnob }}"></div></div></sc-if>
 </div>
 </sc-if>
 </sc-for>
+</div>
+</div>
+<sc-if value="{{ idMenuCloseOn }}"><div style="height:17px;display:flex;align-items:center;padding:0 8px"><div style="flex:1;height:1px;background:color-mix(in srgb, var(--fgTertiary) 50%, transparent)"></div></div>
+<div role="menuitem" onClick="{{ idMenuCloseTap }}" style="{{ idMenuCloseRow }}" style-active="background:color-mix(in srgb, var(--bgSurfaceContainerInverted) 8%, transparent)"><div aria-hidden="true" style="{{ idMenuCloseIcon }}"></div><span style="font-size:16px;line-height:24px;color:var(--fgPrimary);padding:8px 0">Close</span></div></sc-if>
 </div>
 </sc-if>
 <sc-if value="{{ idPopOpen }}">
-<div style="{{ idPopStyle }}">
-<span style="font-size:12px;line-height:16px;color:var(--fgSecondary);padding:6px 8px 2px">Networks</span>
-<sc-for list="{{ netRows }}" as="n" hint-placeholder-count="4">
-<div style="display:flex;align-items:center;gap:10px;padding:8px">
-<div style="{{ n.dotStyle }}"></div>
-<span style="flex:1;min-width:0;font-size:14px;line-height:20px;color:var(--fgPrimary)">{{ n.name }}</span>
-<span style="{{ n.stateStyle }}">{{ n.state }}</span>
-</div>
-</sc-for>
-<div style="padding:6px 8px"><div style="height:1px;background:color-mix(in srgb, var(--fgTertiary) 50%, transparent)"></div></div>
-<span style="font-size:12px;line-height:16px;color:var(--fgSecondary);padding:6px 8px 2px">Vouchers</span>
-<sc-if value="{{ vSingle }}">
-<div style="display:flex;flex-direction:column;gap:8px;padding:4px 8px 8px">
-<div style="display:flex;align-items:baseline;justify-content:space-between">
-<span style="{{ vValueStyle }}">{{ vValue }}</span>
-<span style="font-size:12px;line-height:16px;color:var(--fgSecondary)">{{ vPct }}</span>
-</div>
-<div style="{{ vTrackStyle }}"><div style="{{ vFillStyle }}"></div></div>
-<span style="font-size:12px;line-height:16px;color:var(--fgSecondary)">{{ vNote }}</span>
-</div>
-</sc-if>
-<sc-if value="{{ vMulti }}">
-<div style="display:flex;flex-direction:column;gap:4px;padding:4px 8px 8px">
-<sc-for list="{{ vRows }}" as="v" hint-placeholder-count="4">
-<div style="display:flex;align-items:baseline;gap:8px;padding-top:4px"><span style="{{ v.labelStyle }}">{{ v.label }}</span><span style="font-size:12px;line-height:16px;color:var(--fgSecondary)">{{ v.pct }}</span></div>
-<div style="{{ v.trackStyle }}"><div style="{{ v.fillStyle }}"></div></div>
-</sc-for>
-<span style="font-size:12px;line-height:16px;color:var(--fgSecondary);padding-top:6px">{{ vMultiNote }}</span>
-</div>
-</sc-if>
+<div role="dialog" aria-label="Networks and usage" style="{{ idPopStyle }}">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 8px 2px 12px"><span style="font-size:12px;line-height:16px;font-weight:600;color:color-mix(in srgb, var(--fgSecondary) 45%, var(--fgPrimary))">Networks</span></div>
+<div role="list" style="display:flex;flex-direction:column"><sc-for list="{{ popNet }}" as="r" hint-placeholder-count="4">
+<div role="listitem" aria-label="{{ r.aria }}" style="display:flex;align-items:flex-start;gap:10px;padding:6px 8px 6px 12px;min-height:32px;box-sizing:border-box">
+<div aria-hidden="true" style="{{ r.ic }}"></div>
+<div aria-hidden="true" style="flex:1;min-width:0;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:6px"><span style="{{ r.nameSt }}">{{ r.name }}</span><span style="{{ r.valSt }}">{{ r.val }}</span><div style="width:14px;height:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center"><sc-if value="{{ r.ring }}"><svg viewBox="0 0 16 16" style="width:14px;height:14px;overflow:visible"><circle cx="8" cy="8" r="6.5" fill="none" stroke-width="3" pathLength="100" stroke-linecap="round" style="{{ r.trackSt }}"></circle><circle cx="8" cy="8" r="6.5" fill="none" stroke-width="3" pathLength="100" stroke-linecap="round" style="{{ r.arcSt }}"></circle></svg></sc-if><sc-if value="{{ r.bars }}"><div aria-hidden="true" style="display:flex;align-items:flex-end;justify-content:center;gap:1px;width:14px;height:14px"><sc-for list="{{ r.bars }}" as="b" hint-placeholder-count="4"><div style="{{ b.st }}"></div></sc-for></div></sc-if></div></div>
+<sc-if value="{{ r.note }}"><span style="{{ r.noteSt }}">{{ r.note }}</span></sc-if>
+</div></div></sc-for></div>
+<div style="height:13px;display:flex;align-items:center;padding:0 8px"><div style="flex:1;height:1px;background:color-mix(in srgb, var(--fgTertiary) 50%, transparent)"></div></div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 8px 2px 12px"><span style="font-size:12px;line-height:16px;font-weight:600;color:color-mix(in srgb, var(--fgSecondary) 45%, var(--fgPrimary))">Usage</span><span style="font-size:12px;line-height:16px;color:color-mix(in srgb, var(--fgSecondary) 45%, var(--fgPrimary))">Resets in 6 h</span></div>
+<div role="list" style="display:flex;flex-direction:column"><sc-for list="{{ popAl }}" as="r" hint-placeholder-count="4">
+<div role="listitem" aria-label="{{ r.aria }}" style="display:flex;align-items:flex-start;gap:10px;padding:6px 8px 6px 12px;min-height:32px;box-sizing:border-box">
+<div aria-hidden="true" style="{{ r.ic }}"></div>
+<div aria-hidden="true" style="flex:1;min-width:0;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:6px"><span style="{{ r.nameSt }}">{{ r.name }}</span><span style="{{ r.valSt }}">{{ r.val }}</span><div style="width:14px;height:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center"><sc-if value="{{ r.ring }}"><svg viewBox="0 0 16 16" style="width:14px;height:14px;overflow:visible"><circle cx="8" cy="8" r="6.5" fill="none" stroke-width="3" pathLength="100" stroke-linecap="round" style="{{ r.trackSt }}"></circle><circle cx="8" cy="8" r="6.5" fill="none" stroke-width="3" pathLength="100" stroke-linecap="round" style="{{ r.arcSt }}"></circle></svg></sc-if><sc-if value="{{ r.bars }}"><div aria-hidden="true" style="display:flex;align-items:flex-end;justify-content:center;gap:1px;width:14px;height:14px"><sc-for list="{{ r.bars }}" as="b" hint-placeholder-count="4"><div style="{{ b.st }}"></div></sc-for></div></sc-if></div></div>
+<sc-if value="{{ r.note }}"><span style="{{ r.noteSt }}">{{ r.note }}</span></sc-if>
+</div></div></sc-for></div>
+<div style="height:2px"></div>
 </div>
 </sc-if>
 <sc-if value="{{ dockMenuOpen }}">
@@ -833,7 +998,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 <div style="{{ toastStyle }}"><span style="flex:1;font-size:15px;line-height:20px;color:var(--fgPrimary)">{{ toastText }}</span><sc-if value="{{ toastUndo }}"><div onClick="{{ onToastUndo }}" style="min-height:48px;padding:0 12px;display:flex;align-items:center;font-size:15px;font-weight:600;color:var(--fgPrimary);cursor:pointer">Undo</div></sc-if></div>
 </sc-if>
 <sc-if value="{{ menuShown }}">
-<div onClick="{{ onCloseMenu }}" onPointerDown="{{ onMenuBackdropDown }}" style="{{ menuBackdropStyle }}"></div>
+<div onClick="{{ onCloseMenu }}" onPointerDown="{{ onMenuBackdropDown }}" style="{{ menuBackdropStyle }}"></div><div style="{{ menuDimStyle }}"></div>
 <div style="{{ menuStyle }}">
 <div style="padding:12px 16px 10px;font-size:13px;font-weight:600;line-height:16px;color:var(--fgSecondary)">{{ menuTitle }}</div>
 <sc-for list="{{ menuItems }}" as="m" hint-placeholder-count="4">
@@ -1052,7 +1217,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 <sc-if value="{{ tab.selStyle }}">
 <div data-sel="1" style="{{ tab.selStyle }}"></div>
 </sc-if>
-<div data-tg="1" style="{{ tab.grpStyle }}"><sc-if value="{{ tab.icon }}"><svg width="{{ tab.iconSize }}" height="{{ tab.iconSize }}" viewBox="{{ tab.viewBox }}" style="{{ tab.iconStyle }}"><use href="{{ tab.icon }}"></use></svg></sc-if><sc-if value="{{ tab.appIcon }}"><div style="{{ tab.appBoxStyle }}"><svg viewBox="0 0 24 24" style="{{ tab.appSvgStyle }}"><use href="{{ tab.appIconHref }}"></use></svg><sc-if value="{{ tab.appFav }}"><div style="position:absolute;right:-4.5px;top:-4.5px;width:14.3px;height:14.3px;border-radius:9999px;background:var(--bgSurfaceMain);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary);pointer-events:none"><svg viewBox="0 0 12 12" style="width:9.9px;height:9.9px;display:block"><use href="#ic-fav-heart"></use></svg></div></sc-if></div></sc-if>
+<div data-tg="1" data-fold="{{ tab.fold }}" style="{{ tab.grpStyle }}"><sc-if value="{{ tab.icon }}"><svg width="{{ tab.iconSize }}" height="{{ tab.iconSize }}" viewBox="{{ tab.viewBox }}" style="{{ tab.iconStyle }}"><use href="{{ tab.icon }}"></use></svg></sc-if><sc-if value="{{ tab.appIcon }}"><div style="{{ tab.appBoxStyle }}"><svg viewBox="0 0 24 24" style="{{ tab.appSvgStyle }}"><use href="{{ tab.appIconHref }}"></use></svg><sc-if value="{{ tab.appFav }}"><div style="position:absolute;right:-4.5px;top:-4.5px;width:14.3px;height:14.3px;border-radius:9999px;background:var(--bgSurfaceMain);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary);pointer-events:none"><svg viewBox="0 0 12 12" style="width:9.9px;height:9.9px;display:block"><use href="#ic-fav-heart"></use></svg></div></sc-if></div></sc-if>
 <sc-if value="{{ tab.labelShown }}" hint-placeholder-val="{{ true }}">
 <span style="{{ tab.labelStyle }}">{{ tab.label }}</span>
 </sc-if></div>
@@ -1070,7 +1235,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 <sc-if value="{{ tab.selStyle }}">
 <div data-sel="1" style="{{ tab.selStyle }}"></div>
 </sc-if>
-<div data-tg="1" style="{{ tab.grpStyle }}"><sc-if value="{{ tab.icon }}"><svg width="{{ tab.iconSize }}" height="{{ tab.iconSize }}" viewBox="{{ tab.viewBox }}" style="{{ tab.iconStyle }}"><use href="{{ tab.icon }}"></use></svg></sc-if><sc-if value="{{ tab.appIcon }}"><div style="{{ tab.appBoxStyle }}"><svg viewBox="0 0 24 24" style="{{ tab.appSvgStyle }}"><use href="{{ tab.appIconHref }}"></use></svg><sc-if value="{{ tab.appFav }}"><div style="position:absolute;right:-4.5px;top:-4.5px;width:14.3px;height:14.3px;border-radius:9999px;background:var(--bgSurfaceMain);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary);pointer-events:none"><svg viewBox="0 0 12 12" style="width:9.9px;height:9.9px;display:block"><use href="#ic-fav-heart"></use></svg></div></sc-if></div></sc-if>
+<div data-tg="1" data-fold="{{ tab.fold }}" style="{{ tab.grpStyle }}"><sc-if value="{{ tab.icon }}"><svg width="{{ tab.iconSize }}" height="{{ tab.iconSize }}" viewBox="{{ tab.viewBox }}" style="{{ tab.iconStyle }}"><use href="{{ tab.icon }}"></use></svg></sc-if><sc-if value="{{ tab.appIcon }}"><div style="{{ tab.appBoxStyle }}"><svg viewBox="0 0 24 24" style="{{ tab.appSvgStyle }}"><use href="{{ tab.appIconHref }}"></use></svg><sc-if value="{{ tab.appFav }}"><div style="position:absolute;right:-4.5px;top:-4.5px;width:14.3px;height:14.3px;border-radius:9999px;background:var(--bgSurfaceMain);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary);pointer-events:none"><svg viewBox="0 0 12 12" style="width:9.9px;height:9.9px;display:block"><use href="#ic-fav-heart"></use></svg></div></sc-if></div></sc-if>
 <sc-if value="{{ tab.labelShown }}" hint-placeholder-val="{{ true }}">
 <span style="{{ tab.labelStyle }}">{{ tab.label }}</span>
 </sc-if></div>
@@ -1091,7 +1256,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 <sc-if value="{{ tab.selStyle }}">
 <div data-sel="1" style="{{ tab.selStyle }}"></div>
 </sc-if>
-<div data-tg="1" style="{{ tab.grpStyle }}"><sc-if value="{{ tab.icon }}"><svg width="{{ tab.iconSize }}" height="{{ tab.iconSize }}" viewBox="{{ tab.viewBox }}" style="{{ tab.iconStyle }}"><use href="{{ tab.icon }}"></use></svg></sc-if><sc-if value="{{ tab.appIcon }}"><div style="{{ tab.appBoxStyle }}"><svg viewBox="0 0 24 24" style="{{ tab.appSvgStyle }}"><use href="{{ tab.appIconHref }}"></use></svg><sc-if value="{{ tab.appFav }}"><div style="position:absolute;right:-4.5px;top:-4.5px;width:14.3px;height:14.3px;border-radius:9999px;background:var(--bgSurfaceMain);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary);pointer-events:none"><svg viewBox="0 0 12 12" style="width:9.9px;height:9.9px;display:block"><use href="#ic-fav-heart"></use></svg></div></sc-if></div></sc-if>
+<div data-tg="1" data-fold="{{ tab.fold }}" style="{{ tab.grpStyle }}"><sc-if value="{{ tab.icon }}"><svg width="{{ tab.iconSize }}" height="{{ tab.iconSize }}" viewBox="{{ tab.viewBox }}" style="{{ tab.iconStyle }}"><use href="{{ tab.icon }}"></use></svg></sc-if><sc-if value="{{ tab.appIcon }}"><div style="{{ tab.appBoxStyle }}"><svg viewBox="0 0 24 24" style="{{ tab.appSvgStyle }}"><use href="{{ tab.appIconHref }}"></use></svg><sc-if value="{{ tab.appFav }}"><div style="position:absolute;right:-4.5px;top:-4.5px;width:14.3px;height:14.3px;border-radius:9999px;background:var(--bgSurfaceMain);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary);pointer-events:none"><svg viewBox="0 0 12 12" style="width:9.9px;height:9.9px;display:block"><use href="#ic-fav-heart"></use></svg></div></sc-if></div></sc-if>
 <sc-if value="{{ tab.labelShown }}" hint-placeholder-val="{{ true }}">
 <span style="{{ tab.labelStyle }}">{{ tab.label }}</span>
 </sc-if></div>
@@ -1116,7 +1281,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 <sc-if value="{{ tab.selStyle }}">
 <div data-sel="1" style="{{ tab.selStyle }}"></div>
 </sc-if>
-<div data-tg="1" style="{{ tab.grpStyle }}"><sc-if value="{{ tab.icon }}"><svg width="{{ tab.iconSize }}" height="{{ tab.iconSize }}" viewBox="{{ tab.viewBox }}" style="{{ tab.iconStyle }}"><use href="{{ tab.icon }}"></use></svg></sc-if><sc-if value="{{ tab.appIcon }}"><div style="{{ tab.appBoxStyle }}"><svg viewBox="0 0 24 24" style="{{ tab.appSvgStyle }}"><use href="{{ tab.appIconHref }}"></use></svg><sc-if value="{{ tab.appFav }}"><div style="position:absolute;right:-4.5px;top:-4.5px;width:14.3px;height:14.3px;border-radius:9999px;background:var(--bgSurfaceMain);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary);pointer-events:none"><svg viewBox="0 0 12 12" style="width:9.9px;height:9.9px;display:block"><use href="#ic-fav-heart"></use></svg></div></sc-if></div></sc-if>
+<div data-tg="1" data-fold="{{ tab.fold }}" style="{{ tab.grpStyle }}"><sc-if value="{{ tab.icon }}"><svg width="{{ tab.iconSize }}" height="{{ tab.iconSize }}" viewBox="{{ tab.viewBox }}" style="{{ tab.iconStyle }}"><use href="{{ tab.icon }}"></use></svg></sc-if><sc-if value="{{ tab.appIcon }}"><div style="{{ tab.appBoxStyle }}"><svg viewBox="0 0 24 24" style="{{ tab.appSvgStyle }}"><use href="{{ tab.appIconHref }}"></use></svg><sc-if value="{{ tab.appFav }}"><div style="position:absolute;right:-4.5px;top:-4.5px;width:14.3px;height:14.3px;border-radius:9999px;background:var(--bgSurfaceMain);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary);pointer-events:none"><svg viewBox="0 0 12 12" style="width:9.9px;height:9.9px;display:block"><use href="#ic-fav-heart"></use></svg></div></sc-if></div></sc-if>
 <sc-if value="{{ tab.labelShown }}" hint-placeholder-val="{{ true }}">
 <span style="{{ tab.labelStyle }}">{{ tab.label }}</span>
 </sc-if></div>
@@ -1127,17 +1292,17 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 </sc-if>
 
 <sc-if value="{{ miniIconShown }}"><div style="{{ miniIconStyle }}"><svg data-ti="1" viewBox="0 0 24 24" style="width:28px;height:28px;display:block"><use href="{{ miniIconHref }}"></use></svg></div></sc-if>
-<sc-if value="{{ miniPlayShown }}"><div style="{{ miniIconStyle }}"><svg data-ti="1" viewBox="0 0 24 24" style="width:28px;height:28px;display:block"><path transform="translate(24 0) scale(-1 1)" d="M8 5.6v12.8c0 .9 1 1.4 1.7.9l9.4-6.4c.7-.5.7-1.4 0-1.9L9.7 4.7C9 4.2 8 4.7 8 5.6z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></div></sc-if>
+<sc-if value="{{ miniPlayShown }}"><div style="{{ miniIconStyle }}"><svg data-ti="1" viewBox="0 0 24 24" style="{{ miniPlaySvg }}"><use href="{{ miniPlayHref }}"></use></svg></div></sc-if>
 <sc-if value="{{ miniHitShown }}"><div data-minihit="1" onPointerDown="{{ onMiniDown }}" onClick="{{ onMiniTap }}" style="{{ miniHitStyle }}"></div></sc-if>
 <div style="display:contents"><sc-for list="{{ miniRecentItems }}" as="r" hint-placeholder-count="3"><div data-minirecent="1" data-nopress="1" onClick="{{ r.onTap }}" style="{{ r.style }}"><div style="{{ r.iconBox }}"><svg data-ti="1" viewBox="0 0 24 24" style="width:24px;height:24px;display:block"><use href="{{ r.icon }}"></use></svg></div><span style="{{ r.nameStyle }}">{{ r.name }}</span></div></sc-for></div>
-<sc-if value="{{ ctxShown }}"><div data-ctxpill="1" onClick="{{ onCtxTap }}" style="{{ ctxStyle }}"><div data-lqglass="dock" data-ctxglass="1" style="{{ ctxGlassStyle }}"></div><div style="{{ ctxArtStyle }}"><div style="{{ ctxArtGlyph }}"></div></div><div style="{{ ctxTextStyle }}"><span style="{{ ctxTitleStyle }}">{{ ctxTitle }}</span><span style="{{ ctxSubStyle }}">{{ ctxSub }}</span></div><div onClick="{{ onCtxAct }}" style="{{ ctxActStyle }}"><div style="{{ ctxActIcon }}"></div></div></div></sc-if>
+<sc-if value="{{ ctxShown }}"><div data-ctxpill="1" data-gopen="{{ ctxPillOpen }}" onClick="{{ onCtxTap }}" style="{{ ctxStyle }}"><div data-lqglass="dock" data-lqbtn="1" data-ctxglass="1" style="{{ ctxGlassStyle }}"></div><div style="{{ ctxArtStyle }}"><div style="{{ ctxArtGlyph }}"></div></div><div style="{{ ctxTextStyle }}"><span style="{{ ctxTitleStyle }}">{{ ctxTitle }}</span><span style="{{ ctxSubStyle }}">{{ ctxSub }}</span></div><div onClick="{{ onCtxAct }}" style="{{ ctxActStyle }}"><div style="{{ ctxActIcon }}"></div></div></div></sc-if>
 <sc-if value="{{ ctxSheetShown }}"><div data-ctxsheet="1" style="{{ ctxSheetStyle }}">
 <div style="display:flex;flex-direction:column;gap:2px;padding:4px 6px 0"><span style="{{ ctxSheetTitleSt }}">{{ ctxSheetTitle }}</span><span style="{{ ctxSheetSubSt }}">{{ ctxSheetSub }}</span></div>
 <sc-if value="{{ ctxSheetBig }}"><div style="{{ ctxSheetBigSt }}">{{ ctxSheetBig }}</div></sc-if>
 <sc-for list="{{ ctxSheetRows }}" as="r" hint-placeholder-count="3"><div style="{{ r.style }}"><div style="{{ r.thumb }}"></div><div style="display:flex;flex-direction:column;flex:1;min-width:0;gap:3px"><div style="display:flex;justify-content:space-between;gap:8px"><span style="{{ r.tSt }}">{{ r.t }}</span><span style="{{ r.vSt }}">{{ r.v }}</span></div><span style="{{ r.sSt }}">{{ r.s }}</span><div style="{{ r.track }}"><div style="{{ r.fill }}"></div></div></div></div></sc-for>
 <div style="display:flex;gap:8px;padding-top:4px"><sc-for list="{{ ctxSheetActs }}" as="a" hint-placeholder-count="2"><div onClick="{{ a.onTap }}" style="{{ a.style }}">{{ a.label }}</div></sc-for></div>
 </div></sc-if>
-<sc-if value="{{ ctxBtnShown }}"><div data-ctxbtn="1" onClick="{{ onCtxBtn }}" style="{{ ctxBtnStyle }}"><div data-lqglass="dock" style="{{ ctxBtnGlass }}"></div><div data-ti="1" style="{{ ctxBtnIcon }}"></div></div></sc-if>
+<sc-if value="{{ ctxBtnShown }}"><div data-ctxbtn="1" onClick="{{ onCtxBtn }}" style="{{ ctxBtnStyle }}"><div data-lqglass="dock" data-lqbtn="1" style="{{ ctxBtnGlass }}"></div><div data-ti="1" style="{{ ctxBtnIcon }}"></div></div></sc-if>
 <sc-if value="{{ pillDetached }}">
 <div data-nopress="1" onClick="{{ onPillClick }}" onPointerDownCapture="{{ onPillPress }}" onPointerDown="{{ onPillDown }}" style="{{ pillFloatStyle }}">
 <sc-if value="{{ specular }}" hint-placeholder-val="{{ true }}">
@@ -1175,6 +1340,17 @@ visibility:on?"visible":"hidden",animation:on?(leaving?"navDimOut 340ms cubic-be
 // flickRestore 0.35 px/ms: a short quick flick off the edge glow (~70 px in 80 ms) projected short of half and was ignored
 const TUNING={off:{holdLockMs:0,holdLockPx:0,flickRestore:0.35,flickHide:0,eitherSide:false,axisDeg:60,autoHideFromDock:false,hideNudge:false},
 t1:{holdLockMs:400,holdLockPx:36,flickRestore:0.8,flickHide:0.8,eitherSide:true,axisDeg:70,autoHideFromDock:true,hideNudge:true}};
+// one surface for every menu, popover and sheet that opens from a control: the same fill, blur, corner and shadow
+// the product menu's secondary text: grey pulled toward the primary colour, inside its preview cards and under a row
+const SEC_IN="color-mix(in srgb, var(--fgSecondary) 70%, var(--fgPrimary))",SEC_ROW="color-mix(in srgb, var(--fgSecondary) 45%, var(--fgPrimary))";
+// a menu row: 40 tall in the chat and Cash menus as before, 44 (HIG's default touch size) in the product menu
+const SEP_ST={height:21,display:"flex",alignItems:"center",padding:"0 8px",flexShrink:0};
+const ROW_ST={display:"flex",alignItems:"center",gap:12,padding:"0 8px 0 12px",minHeight:40,cursor:"pointer",borderRadius:12},ROW_ST44=Object.assign({},ROW_ST,{minHeight:44});
+const MENU_SURF={borderRadius:28,background:"color-mix(in srgb, var(--bgSurfaceContainer) 78%, transparent)",
+backdropFilter:"blur(34px) saturate(180%)",WebkitBackdropFilter:"blur(34px) saturate(180%)",
+boxShadow:"0 12px 40px #0000004d, inset 0 0.5px 0 color-mix(in srgb, var(--bgSurfaceContainerInverted) 14%, transparent), 0 0 0 0.5px var(--strokeGlass)"};
+const MENU_IN="menuPop 240ms cubic-bezier(.2,.9,.24,1) both",MENU_OUT_MS=200,MENU_OUT="menuOut 200ms cubic-bezier(.4,0,1,1) both";
+const reducedMotion=()=>typeof window!=="undefined"&&!!window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SCREEN_W=402,SCREEN_H=874,PILL_W=72;
 // Drawbridge in the hand turns only this share of its angle (it turns about the finger, so a full turn swings the far end
 // below the screen); the release spring completes the turn
@@ -1224,7 +1400,7 @@ barWidth:382,barHeight:62,radius:32,itemGap:-8,pad:4,bottom:27,pillGap:8,
 pillMode:"center",barAlign:"center",labels:true,selection:"pill",selOp:0.14,
 shape:"rounded",pillSide:"right",iconOffset:12,splitGap:8,expanded:false,complement:true,pillHue:38,pillSat:0,pillLum:46,iconHue:50,iconSat:0,iconLum:92,iconLink:false,iconSatOffset:0,
 barRetract:"none",pillRetract:"none",hidden:false,autoHide:false,peek:10,gate:"none",lastGate:"left",mode:"gate",anchored:true,leftHanded:false,gatePeek:false,slidePeek:true,hiddenMark:"glow",
-netPeople:"ok",netHub:"ok",netBulletin:"ok",netStore:"ok",netScene:"healthy",netLive:false,vouchers:50,vFiles:18,vTx:9,vScene:null,idInd:"c4",isOk:"dots",aaOn:false,dockMode:"mini",ctxPill:true,ctxBtn:true,chatNoDock:true,edgeDock:true,miniSide:"right",dockAutoHide:true,dockDown:false,dockUp:false,tbVar:"std",tbBtnSz:40,tbEdge:false,tbBtns:2,tbPinMode:"app",tbCert:true,tbIndC:true,
+netPeople:"ok",netHub:"ok",netBulletin:"ok",netStore:"ok",netScene:"healthy",netLive:false,vouchers:50,vFiles:18,vTx:9,vScene:null,idInd:"c4",isOk:"dots",aaOn:false,dockMode:"mini",ctxPill:true,ctxBtn:true,chatNoDock:true,edgeDock:true,miniSide:"right",miniGlyph:"chev",dockAutoHide:true,dockDown:false,dockUp:false,tbVar:"std",tbBtnSz:40,tbEdge:false,tbBtns:2,tbPinMode:"app",tbCert:true,tbIndC:true,
 };
 // the three allowances behind the newer indicators: state key, name, the ticker's short name, allowance. Messages is
 // the old single allowance, so the first three indicators keep reading it alone
@@ -1302,6 +1478,25 @@ const BOOK_LAND=440,BOOK_OPEN=860;
 // edge (0.09 showed 2 pt after a swipe; the turn is steep near the parked pose)
 const NUDGE_P=0.14;
 const NEWCHAT_TR="transform 420ms cubic-bezier(.2,.9,.24,1), opacity 220ms ease";
+// the dock's icons drawn from symbols whose parts can move (same shapes at rest), for the tap motions
+// what the product menu shows about a product (placeholders: the .dot names, publishers, versions and the share each
+// product has of the vouchers spent are made up). certs are certifications (an outside party vouched for it), att are
+// attestations (claims the publisher signed on chain); "certified" also follows the Certified tweak, like the shield
+// after the title. vu: this product's share of the Messages, Files and Transactions vouchers spent so far
+const APP_INFO={
+news:{dot:"news.dot",pub:"Daily Relay",ver:"2.8.0",certs:["audited"],att:["open","notrack"],perms:["notif","storage"],vu:[0.3,0.1,0]},
+gallery:{dot:"gallery.dot",pub:"Lumen Labs",ver:"4.1.3",certs:[],att:["repro"],perms:["camera","location","storage"],vu:[0.05,0.55,0]},
+collect:{dot:"collectibles.dot",pub:"Pocket Studio",ver:"3.2.0",certs:["audited"],att:["open","repro"],perms:["camera","location","notif","storage"],vu:[0.1,0.3,0.4]},
+game:{dot:"autumnfortress.dot",pub:"Ember Forge",ver:"0.9.6",certs:[],att:["repro"],perms:["mic","notif","wallet"],vu:[0.05,0.15,0.6]},
+paint:{dot:"paint.dot",pub:"Mini Apps Collective",ver:"1.3.0",certs:[],att:["open"],perms:["storage"],vu:[0,0.2,0]},
+};
+const appInfo=(id)=>Object.assign({dot:id+".dot",pub:"Mini Apps Collective",ver:"1.0.4",certs:[],att:["open"],perms:[],vu:[0.02,0,0.05]},APP_INFO[id]||{});
+// every permission a product can ask for, in a fixed order, so the strip always reads the same way
+const PERMS=[["camera","Camera","./assets/idbar/camera.svg"],["mic","Microphone","./assets/idbar/mic.svg"],["location","Location","./assets/idbar/map-pin.svg"],
+["contacts","Contacts","./assets/idbar/user.svg"],["notif","Notifications","./assets/idbar/bell.svg"],["storage","Files","./assets/idbar/folder.svg"],["wallet","Payments","./assets/idbar/wallet.svg"]];
+const BADGES={certified:["Certified","./assets/idbar/shield.svg",1],audited:["Audited","./assets/idbar/badge-check.svg",1],
+open:["Open Source","./assets/idbar/code.svg",0],repro:["Reproducible","./assets/idbar/box.svg",0],notrack:["No Trackers","./assets/idbar/eye-off.svg",0]};
+const FX_ICON=(h)=>({"#ic-wallet":"#fx-wallet","#ic-pin-empty":"#fx-pin","#ic-apps":"#fx-apps","#ic-ellipsis":"#fx-dots"})[h]||h;
 const TABS=[
 {label:"Chats",icon:"#ic-chats",viewBox:"0 0 24 24",iconSize:28},
 {label:"Pocket",icon:"#ic-wallet",viewBox:"0 0 24 24",iconSize:28},
@@ -1370,6 +1565,8 @@ window.addEventListener("pointerdown",(e)=>{if(this.state.miniRecents&&!(e.targe
 if(this.state.dockMode!=="mini"||this.state.dockMini||inDock(e.target)||(e.target&&e.target.closest&&e.target.closest("[data-keepdock]")))return;this.miniCollapse();},true);
 window.addEventListener("pointerdown",(e)=>{if(!this._tbNoScr||this._tbKind!=="collapse"||this.state.idCompact)return;const t=e.target;if(!t||!t.closest||!t.closest("[data-idscroll]"))return;this.ss({idCompact:true,idMenu:false,idPop:false});},true);
 window.addEventListener("scroll",(e)=>{const t=e.target;
+// a menu that scrolls inside itself (the product menu past the dock) is not the screen scrolling
+if(t&&t.closest&&t.closest('[role="menu"]'))return;
 // Collapses: so does a scroll anywhere on the screen (a few points of it, so a bounce or a layout nudge doesn't)
 if(t&&t.closest&&t.closest("[data-screen]")){const y=t.scrollTop||0,y0=t._miniY==null?0:t._miniY;t._miniY=y;
 if(this.state.dockMode==="mini"&&!this.state.dockMini&&!this.autoOff()){const M=this._miniS&&this._miniS.t===t?this._miniS:(this._miniS={t,acc:0});M.acc+=Math.abs(y - y0);if(M.acc>8){this._miniS=null;this.miniCollapse();}}}
@@ -1595,7 +1792,7 @@ else{this.driveGlass();setTimeout(()=>{if(tr)tr.style.transition="";if(rv)rv.sty
 appPress(e,withLong){const bar=e&&e.currentTarget&&e.currentTarget.closest?e.currentTarget.closest("[data-idbar]"):null;
 const btn=bar&&bar.querySelector("[data-idapp]"),plate=bar&&bar.querySelector("[data-idlogo] > div");
 if(btn&&plate){const k=bar.getBoundingClientRect().width / 402||1,b=btn.getBoundingClientRect(),pr=plate.getBoundingClientRect();
-const tn=document.documentElement.dataset.turn==="on";this.ss({idPress:true,idPressW:Math.max((tn?b.height:b.width)/ k,Math.round(((tn?pr.bottom - b.top:pr.right - b.left))/ k+8))});}
+const tn=document.documentElement.dataset.turn==="on";this.ss({idPress:true,idPressIcon:!withLong,idPressW:Math.max((tn?b.height:b.width)/ k,Math.round(((tn?pr.bottom - b.top:pr.right - b.left))/ k))});}
 else this.ss({idPress:true});
 if(withLong)return;const x0=e.clientX,y0=e.clientY;
 const end=()=>{if(this.state.idPress)this.ss({idPress:false});window.removeEventListener("pointermove",mv,true);window.removeEventListener("pointerup",end,true);window.removeEventListener("pointercancel",end,true);};
@@ -1714,8 +1911,8 @@ if(gOn!==!!this._gTurn){this._gTurn=gOn;clearTimeout(this._gTurnT);if(!gOn&&(st.
 // upright, on the way in)
 const SEL="[data-tc], [data-tg], [data-ti]:not([data-ti='l'])",
 tiV=()=>{if(this._tiV&&cur==="on")return this._tiV;const tl=document.querySelector("[data-ti='l']"),ia=document.querySelector("[data-idapp]"),sc=document.querySelector("[data-screen]");
-let v={ti:"28px -16px",ia:"8px 4px"};if(tl&&ia&&sc){const k=sc.getBoundingClientRect().width / 402||1,a=ia.getBoundingClientRect(),d=Math.round((tl.getBoundingClientRect().left - a.left)/ k),w=Math.round(a.width / k);
-v={ti:(28 - d)+"px "+(-16+d)+"px",ia:(28 - w / 2)+"px "+(-16+w / 2)+"px"};}this._tiV=v;rt.style.setProperty("--tiX",v.ti);rt.style.setProperty("--iaX",v.ia);return v;},
+let v={ti:"34px -16px",ia:"14px 4px"};if(tl&&ia&&sc){const k=sc.getBoundingClientRect().width / 402||1,a=ia.getBoundingClientRect(),d=Math.round((tl.getBoundingClientRect().left - a.left)/ k),w=Math.round(a.width / k);
+v={ti:(34 - d)+"px "+(-16+d)+"px",ia:(34 - w / 2)+"px "+(-16+w / 2)+"px"};}this._tiV=v;rt.style.setProperty("--tiX",v.ti);rt.style.setProperty("--iaX",v.ia);return v;},
 swap=(el,B,dir)=>{const A={rotate:"0deg",translate:"0px 0px"},f=dir>0?[A,B]:[B,A];
 return el.animate([Object.assign({opacity:1,filter:"blur(0px)"},f[0]),Object.assign({opacity:0,filter:"blur(10px)",offset:0.38,easing:"steps(1,end)"},f[0]),Object.assign({opacity:0,filter:"blur(10px)",offset:0.46},f[1]),Object.assign({opacity:1,filter:"blur(0px)"},f[1])],{duration:440,easing:"linear",fill:"both"});},
 ttl=(dir)=>{const v=tiV(),tl=document.querySelector("[data-ti='l']"),ia=document.querySelector("[data-idapp]");
@@ -1870,11 +2067,22 @@ if(best){e.preventDefault();e.stopPropagation();best.click();}
 window.addEventListener("click",this._hitFix,true);
 this._pressIn=(e)=>{
 const t=e.target&&e.target.closest?e.target.closest('[style*="cursor: pointer"]'):null;
-if(!t||t.closest("[data-nopress]")||!t.closest("[data-screen]"))return;
-const r=t.getBoundingClientRect(),m=Math.max(r.width,r.height)/((this.state.scale||1));
-const k=m<64?0.9:m<140?0.95:0.985;
+if(!t||t.closest("[data-nopress]:not([data-nopress='0'])")||!t.closest("[data-screen]"))return;
 if(this._pressAnim)this._pressAnim.cancel();
-this._pressEl=t;this._pressXY=[e.clientX,e.clientY];this._pressAt=performance.now();this._pressK=k;
+if(this._pressEl&&this._pressMode==="glass")this._pressEl.removeAttribute("data-gpress");
+this._pressEl=t;this._pressXY=[e.clientX,e.clientY];this._pressAt=performance.now();this._pressAnim=null;
+const rm=reducedMotion();
+// a floating control with its own glass: the glass swells (CSS, data-gpress), nothing else moves
+if(t.querySelector(':scope > [data-lqbtn="1"]:not([data-idring])')){this._pressMode="glass";t.setAttribute("data-gpress","1");return;}
+// an app in the dock or the launcher: a tap does nothing to it (a tap on the open tab collapses the dock, and anything
+// scaled in the dock spills out of its glass). A long press that brings its menu up lifts a launcher icon (not a dock
+// tab, for the same reason) until the menu goes; the dim around it does the rest
+if(t.hasAttribute("data-app-id")){this._pressMode="lift";
+if(!rm&&t.animate&&!t.closest("[data-dockrow]"))this.liftWatch(t);return;}
+// content (rows, cards, tiles): it gives way under the finger, as before
+const r=t.getBoundingClientRect(),m=Math.max(r.width,r.height)/((this.state.scale||1));
+const k=rm?1:m<64?0.9:m<140?0.95:0.985;
+this._pressMode="content";this._pressK=k;
 this._pressAnim=t.animate?t.animate([{scale:"1",opacity:1},{scale:String(k),opacity:0.82}],{duration:110,easing:"cubic-bezier(.3,0,.5,1)",fill:"forwards"}):null;
 };
 this._pressOut=(e)=>{
@@ -1882,15 +2090,17 @@ const t=this._pressEl;if(!t)return;
 const moved=Math.hypot(e.clientX - this._pressXY[0],e.clientY - this._pressXY[1])>=10;
 if(e.type==="pointermove"&&!moved)return;
 this._pressEl=null;
-const k=this._pressK,held=this._pressAnim;
+const k=this._pressK,held=this._pressAnim,mode=this._pressMode;
+const wait=Math.max(0,90 -(performance.now()- this._pressAt));
+if(mode==="glass"){const off=()=>t.removeAttribute("data-gpress");wait?setTimeout(off,wait):off();return;}
+if(mode==="lift"){if(!moved&&performance.now()- this._pressAt<450&&this.state.menuFor==null&&t.closest("[data-dockrow]"))this.dockFx(t);return;}
 const back=()=>{
-if(!t.animate)return;
+if(!t.animate){if(held)held.cancel();return;}
 const a2=t.animate([{scale:String(k),opacity:0.82},{scale:"1",opacity:1}],{duration:moved?160:360,easing:moved?"ease-out":"cubic-bezier(.34,1.56,.64,1)"});
 if(held)held.cancel();
 a2.onfinish=()=>a2.cancel();
 };
-const wait=Math.max(0,90 -(performance.now()- this._pressAt));
-wait?setTimeout(back,wait):back();
+setTimeout(back,Math.max(wait,40));
 };
 window.addEventListener("pointerdown",this._pressIn);
 ["pointerup","pointercancel","pointermove"].forEach((k)=>window.addEventListener(k,this._pressOut));
@@ -1970,11 +2180,7 @@ const vq=Math.max(0,Math.min(V_MAX,Math.round(s.vouchers))),vf=vq / V_MAX,low=vq
 const fill=low?"var(--fgWarning)":"var(--fgPrimary)",track=empty?"color-mix(in srgb, var(--fgError) 40%, transparent)":"var(--fgTertiary)";
 const close=(f)=>()=>{this.ss({idMenu:false});this.tbShrinkSoon(800);if(f)f();};
 const icon=(n)=>({width:20,height:20,flexShrink:0,background:"var(--fgPrimary)",WebkitMask:"url("+n+") center / contain no-repeat",mask:"url("+n+") center / contain no-repeat"});
-const sheet={borderRadius:32,boxSizing:"border-box",padding:8,display:"flex",flexDirection:"column",
-background:"color-mix(in srgb, var(--bgSurfaceContainer) 74%, transparent)",
-backdropFilter:"blur(34px) saturate(180%)",WebkitBackdropFilter:"blur(34px) saturate(180%)",
-boxShadow:"0 8px 40px #0000001f, inset 0 0.5px 0 color-mix(in srgb, var(--bgSurfaceContainerInverted) 14%, transparent), 0 0 0 0.5px var(--strokeGlass)",
-animation:"menuPop 240ms cubic-bezier(.2,.9,.24,1) both"};
+const sheet=Object.assign({},MENU_SURF,{boxSizing:"border-box",padding:8,display:"flex",flexDirection:"column",animation:MENU_IN});
 const name=spa?miniDef.name:"";
 const mid=spa?miniDef.id:null,closeP=(patch,fx)=>{this.haptic(fx||"light");this.ss(Object.assign({idMenu:false},patch||{}));this.tbShrinkSoon(800);};
 const pinItems=spa&&this.isPin2(s)?[
@@ -1993,7 +2199,7 @@ const items=spa?pinItems.concat([
 {label:"Close app",iconStyle:icon("./assets/idbar/x.svg"),onTap:close(()=>this.closeApp())},
 ]):[];
 const away=s.lqOpen||s.expanded||s.inputMode||s.appsOpen||s.chatOpen!=null,down=s.gate!=="none"||s.barRetract!=="none"||this.dockLowered();
-const lift=this._ncLift=bottomOffset+s.barHeight+15 - 34;
+const lift=this._ncLift=bottomOffset+s.barHeight+8 - 34;
 const dot=(d)=>({width:d,height:d,borderRadius:"50%",flexShrink:0,background:NET_FG[worst],animation:pulse(worst)});
 const nfill=empty?0:Math.max(1,Math.ceil(vf*4));
 // the newer indicators (Figma "ID Bar · Network × vouchers indicator", blocks 1, 1b, 8, 9, 10, 12B): every voucher
@@ -2058,13 +2264,85 @@ const tbKind=std?"none":tallOn?(tv==="tall"||pinned?"none":"collapse"):(pinned?"
 const compact=tallOn&&tbKind==="collapse"&&!!s.idCompact;
 const inBar=std?acts.slice(0,2):tallOn&&!(compact&&tv==="shrink")?acts.slice(0,2):[];
 const menuActs=std?(spa?TBA.filter((a)=>!inBar.some((b)=>b.id===a.id)):[]):!spa||tv==="now"?[]:acts.filter((a)=>inBar.indexOf(a)<0);
+// the product menu (a product open, not a chat or Cash). The title bar already shows the product's name and icon, so the
+// menu doesn't repeat them: a quiet passport (its .dot address first and largest, who publishes it, what vouches for it), two small meters
+// (the permissions it holds, the vouchers it spent), then two switches and Close. No product buttons here. Switches,
+// not checkmarks: their off state reads at a glance, and the line under each says what it does now (HIG Toggles).
+// Every value is idMenu… so the exit ghost keeps all of it
+const appMenu=spa&&!chatRow&&!cashOpen,menuFloor=bottomOffset+s.barHeight+12; // it stops 12 above the dock and scrolls past that
+const amV=(()=>{if(!appMenu)return{idMenuApp:false,idMenuCloseOn:false,idMenuBody:{},idMenuColA:{},idMenuColB:{}};
+const inf=appInfo(mid),au=(s.autoUpd||{})[mid]!==false,keep=(s.favs||[]).indexOf(mid)>-1;
+const ic=(n,z)=>Object.assign(icon(n),{width:z,height:z});
+const bk=(s.tbCert?["certified"]:[]).concat(inf.certs.filter((x)=>x!=="certified"),inf.att).filter((x)=>BADGES[x]);
+// every badge it could carry, in one fixed order: the ones it has in the primary colour, the ones it hasn't faint; a tap
+// says which in a tooltip under the icon ("Audited" / "Not audited"), gone after 2.5 s or on the next tap
+const BMISS={certified:"Not certified",audited:"Not audited",open:"Closed source",repro:"Not reproducible",notrack:"May use trackers"};
+const tip=s.idMenuTip,bkeys=Object.keys(BADGES);
+const badges=bkeys.map((k,n)=>{const B=BADGES[k],has=bk.indexOf(k)>-1,txt=has?B[0]:BMISS[k];return{aria:txt,
+onTap:()=>{this.haptic("light");clearTimeout(this.tipT);const nx=tip===k?null:k;this.ss({idMenuTip:nx});if(nx)this.tipT=setTimeout(()=>this.ss({idMenuTip:null}),2500);},
+hit:{width:32,height:32,borderRadius:16,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",
+background:tip===k?"color-mix(in srgb, var(--fgPrimary) 12%, transparent)":"transparent"},
+icon:Object.assign(ic(B[1],18),{flexShrink:0,background:has?"var(--fgPrimary)":"color-mix(in srgb, var(--fgPrimary) 30%, transparent)"})};});
+const tipN=bkeys.indexOf(tip),tipTxt=tipN>-1?(bk.indexOf(tip)>-1?BADGES[tip][0]:BMISS[tip]):"";
+const granted=PERMS.filter((q)=>inf.perms.indexOf(q[0])>-1);
+let uA=0,mA=0;const vr=VT.map((v,i)=>{const max=v[3],rem=Math.max(0,Math.min(max,Math.round(s[v[0]]||0))),used=(inf.vu[i]||0)*(max - rem);uA+=used;mA+=max;
+return{label:v[1],pc:Math.round(100*used / max)};});
+const vt=Math.round(100*uA / mA),vOn=vr.filter((r)=>r.pc>0);
+// two quiet tiles, a number each. A tap turns the tile solid and opens the list under them, one row per item at
+// the menu's own row size, so it reads as an answer and not as a footnote; one open at a time
+const det=s.idMenuDet,VIC=["./assets/idbar/message.svg","./assets/idbar/folder.svg","./assets/idbar/wallet.svg"];
+const detRows=det==="perm"?(granted.length?granted.map((q)=>({icon:ic(q[2],20),label:q[1],val:""})):[{icon:null,label:"No permissions granted",val:""}])
+:det==="vou"?(vOn.length?vr.map((r,n)=>({icon:ic(VIC[n],20),label:r.label,val:r.pc+"%",pc:r.pc})).filter((r)=>r.pc>0):[{icon:null,label:"Nothing used yet",val:""}]):[];
+const tile=(k,num,label,aria)=>{const on=det===k;return{num,label,aria,open:on?"true":"false",
+onTap:()=>{this.haptic("light");this.ss({idMenuDet:on?null:k,idMenuTip:null});},
+numSt:{fontSize:17,lineHeight:"22px",fontWeight:600,fontVariantNumeric:"tabular-nums",color:on?"var(--bgSurfaceMain)":"var(--fgPrimary)"},
+labSt:{fontSize:13,lineHeight:"18px",color:on?"var(--bgSurfaceMain)":"color-mix(in srgb, var(--fgSecondary) 25%, var(--fgPrimary))"},
+style:{flex:"1 1 0",minWidth:0,display:"flex",flexDirection:"column",padding:"8px 12px",borderRadius:14,cursor:"pointer",
+background:on?"var(--fgPrimary)":"color-mix(in srgb, var(--fgPrimary) 6%, transparent)",transition:reducedMotion()?"none":"background 180ms ease, scale 160ms ease"}};};
+const sw=(label,sub,on,tap,ico)=>({label,sub,role:"switch",checked:on?"true":"false",iconStyle:ic(ico,20),sw:true,
+swTrack:{width:46,height:28,borderRadius:14,flexShrink:0,position:"relative",marginLeft:8,
+background:on?"var(--bgAccent)":"color-mix(in srgb, var(--fgPrimary) 18%, transparent)",transition:reducedMotion()?"none":"background 200ms ease"},
+swKnob:{position:"absolute",top:2,left:2,width:24,height:24,borderRadius:12,background:"#ffffff",boxShadow:"0 1px 3px #0000004d, 0 0 0 0.5px #0000000f",
+transform:on?"translateX(18px)":"none",transition:reducedMotion()?"none":"transform 240ms cubic-bezier(.3,1.3,.5,1)"},
+onTap:()=>{this.haptic("light");tap();}});
+const rows=[
+sw("Always Update",au?"Latest stable · "+inf.ver:"Off · stays on "+inf.ver,au,()=>this.ss({autoUpd:Object.assign({},s.autoUpd,{[mid]:!au})}),"./assets/idbar/update.svg"),
+sw("Keep in Apps","",keep,()=>this.ss({favs:keep?(s.favs||[]).filter((x)=>x!==mid):(s.favs||[]).concat([mid])}),"./assets/idbar/grid.svg"),
+{sep:true},{label:"Close",iconStyle:icon("./assets/idbar/x.svg"),onTap:close(()=>this.closeApp())}];
+const closeTap=close(()=>this.closeApp());
+// Autumn Fortress on its side: 328 across but plenty along, so two columns side by side, split by a hairline
+const turned=typeof document!=="undefined"&&document.documentElement.dataset.turn==="on";
+// the info part sits in a light frame (20, concentric with the menu's 28 at its 8 inset), so it reads as one block
+// apart from the commands; the frame does the separator's job
+const frame={border:"1px solid color-mix(in srgb, var(--fgPrimary) 13%, transparent)",borderRadius:20,background:"color-mix(in srgb, var(--fgPrimary) 3%, transparent)",padding:"2px 0 6px",boxSizing:"border-box"};
+// on its side Close stays in the switches' column but drops to its foot, apart from the switches (the separator and
+// Close are pushed down; the column is as tall as the framed info beside it)
+if(turned)rows[rows.length - 2].sepSt=Object.assign({},SEP_ST,{marginTop:"auto"});
+return{idMenuApp:true,idMenuSepA:false,idMenuCloseOn:false,idMenuCloseTap:closeTap,idMenuCloseIcon:icon("./assets/idbar/x.svg"),idMenuCloseRow:ROW_ST44,idMenuBody:turned?{display:"flex",alignItems:"stretch"}:{},
+// on its side the frame is as tall as the switch column, so the tiles sit at its foot (level with Close) and the
+// address at its top, instead of leaving a gap under the tiles
+idMenuColA:Object.assign({},frame,turned?{flex:"1 1 0",minWidth:0,display:"flex",flexDirection:"column",justifyContent:"space-between"}:{marginBottom:6}),
+idMenuColB:turned?{display:"flex",flexDirection:"column",flex:"1 1 0",minWidth:0,marginLeft:8,paddingLeft:8,borderLeft:"1px solid color-mix(in srgb, var(--fgTertiary) 50%, transparent)"}:{},idMenuPub:inf.pub,idMenuDot:inf.dot,idMenuBadges:badges,idMenuBadgesOn:badges.length>0,
+idMenuTiles:[tile("perm",granted.length+"/"+PERMS.length,"Permissions",granted.length+" of "+PERMS.length+" permissions granted. Show which"),
+tile("vou",vt+"%","Usage",vt+"% of your free usage spent. Show which")],
+idMenuDetOn:!!det,idMenuDetRows:detRows,idMenuDetAria:det==="perm"?"Permissions granted":"Usage",
+idMenuDetSt:{display:"flex",flexDirection:"column",padding:"6px 4px 2px",animation:reducedMotion()?"none":"idDetIn 220ms cubic-bezier(.2,.9,.3,1)"},
+idMenuTipOn:tipN>-1,idMenuTipText:tipTxt,
+idMenuTipSt:{position:"absolute",zIndex:3,top:88,left:Math.max(4,4+tipN*36 - 8),padding:"6px 10px",borderRadius:10,whiteSpace:"nowrap",
+fontSize:13,lineHeight:"18px",background:"var(--fgPrimary)",color:"var(--bgSurfaceMain)",boxShadow:"0 4px 14px #00000040",
+animation:reducedMotion()?"none":"idDetIn 160ms ease-out"},
+idMenuTipArrow:{position:"absolute",top:-4,left:20+tipN*36 - Math.max(4,4+tipN*36 - 8)- 4,width:8,height:8,rotate:"45deg",background:"var(--fgPrimary)",borderRadius:1},
+idMenuRows:rows};})();
 // in the tall variants (every screen, one bar) the indicator keeps its form and just gets narrower: shorter tracks and pill segments
 const nw=tallOn&&s.tbIndC!==false,gW=nw?26:GP_W,tc=ind==="c1"?"one":ind==="c2"?"med":ind==="c3"?"three":ind==="cn"?"nets":"off",split=ind==="c4",cm=tc!=="off"||split;
 // Standard's geometry: back 44, buttons 44 four apart, the indicator 44, 16 from the edges. Titles always sit at the left
 const BS=s.tbBtnSz||40,BR=BS / 2;
 // no back chevron in a product (it leaves by system Back or the dock); a chat, Cash, Settings and a product's inner page keep theirs
 // Settings is a tab of its own, not a pushed page: no back button there in any mode (the dock leads out)
-const stdBack=std&&!tweak&&pushed,appBtn=std&&spa&&!tweak,stdL=16+(stdBack?BS:0)+(appBtn?BS+(stdBack?8:0):0),stdR=16+(cm?BS:64)+inBar.reduce((w)=>w+BS+4,0)+(tweak?120:0);
+// a chat's (and Cash's) title works as a product's inner page: one pill, the back button is its circle and the name opens a menu
+// back pressed on an inner page: the page slides out for 340 ms before it is gone, but the title joins the icon at once,
+// with the slide, not after it
+const appBtn=std&&(spa||!!chatRow||cashOpen)&&!tweak,appBack=appBtn&&pushed&&!(subOn&&s.subLeaving),stdBack=std&&!tweak&&pushed&&!appBtn,stdL=10+(stdBack?BS:0)+(appBtn?BS:0),stdR=10+(cm?BS:64)+inBar.reduce((w)=>w+BS+8,0)+(tweak?120:0);
 // no centred titles: every product starts its title at the left, next to the product button (TB_STD's "c"/"l" is ignored)
 const stdC=false,stdSym=Math.max(stdL,stdR)+8,stdCW=SCREEN_W - 2*stdSym,stdLR=stdCW>=72?[stdSym,stdSym]:[stdL+8,stdR+8];
 this._aaSpa=!!s.aaOn&&spa&&!tweak&&miniDef.id!=="settings";
@@ -2136,7 +2414,7 @@ onAaMiniOpen:a?()=>this.openApp(a.id):null,
 onAaMiniClose:(e)=>{if(e&&e.stopPropagation)e.stopPropagation();this.haptic("light");this.closeApp();},
 aaMiniCloseStyle:{width:36,height:36,borderRadius:18,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer"},
 aaMiniCloseGlyph:Object.assign(icon("./assets/idbar/x.svg"),{opacity:0.8})};})(),
-stdGlassOn:false,stdBackGlass:{display:"none"},idAppBtnShown:false,onIdApp:null,
+stdGlassOn:false,stdBackGlass:{display:"none"},idPlateGlass:{display:"none"},idNoPress:"0",idAppNoPress:"0",idAppBtnShown:false,onIdApp:null,
 tbActs:acts.slice(0,2).map((a)=>{const on=inBar.indexOf(a)>=0;return{onTap:actTap(a),lqOn:false,lqStyle:{display:"none"},
 box:{position:"relative",flexShrink:0,width:on?32:0,height:on?32:0,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",opacity:on?1:0,pointerEvents:on?"auto":"none",transition:"width 260ms cubic-bezier(.2,.9,.24,1), opacity 200ms ease",WebkitTapHighlightColor:"transparent"},
 bg:Object.assign({borderRadius:"50%"},tbGlass),
@@ -2196,10 +2474,10 @@ const core=med?[vMin>0?{cx:16,cy:16,r:Math.max(1.6,vMin*7.5),fill:vcol(vMin),tra
 for(let i=0;i<4;i++)out["icC"+i]=core[i]||HID;
 return out;})(),
 idRightGroupStyle:{display:"flex",alignItems:"center",gap:tallOn?8:6,flexShrink:0,transformOrigin:"100% 50%",transform:shR,transition:"transform "+TBT},
-onIdLogo:spa?(e)=>{if(Date.now()-(this._idLongAt||0)<700||Date.now()-(this._idSwipeAt||0)<400)return;if(e&&e.target&&e.target.closest&&e.target.closest("[data-idshield]")){this.haptic("light");this.toast(miniDef.name+" is a certified app · placeholder");return;}this.haptic("light");if(s.idMenu)this.tbShrinkSoon(800);this.ss({idMenu:!s.idMenu,idPop:false});}:null,
+onIdLogo:spa||chatRow||cashOpen?(e)=>{if(Date.now()-(this._idLongAt||0)<700||Date.now()-(this._idSwipeAt||0)<400)return;if(e&&e.target&&e.target.closest&&e.target.closest("[data-idshield]")){this.haptic("light");this.toast(miniDef.name+" is a certified app · placeholder");return;}this.haptic("light");if(s.idMenu)this.tbShrinkSoon(800);this.ss({idMenu:!s.idMenu,idPop:false,idMenuDet:null});}:null,
 // the prototype's Tweak Docklet hides under a long press on the ID (logo and name), on every screen: 500 ms without
 // moving more than 10 px; the click that follows doesn't also open the product menu
-onIdDown:tweak?null:(e)=>{const x0=e.clientX,y0=e.clientY;clearTimeout(this._idLongT);if(spa){if(appBtn)this.appPress(e,true);else this.ss({idPress:true});}
+onIdDown:tweak?null:(e)=>{const x0=e.clientX,y0=e.clientY;clearTimeout(this._idLongT);if(spa||chatRow||cashOpen){if(appBtn)this.appPress(e,true);else this.ss({idPress:true});}
 const end=()=>{clearTimeout(this._idLongT);if(this.state.idPress)this.ss({idPress:false});window.removeEventListener("pointermove",mv,true);window.removeEventListener("pointerup",end,true);window.removeEventListener("pointercancel",end,true);};
 const mv=(ev)=>{if(Math.hypot(ev.clientX - x0,ev.clientY - y0)>10)end();};
 window.addEventListener("pointermove",mv,true);window.addEventListener("pointerup",end,true);window.addEventListener("pointercancel",end,true);
@@ -2238,11 +2516,73 @@ pillBoxStyle:{display:"flex",alignItems:"center",gap:4,padding:"3px 4px",borderR
 pillSegs:[0,1,2,3].map((i)=>({style:{width:nw?5:8,height:4,borderRadius:1,background:i<nfill?fill:"var(--fgTertiary)"}})),
 idSheetOpen:!!(s.idMenu||s.idPop),
 onIdSheetClose:()=>{this.ss({idMenu:false,idPop:false});this.tbShrinkSoon(800);},
-idMenuOpen:!!s.idMenu,
-idMenuStyle:Object.assign({},sheet,{position:"absolute",zIndex:81,left:12,top:80,width:238,transformOrigin:"24px 0"}),
-idMenuItems:menuActs.map((a)=>({label:a.label,iconStyle:icon(a.icon),onTap:close(()=>this.toast(a.label+" · product action"))})).concat(menuActs.length&&items.length?[{sep:true}]:[],items).map((m)=>Object.assign({sep:false,label:null},m)),
-idPopOpen:!!s.idPop,
-idPopStyle:Object.assign({},sheet,{position:"absolute",zIndex:81,right:12,top:80,width:272,transformOrigin:"calc(100% - 30px) 0"}),
+idMenuOpen:!!s.idMenu,...amV,
+idMenuStyle:this.fromSrc(s.idMenu,"[data-idlogo]",{position:"absolute",zIndex:81,left:10,top:80,width:appMenu?280:238,transformOrigin:"24px 0"},sheet,appMenu?{maxHeight:SCREEN_H - 80 - menuFloor,overflowY:"auto",overscrollBehavior:"contain"}:{}),
+idMenuItems:appMenu?amV.idMenuRows.map((m)=>Object.assign({sep:false,label:null,sub:"",role:"menuitem",checked:"",rowSt:ROW_ST44,sw:false,sepSt:SEP_ST},m)):menuActs.map((a)=>({label:a.label,iconStyle:icon(a.icon),onTap:close(()=>this.toast(a.label+" · product action"))})).concat(menuActs.length&&items.length?[{sep:true}]:[],chatRow?[
+{label:"View profile",iconStyle:icon("./assets/idbar/info.svg"),onTap:close(()=>this.toast(chatRow.name+" · profile · placeholder"))},
+{label:"Search in chat",iconStyle:icon("./assets/idbar/search.svg"),onTap:close(()=>this.toast("Search in chat · placeholder"))},
+{label:"Pin chat",iconStyle:icon("./assets/idbar/pin.svg"),onTap:close(()=>this.toast("Chat pinned · placeholder"))},
+{label:"Share contact",iconStyle:icon("./assets/idbar/share.svg"),onTap:close(()=>this.toast("Contact shared · placeholder"))},
+{sep:true},
+{label:"Close chat",iconStyle:icon("./assets/idbar/x.svg"),onTap:close(()=>{if(this._chatBack)this._chatBack();})},
+]:cashOpen?[
+{label:"Send",iconStyle:icon("./assets/idbar/upload.svg"),onTap:close(()=>this.toast("Send · placeholder"))},
+{label:"History",iconStyle:icon("./assets/idbar/clock.svg"),onTap:close(()=>this.toast("Cash history · placeholder"))},
+{label:"About Cash",iconStyle:icon("./assets/idbar/info.svg"),onTap:close(()=>this.toast("Cash · placeholder"))},
+{sep:true},
+{label:"Close Cash",iconStyle:icon("./assets/idbar/x.svg"),onTap:close(()=>{clearTimeout(this.cardT);this.ss({cardOpen:null,cardClosing:null});})},
+]:items).map((m)=>Object.assign({sep:false,label:null,sub:"",role:"menuitem",checked:"",rowSt:ROW_ST,sw:false,sepSt:SEP_ST},m)),
+idPopOpen:!!s.idPop,idStatOpen:s.idPop?"1":"0",
+idPopStyle:this.fromSrc(s.idPop,"[data-idstat]",{position:"absolute",zIndex:81,left:SCREEN_W - 10 - 260,top:80,width:260,transformOrigin:"calc(100% - 30px) 0"},sheet),
+// the status popover: a glance, not a menu (its rows are not buttons), so smaller than the menus: 14 names, 12 titles
+// and notes, 16 icons, rows 32 tall, 260 wide, the menus' insets and separator line. One kind of
+// row for networks and allowance alike: icon, name, the value on the right (every value ends on the same edge; an
+// allowance's 16 ring sits just before its percent), and only when something is wrong a line saying what it means.
+// Colours are the indicator's on the bar: slow yellow, offline red, grey while reconnecting; a type running low is
+// yellow all through, used up red. Text in those colours is mixed toward the primary so it reads on either theme
+...(()=>{const WARN_T="color-mix(in srgb, var(--fgWarning) 50%, var(--fgPrimary))",ERR_T="color-mix(in srgb, var(--fgError) 33%, var(--fgPrimary))",
+SRX="color-mix(in srgb, var(--fgSecondary) 45%, var(--fgPrimary))";
+const val=(c)=>({fontSize:14,lineHeight:"20px",whiteSpace:"nowrap",fontVariantNumeric:"tabular-nums",color:c});
+// a row in trouble takes its colour all through: icon, name and the line under it (text in the contrast-safe mixes)
+const nameSt=(c)=>({flex:1,minWidth:0,fontSize:14,lineHeight:"20px",color:c||"var(--fgPrimary)"}),noteSt=(c)=>({fontSize:12,lineHeight:"16px",paddingRight:26,color:c||SRX});
+const badge=(bg)=>({position:"relative",width:32,height:32,flexShrink:0,borderRadius:16,background:bg,display:"flex",alignItems:"center",justifyContent:"center"});
+// what each chain carries is placeholder copy
+const DOES={netPeople:"Sign-in and contacts",netHub:"Payments",netBulletin:"Messages",netStore:"Files"};
+const SW={ok:"Connected",slow:"Slow",offline:"Offline",connecting:"Connecting"};
+// under a "Networks" title the word Chain only repeats; the full name stays for VoiceOver
+const NAME_S={netPeople:"People",netHub:"Hub",netBulletin:"Bulletin",netStore:"Store"};
+const order=probs.concat(NETS.filter(([k])=>s[k]==="ok"));
+const popNet=order.map(([k,n])=>{const st=s[k],c=NET_FG[st],d=DOES[k];// every network says how it is on the right, then signal bars like a phone's, in the same right-hand column as the
+// allowance arches: all four when it is fine (in the grey of "Connected"), two in yellow when slow, none (red empty
+// bars) when offline, and the bars filling one after another in grey while it connects
+const lit=st==="ok"?4:st==="slow"?2:0,bc=st==="ok"?SRX:st==="slow"?"var(--fgWarning)":"var(--fgTertiary)",
+dim=st==="offline"?"color-mix(in srgb, var(--fgError) 45%, transparent)":"color-mix(in srgb, var(--fgPrimary) 16%, transparent)";
+const bars=[4,7,10,13].map((h,i)=>({st:{width:2.5,height:h,borderRadius:1,flexShrink:0,background:i<lit||st==="connecting"?bc:dim,
+transition:"background 300ms ease",animation:st==="connecting"&&!reducedMotion()?"sigScan 1.2s ease-in-out "+(i*150)+"ms infinite":"none"}}));
+// no state word on the right: the bars say it (the state stays in the VoiceOver label)
+return{aria:n+": "+SW[st],name:NAME_S[k],val:"",ring:false,dot:null,bars,
+valSt:val(st==="slow"?WARN_T:st==="offline"?ERR_T:SRX),
+note:st==="slow"?d+" may take longer.":st==="offline"?d+(d.endsWith("s")?" are":" is")+" paused until it's back.":st==="connecting"?d+" will resume shortly.":"",
+badge:badge(st==="ok"?"color-mix(in srgb, var(--fgPrimary) 8%, transparent)":"color-mix(in srgb, "+c+" 16%, transparent)"),
+// a network in trouble is that colour all through (icon, name, the line under it), still, with no pulse: only the bars of
+// one connecting move; a fine one stays plain
+nameSt:nameSt(st==="slow"?WARN_T:st==="offline"?ERR_T:st==="connecting"?SRX:null),noteSt:noteSt(st==="slow"?WARN_T:st==="offline"?ERR_T:null),
+ic:{width:16,height:16,flexShrink:0,marginTop:2,background:st==="slow"?"var(--fgWarning)":st==="offline"?"var(--fgError)":SRX,WebkitMask:"url("+CHAIN_ICON[k]+") center / contain no-repeat",mask:"url("+CHAIN_ICON[k]+") center / contain no-repeat"}};});
+const AIC={vouchers:"./assets/idbar/message.svg",vFiles:"./assets/idbar/folder.svg",vTx:"./assets/idbar/wallet.svg"};
+const STOP={vouchers:"Sending messages is paused.",vFiles:"Uploading files is paused.",vTx:"Free transactions are paused."};
+// the status button's split ring in small: an arch open at the bottom, filled from the gap's left end clockwise, so what
+// is left shrinks back counter-clockwise toward that end. G is half the gap in degrees (the round caps eat ~13 each side)
+const G=36,P=(360 - 2*G)/ 3.6,ARC_O={transformOrigin:"8px 8px",transform:"rotate("+(90+G)+"deg)"};
+const popAl=vt.slice().sort((a,b)=>a.f - b.f).map((t)=>{const out=t.q<=0,low=!out&&t.f<=0.2,c=out?"var(--fgError)":low?"var(--fgWarning)":"var(--fgPrimary)";return{
+// in percent of what is left, the same thing the ring draws; the header says only when it resets (no "left"/"used")
+aria:t.n+": "+Math.round(t.f*100)+"% left",name:t.n,val:Math.round(t.f*100)+"%",ring:true,
+// the percent right before its ring, which ends the row like a network's dot
+valSt:val(out?ERR_T:low?WARN_T:SRX),dot:null,bars:null,nameSt:nameSt(out?ERR_T:low?WARN_T:null),noteSt:noteSt(out?ERR_T:low?WARN_T:null),
+note:out?STOP[t.k]:low?"Running low.":"",badge:badge(out||low?"color-mix(in srgb, "+c+" 16%, transparent)":"color-mix(in srgb, var(--fgPrimary) 8%, transparent)"),
+trackSt:{...ARC_O,strokeDasharray:P.toFixed(2)+" 100",stroke:out?"color-mix(in srgb, var(--fgError) 30%, transparent)":low?"color-mix(in srgb, var(--fgWarning) 24%, transparent)":"color-mix(in srgb, var(--fgPrimary) 12%, transparent)"},
+arcSt:{...ARC_O,stroke:c,strokeDasharray:(Math.max(0,Math.min(1,t.f))*P).toFixed(2)+" 100",opacity:t.q>0?1:0,transition:reducedMotion()?"none":"stroke-dasharray 500ms cubic-bezier(.2,.9,.3,1), stroke 300ms"},
+ic:Object.assign(icon(AIC[t.k]),{width:16,height:16,marginTop:2,background:c})};});
+return{popNet,popAl};})(),
 // with the newer indicators the rows take the bar's colours, and the problem networks come first, in the bar's order
 netRows:(isNew?probs.concat(NETS.filter(([k])=>s[k]==="ok")):NETS).map(([k,n])=>({name:n,state:{ok:"Connected",slow:"Slow",offline:"Offline",connecting:"Connecting…"}[s[k]],
 dotStyle:{width:18,height:18,flexShrink:0,background:s[k]==="ok"?"var(--fgPrimary)":NET_FG[s[k]],animation:pulse(s[k]),WebkitMask:"url("+CHAIN_ICON[k]+") center / contain no-repeat",mask:"url("+CHAIN_ICON[k]+") center / contain no-repeat"},
@@ -2292,7 +2632,9 @@ lT=s.barAlign==="left"?12:s.barAlign==="right"?SCREEN_W - 12 - s.barWidth:(SCREE
 // Collapses to → Right: the button stays where it is, up over the dock's button, and doesn't drop into the row
 dx=(SCREEN_W - rT - D / 2)-(SCREEN_W - 27 - 22),dy=(SCREEN_H - bT - D / 2)-(SCREEN_H - 34 - 22),sc=D / 44;
 // up: the same column, its bottom edge where the round button's was (15 pt above the dock)
-const upY=-lift+22 - D / 2;
+// collapsed to the right it keeps the same 8 above the collapsed button as above the open dock: the button is D tall,
+// centred in the dock's height, so its top is (barHeight - D) / 2 lower and this goes down with it
+const upY=-lift+22 - D / 2+(ni&&ncR?(s.barHeight - D)/ 2:0);
 this._ncScale=nm?sc:1;
 return{
 newChatStyle:{position:"absolute",zIndex:4,right:27,bottom:34+(s.aaOn&&s.activeApp&&s.activeApp!=="settings"&&!s.appFg?66:0),width:44,height:44,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",boxSizing:"border-box",
@@ -2338,7 +2680,11 @@ isMin:Object.assign({},o,{stroke:vcol(vMin),opacity:vMin>0?1:0,strokeDasharray:a
 isSeg:{r:R,strokeWidth:SW,fill:"none",stroke:"var(--fgPrimary)",transformOrigin:"17px 17px",transform:"rotate("+ANG[3].toFixed(2)+"deg)",strokeDasharray:((ANG[0]- ANG[3])/ 3.6).toFixed(2)+" 100",opacity:ok&&okM==="seg"?1:0,transition:"opacity 250ms ease"},
 isD0:d("netPeople",0),isD1:d("netHub",1),isD2:d("netBulletin",2),isD3:d("netStore",3),
 // two or more networks slow (yellow): an exclamation mark, not the x (the x is for offline or connecting ones)
-isX:{stroke:tie&&worst!=="slow"?NET_FG[worst]:"transparent",strokeWidth:2.8,opacity:tie&&worst!=="slow"?1:0,transformOrigin:"17px 17px",transform:tie&&worst!=="slow"?"scale(1)":"scale(0.4)",animation:tie&&worst!=="slow"?pulse(worst):"none",transition:"opacity 220ms ease, transform 280ms cubic-bezier(.3,1.4,.5,1), stroke 200ms"},
+// two or more networks connecting: not the x (that reads as "broken") but the popover's signal bars, lighting up one
+// after another in grey, the same "looking for a signal" the rows show
+isSigG:{transformOrigin:"17px 17px",transform:tie&&worst==="connecting"?"scale(1)":"scale(0.4)",opacity:tie&&worst==="connecting"?1:0,transition:"opacity 220ms ease, transform 280ms cubic-bezier(.3,1.4,.5,1)"},
+...[0,1,2,3].reduce((o,i)=>(o["isSig"+i]={fill:NET_FG.connecting,animation:tie&&worst==="connecting"&&!reducedMotion()?"sigScan 1.2s ease-in-out "+(i*150)+"ms infinite":"none"},o),{}),
+isX:{stroke:tie&&worst==="offline"?NET_FG[worst]:"transparent",strokeWidth:2.8,opacity:tie&&worst==="offline"?1:0,transformOrigin:"17px 17px",transform:tie&&worst==="offline"?"scale(1)":"scale(0.4)",animation:tie&&worst==="offline"?pulse(worst):"none",transition:"opacity 220ms ease, transform 280ms cubic-bezier(.3,1.4,.5,1), stroke 200ms"},
 isBang:{stroke:tie&&worst==="slow"?NET_FG.slow:"transparent",strokeWidth:3.4,opacity:tie&&worst==="slow"?1:0,transformOrigin:"17px 17px",transform:tie&&worst==="slow"?"scale(1)":"scale(0.4)",animation:tie&&worst==="slow"?pulse(worst):"none",transition:"opacity 220ms ease, transform 280ms cubic-bezier(.3,1.4,.5,1), stroke 200ms"},
 isIconStyle:{position:"absolute",left:"50%",top:"50%",width:icSz,height:icSz,margin:(-icSz / 2)+"px 0 0 "+(-icSz / 2)+"px",pointerEvents:"none",
 background:ic?NET_FG[worst]:"transparent",WebkitMask:ic?"url("+ic+") center / contain no-repeat":"none",mask:ic?"url("+ic+") center / contain no-repeat":"none",
@@ -2351,46 +2697,62 @@ idAvStyle:Object.assign({width:32,height:32,borderRadius:9999,flexShrink:0,displ
 // ── Standard overrides the rest of the bar
 ...(std?(()=>{const G44={position:"relative",zIndex:0,width:BS,height:BS,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",WebkitTapHighlightColor:"transparent"};
 // a chat shows only the name: there is no presence (no "online", no "last seen")
-const sub=sc?sc[1]:"";
-const ttl=tweak?"Tweak":chatRow?chatRow.name:cashOpen?"Cash":spa?miniDef.name:isSettings?"Settings":s.active===1?"Pocket":(this.emptyPin(s)?"Pinned":"Chats");
+// an inner page names itself: the page's own title, and a description only if the product gives one. On the way back
+// the product's name returns at once, with the slide, not after it
+const inner=spa&&subOn&&!s.subLeaving?this.subVals():null;
+const sub=inner?(inner.subNews?(inner.subTag+" \u00b7 "+(inner.subMeta.split(" \u00b7 ")[1]||"")):(inner.subMeta||"")):sc?sc[1]:"";
+const ttl=tweak?"Tweak":chatRow?chatRow.name:cashOpen?"Cash":inner?inner.subTitle:spa?miniDef.name:isSettings?"Settings":s.active===1?"Pocket":(this.emptyPin(s)?"Pinned":"Chats");
 // a new screen's title, subtitle and buttons fade in (the bar itself stays put, as a navigation bar does)
-if(this._barKey!==ttl){this._barKey=ttl;this._barFlip=!this._barFlip;}const swap=(this._barFlip?"barSwapA":"barSwapB")+" 260ms ease-out both",prs=appBtn&&(!!s.idPress||!!s.idMenu),PM=340;
+if(this._barKey!==ttl){this._barKey=ttl;this._barFlip=!this._barFlip;}const swap=(this._barFlip?"barSwapA":"barSwapB")+" 260ms ease-out both",prs=appBtn&&(!!s.idPress||!!s.idMenu),PM=340,
+// the title pill's height (a subtitle makes it 44), and the icon's circle inside it: 4 in from the top, bottom and left,
+// so its centre is the pill's left arc centre and the two curves run parallel; the button is as wide as the circle's right edge
+PH=Math.max(BS,sub?44:28),RD=PH - 8,IS=BS>=44?24:BS>=40?22:20,
+// with the product's icon the icon and the title are one pill; once there is a way back (a product's inner page, a chat,
+// Cash) they come apart: back is a glass button of its own, 8 before the title's glass pill. Pressed, back shrinks like
+// its neighbours (the screen-wide press) and only a press on the title swells its pill
+split=appBack,AW=split?BS:PH - 4,prsT=prs&&(!split||!s.idPressIcon),RM=reducedMotion();
 return{
 idTitle:ttl,
 idSub:sub,
 // a scroll-edge scrim: nearly the screen colour down to the bar's bottom (98), so a white bubble or a bright photo under
 // the title and subtitle doesn't fight them, then gone by 120
 topFadeStyle:(()=>{const c=(a)=>"color-mix(in srgb, var(--bgSurfaceMain) "+a+"%, transparent)",edgeOut=this.barAway();
-// eased: dense behind the status bar and the title, then a long ease-out tail (no visible edge), and the blur fades with it
+// eased, calmer since the title has its own glass pill (62% at the top, was 92%): then a long ease-out tail (no visible edge), and the blur fades with it
 // ends at the bar's bottom (~100), above the first row of a list (Chats starts at 101), so it never dims a row at rest
 const MK="linear-gradient(180deg,#000 0px,#000 46px,rgba(0,0,0,.8) 64px,rgba(0,0,0,.5) 78px,rgba(0,0,0,.22) 89px,rgba(0,0,0,.06) 97px,transparent 102px)";
 return{position:"absolute",left:0,right:0,top:0,height:102,zIndex:zTop,pointerEvents:"none",
-background:"linear-gradient(180deg,"+c(92)+" 0px,"+c(86)+" 40px,"+c(76)+" 58px,"+c(62)+" 68px,"+c(44)+" 77px,"+c(27)+" 85px,"+c(14)+" 92px,"+c(5)+" 98px,"+c(0)+" 102px)",
+background:"linear-gradient(180deg,"+c(62)+" 0px,"+c(56)+" 40px,"+c(48)+" 58px,"+c(38)+" 68px,"+c(27)+" 77px,"+c(16)+" 85px,"+c(8)+" 92px,"+c(3)+" 98px,"+c(0)+" 102px)",
 backdropFilter:"blur(8px)",WebkitBackdropFilter:"blur(8px)",WebkitMaskImage:MK,maskImage:MK,opacity:edgeOut||(s.appFg&&s.activeApp==="game"&&!s.appLeaving)?0:1,transition:"opacity 320ms ease"};})(),
 // a full-screen product with its dock tucked into the edge (edgeAway): the bar goes up off the screen with it
 // (in Autumn Fortress the title lies along the left edge, 164 long, down to 240, so the bar goes further: 272)
-idBarStyle:{position:"absolute",left:0,right:0,top:54,height:44,zIndex:zTop,display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,padding:"0 16px",boxSizing:"border-box",
+// one spacing for the navigation: 10 from the screen edge, as the dock (382 of 402), and 8 between any two controls
+idBarStyle:{position:"absolute",left:0,right:0,top:54,height:44,zIndex:zTop,display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,padding:"0 10px",boxSizing:"border-box",
 transform:this.barAway()?(s.appFg&&s.activeApp==="game"?"translateY(-272px)":"translateY(-112px)"):"none",pointerEvents:this.barAway()?"none":"auto",transition:this.barAway()?"transform 460ms cubic-bezier(.5,0,.75,0)":"transform 520ms cubic-bezier(.2,.9,.3,1)"},
 stdGlassOn:true,stdBackGlass:Object.assign({},stdGlass,{borderRadius:BR}),
 // the open product's icon in a glass button before its title: the product's menu (Pin to the dock, favourites, Reload,
 // Share, About, Close). Its glass and glyph fade with the title swap themselves, not through a wrapper
 idAppBtnShown:appBtn,
-onIdApp:appBtn?(e)=>{if(e&&e.stopPropagation)e.stopPropagation();this.haptic("light");if(s.idMenu)this.tbShrinkSoon(800);this.ss({idMenu:!s.idMenu,idPop:false});}:null,
-idAppBtnStyle:Object.assign({},G44,{position:"relative",zIndex:0,borderRadius:BR,flexShrink:0,cursor:"pointer",WebkitTapHighlightColor:"transparent"}),
-idAppBtnGlass:Object.assign({},stdGlass,{borderRadius:BR,animation:swap,visibility:prs?"hidden":"visible",transition:"visibility 0s linear "+(prs?0:PM)+"ms"}),
-onIdAppDown:appBtn?(e)=>{if(e&&e.pointerType==="mouse"&&e.button!==0)return;this.appPress(e);}:null,
-// at rest the pill is the button's circle exactly (and invisible, the button's own glass shows); pressed it takes over
-// at once and springs out to the title block's end, 6 pt taller, lit a little; released it springs back, then hands
-// the button its glass again
-idPressPill:Object.assign({},stdGlass,{inset:"auto",left:16,top:prs?(44 - BS)/ 2 - 3:(44 - BS)/ 2,width:prs?(s.idPressW||BS):BS,height:prs?BS+6:BS,borderRadius:999,
-background:(prs?"linear-gradient(#ffffff14,#ffffff14),":"")+"radial-gradient(45% 100% at 50% 0%, #91919133, #2b2b2b33), #2b2b2b33",
-opacity:prs?1:0,transition:"width "+PM+"ms cubic-bezier(.3,1.25,.5,1), height "+PM+"ms cubic-bezier(.3,1.25,.5,1), top "+PM+"ms cubic-bezier(.3,1.25,.5,1), opacity 0s linear "+(prs?0:PM)+"ms"}),
-idAppIconHref:appBtn?miniDef.icon:"",
-idAppIconStyle:{position:"relative",display:"block",width:BS>=44?24:BS>=40?22:20,height:BS>=44?24:BS>=40?22:20,color:"var(--fgPrimary)",animation:swap},
+// on a product's inner page the icon button is the back button: it goes back to the page before
+onIdApp:appBtn?(e)=>{if(e&&e.stopPropagation)e.stopPropagation();this.haptic("light");if(appBack){this.ss({idMenu:false,idPop:false});if(chatRow){if(this._chatBack)this._chatBack();return;}if(cashOpen){clearTimeout(this.cardT);this.ss({cardOpen:null,cardClosing:null});return;}this.subBack();return;}if(s.idMenu)this.tbShrinkSoon(800);this.ss({idMenu:!s.idMenu,idPop:false,idMenuDet:null});}:null,
+// inside the pill: 16 from its left end to the icon, 8 from the icon to the title (the bar's gap), 16 after the title
+idAppBtnStyle:Object.assign({},G44,{width:AW,justifyContent:split?"center":"flex-start",paddingLeft:split?0:PH / 2 - IS / 2,boxSizing:"border-box",position:"relative",zIndex:1,borderRadius:BR,flexShrink:0,cursor:"pointer",WebkitTapHighlightColor:"transparent"}),
+// the icon and the title are one piece: the title's glass pill runs under the icon, so the button has no glass of its own
+idAppBtnGlass:appBtn?Object.assign({},stdGlass,{filter:split?"opacity(1)":"opacity(0)",animation:swap,transition:"filter 200ms ease"}):{display:"none"},
+// root ⇄ inner page is one motion: the ring and the icon fade out as back's own glass and glyph fade in (both stay
+// mounted, hidden by filter: opacity() so the screen swap's opacity animation can't show them), the title slides by its
+// padding and the pill's left end springs between the icon and back
+idAppRingStyle:{filter:split?"opacity(0)":"opacity(1)",transition:"filter 200ms ease",position:"absolute",left:4,top:"50%",width:RD,height:RD,marginTop:-RD / 2,borderRadius:"50%",boxSizing:"border-box",pointerEvents:"none",
+background:"color-mix(in srgb, var(--fgPrimary) 10%, transparent)",animation:swap},
+onIdAppDown:appBtn?(e)=>{if(appBack||(e&&e.pointerType==="mouse"&&e.button!==0))return;this.appPress(e);}:null,
+// the old press pill: the title's own glass pill now does the press (see idPlateGlass), so this stays hidden
+idPressPill:{display:"none"},
+idAppIconHref:appBtn&&miniDef?miniDef.icon:"",idAppIconShown:appBtn&&!!miniDef,idAppBackShown:appBtn,
+idAppBackGlyph:{position:"absolute",left:BS / 2 - IS / 2,top:"50%",marginTop:-IS / 2,width:IS,height:IS,background:"var(--fgPrimary)",WebkitMask:"url(./assets/idbar/back.svg) center / contain no-repeat",mask:"url(./assets/idbar/back.svg) center / contain no-repeat",filter:appBack?"opacity(1)":"opacity(0)",animation:swap,transition:"filter 200ms ease"},
+idAppIconStyle:{position:"absolute",left:PH / 2 - IS / 2,top:"50%",marginTop:-IS / 2,display:"block",width:IS,height:IS,color:"var(--fgPrimary)",filter:appBack?"opacity(0)":"opacity(1)",animation:swap,transition:"filter 200ms ease"},
 tbActs:inBar.map((a)=>({onTap:actTap(a),box:G44,bg:{display:"none"},lqOn:true,lqStyle:Object.assign({},stdGlass,{animation:swap}),glyph:Object.assign(icon(a.icon),{position:"relative",width:BS>=44?22:BS>=40?20:18,height:BS>=44?22:BS>=40?20:18,animation:swap})})),
 // the fade sits on each glass and glyph, not here: an animated opacity on the wrapper makes it the glass's backdrop
 // root, and the buttons then blur nothing (the back pill, outside it, blurred; the buttons looked like a different material)
-tbActsWrapStyle:{display:"flex",alignItems:"center",gap:4,flexShrink:0},
+tbActsWrapStyle:{display:"flex",alignItems:"center",gap:8,flexShrink:0},
 idShieldStyle:{width:14,height:14,flexShrink:0,cursor:"pointer",background:"var(--fgPrimary)",WebkitMask:"url(./assets/idbar/shield.svg) center / contain no-repeat",mask:"url(./assets/idbar/shield.svg) center / contain no-repeat"},
 idLeftShown:true,idBackShown:stdBack,idPersonShown:false,idBackTitle:"",idLogoShown:false,
 onIdBack:()=>{if(chatRow){if(this._chatBack)this._chatBack();return;}this.haptic("light");
@@ -2400,38 +2762,60 @@ idBackHitStyle:{display:"flex",flexShrink:0,cursor:"pointer",WebkitTapHighlightC
 idBackPillStyle:Object.assign({},G44,{borderRadius:BR}),
 idPillBgStyle:{display:"none"},
 idBackGlyphStyle:{width:BS>=44?24:BS>=40?22:20,height:BS>=44?24:BS>=40?22:20,flexShrink:0,background:"var(--fgPrimary)",WebkitMask:"url(./assets/idbar/back.svg) center / contain no-repeat",mask:"url(./assets/idbar/back.svg) center / contain no-repeat"},
-idLeftStyle:Object.assign(stdC?{position:"absolute",left:stdLR[0],right:stdLR[1],top:0,bottom:0,justifyContent:"center"}:{flex:"1 1 auto",paddingLeft:stdBack||appBtn?4:0},
-{display:"flex",alignItems:"center",minWidth:0,cursor:spa?"pointer":"default",WebkitUserSelect:"none",userSelect:"none",WebkitTouchCallout:"none",animation:swap}),
-idPlateStyle:{position:"relative",zIndex:0,display:"flex",alignItems:"center",gap:10,minWidth:0,maxWidth:"100%",padding:"3px 6px",margin:"0 -6px",borderRadius:12,
-background:spa&&!appBtn&&(s.idPress||s.idMenu)?"color-mix(in srgb, var(--fgPrimary) 10%, transparent)":"transparent",transition:"background 120ms ease"},
+idLeftStyle:Object.assign(stdC?{position:"absolute",left:stdLR[0],right:stdLR[1],top:0,bottom:0,justifyContent:"center"}:{flex:"1 1 auto",paddingLeft:stdBack?4:0},
+{display:"flex",alignItems:"center",minWidth:0,cursor:spa?"pointer":"default",WebkitUserSelect:"none",userSelect:"none",WebkitTouchCallout:"none"}),
+// the title sits on a smoky glass pill, the ID bar buttons' glass, as tall as a button
+// in a chat the avatar sits in the pill's left end: 32 in a 40 pill, 4 in from the top, bottom and left, concentric with
+// the arc, and the name 8 after it
+idPlateStyle:{position:"relative",zIndex:0,display:"flex",alignItems:"center",gap:chatRow?8:10,minWidth:0,maxWidth:"100%",minHeight:BS,padding:appBtn&&!split?"3px 16px 3px 0":chatRow?"3px 16px 3px "+(PH - 32)/ 2+"px":"3px 16px",boxSizing:"border-box",borderRadius:999,
+background:spa&&!appBtn&&(s.idPress||s.idMenu)?"color-mix(in srgb, var(--fgPrimary) 10%, transparent)":"transparent",transition:"background 120ms ease, padding "+PM+"ms cubic-bezier(.3,1.25,.5,1)"},
 // in a game there's no scrim at the top: only a soft dark pool right under the title, which turns and moves with it
 idPlateBgStyle:{position:"absolute",inset:"-16px -28px",zIndex:-1,pointerEvents:"none",borderRadius:"50%",
 background:"radial-gradient(closest-side,rgba(0,0,0,.63),rgba(0,0,0,.41) 45%,rgba(0,0,0,.14) 78%,transparent)",
 opacity:s.appFg&&s.activeApp==="game"&&!s.appLeaving?1:0,transition:"opacity 320ms ease"},
-idTextColStyle:{display:"flex",flexDirection:"column",alignItems:stdC?"center":"flex-start",minWidth:0,maxWidth:"100%"},
+// the liquid rim marks a button: only a product's title can be tapped (onIdLogo), so on a tab (Chats, Pocket) the pill
+// keeps its glass but has no rim
+idPlateRim:spa||chatRow||cashOpen?"1":"0",
+// the screen-wide press (shrink and dim) stays off whatever swells on its own: the title, and in one pill the icon too
+idNoPress:appBtn?"1":"0",idAppNoPress:split?"0":"1",
+// pressed (the button or the title), this pill itself swells 3 pt all round and lights a little; there is no second
+// press pill over it any more. Its left arc keeps its centre, so it stays concentric with the icon's circle
+idPlateGlass:Object.assign({},stdGlass,{borderRadius:999,left:(appBtn&&!split?-(AW+8):0)-(prsT&&!RM?3:0),right:prsT&&!RM?-3:0,top:prsT&&!RM?-3:0,bottom:prsT&&!RM?-3:0,filter:prsT?"brightness(1.2)":"none",
+transition:"left "+PM+"ms cubic-bezier(.3,1.25,.5,1), right "+PM+"ms cubic-bezier(.3,1.25,.5,1), top "+PM+"ms cubic-bezier(.3,1.25,.5,1), bottom "+PM+"ms cubic-bezier(.3,1.25,.5,1), filter 160ms ease",animation:swap}),
+idTextColStyle:{display:"flex",flexDirection:"column",alignItems:stdC?"center":"flex-start",minWidth:0,maxWidth:"100%",animation:swap},
 idTitleRowStyle:{display:"flex",alignItems:"center",gap:4,minWidth:0,maxWidth:"100%"},
 idTitleStyle:{fontSize:17,fontWeight:600,lineHeight:"22px",letterSpacing:"-0.2px",minWidth:0,color:"var(--fgPrimary)",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"},
-idSubStyle:{fontSize:13,fontWeight:400,lineHeight:"16px",minWidth:0,maxWidth:"100%",color:"var(--fgSecondary)",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"},
+// the subtitle halfway between the title's colour and fgSecondary: plain secondary sat too far from the title on the glass pill
+idSubStyle:{fontSize:13,fontWeight:400,lineHeight:"16px",minWidth:0,maxWidth:"100%",color:"color-mix(in srgb, var(--fgPrimary) 50%, var(--fgSecondary))",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"},
 idRightStyle:{position:"relative",zIndex:0,display:"flex",alignItems:"center",justifyContent:"center",gap:ind==="x"?5:4,height:BS,width:cm?BS+(edge?EX:0):undefined,padding:cm?(edge?"0 "+EX+"px 0 0":0):(edge?"0 "+(14+EX)+"px 0 14px":"0 14px"),marginRight:edge?-EX:0,boxSizing:"border-box",borderRadius:edge?0:BR,flexShrink:0,cursor:"pointer",WebkitTapHighlightColor:"transparent"},
 icSvgStyle:{display:"block",overflow:"visible",flexShrink:0,width:32,height:32},
 // marginLeft auto: with no back button (a product, centred title) this group is the bar's only in-flow child, and
 // space-between alone put it on the left
-idRightGroupStyle:{display:"flex",alignItems:"center",gap:4,flexShrink:0,marginLeft:"auto"},
+// 8 pt before the status button too, the same as between the buttons (it was 4); no gap when there are no buttons
+idRightGroupStyle:{display:"flex",alignItems:"center",gap:inBar.length?8:0,flexShrink:0,marginLeft:"auto"},
 // Autumn Fortress (turned): the title lies along the left edge, so its menu opens "up" for someone holding the phone on
 // its side: turned a quarter about its top-left corner, which sits 6 off the phone's (landscape) top edge, level with the
 // title's start, so its 338 fit between that edge and the title (4 clear of it; it scrolls if it ever grows past that)
-idMenuStyle:Object.assign({},sheet,{position:"absolute",zIndex:81,left:12,top:104,width:238,transformOrigin:"24px 0"},(()=>{
+idMenuStyle:this.fromLead(s.idMenu,'[data-ti="l"] > [data-lqglass]',{position:"absolute",zIndex:81,left:10,top:104,width:appMenu?280:238},sheet,appMenu?{maxHeight:SCREEN_H - 104 - menuFloor,overflowY:"auto",overscrollBehavior:"contain"}:{},(()=>{
 const rt=typeof document!=="undefined"?document.documentElement:null;if(!rt||rt.dataset.turn!=="on"||!s.idMenu)return{};
 const pl=document.querySelector('[data-ti="l"]'),sc=document.querySelector("[data-screen]");if(!pl||!sc)return{};
 const k=sc.getBoundingClientRect().width / SCREEN_W,S=sc.getBoundingClientRect(),r=pl.getBoundingClientRect(),px=(r.left+r.width / 2 - S.left)/ k,py=(r.top - S.top)/ k;
-const tr=(r.right - S.left)/ k;return{left:SCREEN_W - 6,top:Math.round(py),rotate:"90deg",transformOrigin:"0 0",maxHeight:Math.round(SCREEN_W - 6 - tr - 4),overflowY:"auto"};})()),
+// it hangs off the title, not off the far edge: turned about its bottom-left corner, which sits 8 clear of the title
+// level with its start (bottom-positioned, so that corner doesn't move with the menu's height), it grows away from
+// the title toward the edge, however tall it is. Pinned to the edge it floated 80 off the title once it got shorter
+const tr=(r.right - S.left)/ k;return Object.assign({left:Math.round(tr+8),top:"auto",bottom:Math.round(SCREEN_H - py),rotate:"90deg",transformOrigin:"0 100%",maxHeight:Math.round(SCREEN_W - 6 - tr - 8),overflowY:"auto"},
+// the product menu lies on its side in two columns (the passport and meters, then the switches and Close), so it fits
+// the 328 across without scrolling
+appMenu?{width:560}:{});})()),
 // Autumn Fortress (turned): the Networks popover turns a quarter with the phone and opens beside the indicator, level
-// with its top (369 tall, it wouldn't fit under it in the 402 the phone has on its side): about its top-left corner
-idPopStyle:Object.assign({},sheet,{position:"absolute",zIndex:81,right:12,top:104,width:272,transformOrigin:"calc(100% - 30px) 0"},(()=>{
+// with its top (~370 tall, it wouldn't fit under it in the 402 the phone has on its side): about its top-left corner
+idPopStyle:this.fromSrc(s.idPop,"[data-idstat]",{position:"absolute",zIndex:81,left:SCREEN_W - 10 - 260,top:104,width:260},sheet,(()=>{
 const rt=typeof document!=="undefined"?document.documentElement:null;if(!rt||rt.dataset.turn!=="on"||!s.idPop)return{};
 const ic=document.querySelector("[data-idstat]"),sc=document.querySelector("[data-screen]");if(!ic||!sc)return{};
 const S=sc.getBoundingClientRect(),k=S.width / SCREEN_W,r=ic.getBoundingClientRect();
-return{right:"auto",left:Math.round((r.right - S.left)/ k),top:Math.round((r.bottom - S.top)/ k+8),rotate:"90deg",transformOrigin:"0 0"};})())};})():{}),
+return{right:"auto",left:Math.round((r.right - S.left)/ k),top:Math.round((r.bottom - S.top)/ k+8),rotate:"90deg",transformOrigin:"0 0",
+// with every problem spelled out it can outgrow the phone's short side: it scrolls then
+maxHeight:Math.round((r.right - S.left)/ k) - 10,overflowY:"auto",overscrollBehavior:"contain"};})())};})():{}),
 };
 }
 // Tweak's live simulation: every 2 s one network may drop, slow down or come back, and a voucher may be spent;
@@ -2721,9 +3105,10 @@ const G=this._gw;if(!G)return;const st=this.state;
 const th=st.themeId==="berlinNight"||!st.themeId?"dark":"light";
 if(th!==this._gTheme){this._gTheme=th;const b=G.d.querySelector('#pTheme button[data-t="'+th+'"]');if(b)b.click();else G.d.documentElement.dataset.theme=th;}
 // Standard top bar: the app's bar carries Collectibles' title, count and search, so the SPA's own header goes (its
-// 72 pt stays as room, now under the app's bar: the frame starts 72 pt higher and the pieces scroll up under the bar)
+// 72 pt stays as room, now under the app's bar: the frame starts 72 pt higher and the pieces scroll up under the bar).
+// Its search field and results sat in that room too, behind the app's bar: they go down 68, the field 8 under the bar
 const hideTop=st.tbVar==="std";if(hideTop!==this._gHideTop){this._gHideTop=hideTop;let el=G.d.getElementById("dl-std-top");
-if(hideTop&&!el){el=G.d.createElement("style");el.id="dl-std-top";el.textContent="#top{visibility:hidden!important;pointer-events:none!important}";G.d.head.appendChild(el);}else if(!hideTop&&el)el.remove();}
+if(hideTop&&!el){el=G.d.createElement("style");el.id="dl-std-top";el.textContent="#top{visibility:hidden!important;pointer-events:none!important}#search .s-bar,#search .s-res{translate:0 68px}";G.d.head.appendChild(el);}else if(!hideTop&&el)el.remove();}
 if(this._hg||this._settle)return;
 const to=st.gate==="none"&&st.barRetract==="none"&&!st.hidden?1:0,from=this._gF==null?to:this._gF;
 if(!force&&to===this._gT)return;this._gT=to;CAF(this._gRaf);
@@ -3174,7 +3559,7 @@ if(el&&host){
 const hr=host.getBoundingClientRect(),r=el.getBoundingClientRect();
 const sc=hr.width / 402||1;
 anchor={
-cx:(r.left+r.width / 2 - hr.left)/ sc,
+cx:(r.left+r.width / 2 - hr.left)/ sc,w:r.width / sc,
 top:(r.top - hr.top)/ sc,
 bottom:(r.bottom - hr.top)/ sc,
 };
@@ -3460,7 +3845,7 @@ transition:"opacity "+dur+"ms ease "+d+"ms, transform "+dur+"ms cubic-bezier(.3,
 // with the dock collapsing to the right, the button stays up where it was, over the dock's button, and only the pill
 // drops into the row, keeping its width (the room the button left)
 ctxBtnFor(id,s){s=s||this.state;if(s.ctxBtn===false)return null;
-const B={news:{a:"listen",i:"./assets/idbar/play.svg",l:"Listen"},gallery:{a:"filter",i:"./assets/idbar/filter.svg",l:"Filter"},tally:{a:"count",i:"./assets/idbar/plus.svg",l:"Count"}},b=B[id];
+const B={news:{a:"listen",i:"./assets/idbar/headphones.svg",l:"Listen"},gallery:{a:"filter",i:"./assets/idbar/filter.svg",l:"Filter"},tally:{a:"count",i:"./assets/idbar/plus.svg",l:"Count"}},b=B[id];
 if(!b)return null;
 // nothing the top bar already has (its buttons or its menu), nor the pill's own action
 const bar=(TB_APP[id]||[]).concat((TB_STD[id]||[0,0,[]])[2]),c=this.ctxFor(id,s);
@@ -3479,7 +3864,7 @@ ctxVals(mm,mi,app,G){const s=this.state,c0=mm&&s.ctxPill!==false&&app?this.ctxFo
 // then, so the pill was placed above the screen, played its entrance there and jumped into place in one frame
 if(!c||s.appsOpen||s.appsFade||s.expanded||s.expFade){if(!c)this._ctxApp=null;return{ctxShown:false,ctxBtnShown:false};}
 const BW=b?G.MB+8:0,rt=this.miniR();
-const M=this.miniT(),away=s.lqOpen||s.expanded||s.inputMode||s.appsOpen||s.chatOpen!=null||!!s.book,H0=G.MB,GAP=12;
+const M=this.miniT(),away=s.lqOpen||s.expanded||s.inputMode||s.appsOpen||s.chatOpen!=null||!!s.book,H0=G.MB,GAP=8;
 // it narrows to the row's width while still above the dock, then drops in (narrowing on the way down put its left end
 // over the dock's button); on the way back it lifts out first, then widens
 const PW=Math.round(M.W*0.7),PT=M.W,ez=" cubic-bezier(.3,1,.3,1) ";
@@ -3489,9 +3874,10 @@ const fl=this._ctxFlip?"A":"B",inD=100,
 fade={opacity:away?0:1,transition:"opacity 220ms ease",animation:"ctxFade"+fl+" "+M.W+"ms ease "+inD+"ms backwards"},CI={bookmark:"./assets/idbar/bookmark.svg",x:"./assets/idbar/x.svg",cart:"./assets/idbar/cart.svg",play:"./assets/idbar/play.svg",pause:"./assets/idbar/pause.svg",share:"./assets/idbar/share.svg",reload:"./assets/idbar/reload.svg"},
 mask=(n)=>({background:"var(--fgPrimary)",WebkitMask:"url("+CI[n]+") center / contain no-repeat",mask:"url("+CI[n]+") center / contain no-repeat"});
 const rise="ctxRise"+fl+" "+M.W+"ms cubic-bezier(.3,1,.3,1) "+inD+"ms backwards",dropY=mi?"translateY("+(GAP+H0+(G.MD - G.MB)/ 2)+"px)":"translateY(0px)";
-return{ctxShown:!!c0,ctxBtnShown:!!b,
+return{ctxShown:!!c0,ctxBtnShown:!!b,ctxPillOpen:s.ctxSheet===app.id?"1":"0",
 ctxBtnStyle:b?{position:"absolute",right:G.W -(G.barX+G.barW),top:G.barTop - GAP - H0,width:H0,height:H0,borderRadius:"50%",boxSizing:"border-box",display:"flex",alignItems:"center",justifyContent:"center",
-transform:rt?"translateY(0px)":dropY,pointerEvents:away?"none":"auto",cursor:"pointer",transition:"transform "+PT+"ms"+ez+(mi?M.ctxD:0)+"ms, right "+PW+"ms"+ez+(mi?110:60)+"ms",animation:rise}:{display:"none"},
+// collapsed to the right it stays above the button, 8 over it as over the open dock (the button sits (MD - MB) / 2 lower)
+transform:rt?"translateY("+(mi?(G.MD - G.MB)/ 2:0)+"px)":dropY,pointerEvents:away?"none":"auto",cursor:"pointer",transition:"transform "+PT+"ms"+ez+(mi?M.ctxD:0)+"ms, right "+PW+"ms"+ez+(mi?110:60)+"ms",animation:rise}:{display:"none"},
 ctxBtnGlass:Object.assign({position:"absolute",inset:0,borderRadius:"50%",boxSizing:"border-box",pointerEvents:"none",borderStyle:"solid",borderColor:"var(--strokeGlass)",borderWidth:"0.5px",
 background:"radial-gradient(169.988px 61.872px at 50% 0%, #91919133, #2b2b2b33)",backdropFilter:"blur(10px) saturate(150%)",WebkitBackdropFilter:"blur(10px) saturate(150%)",
 boxShadow:"inset 0 1px 0.5px -0.5px rgba(255,255,255,0.45), inset 0 -1px 0.5px -0.5px rgba(255,255,255,0.22)"},fade),
@@ -3633,9 +4019,9 @@ dice:{t:"Last roll",sub:"Two dice \u00b7 total 7",big:"\u2684 \u2681",rows:[row(
 bpm:{t:"Tempo",sub:"From your last 8 taps",big:"92 BPM",rows:[row("Steady","\u00b1 2 BPM over 8 taps","",80)],acts:[btn("Tap",ph("Tap")),btn("Reset",ph("Tempo reset"),true)]},
 }[id];if(!D)return{ctxSheetShown:false};
 return{ctxSheetShown:true,ctxSheetTitle:D.t,ctxSheetSub:D.sub,ctxSheetBig:D.big||"",ctxSheetRows:D.rows,ctxSheetActs:D.acts,
-ctxSheetStyle:{position:"absolute",left:G.barX,width:G.barW,top:top - 10,translate:"0 -100%",zIndex:30,boxSizing:"border-box",padding:12,borderRadius:28,display:"flex",flexDirection:"column",gap:4,pointerEvents:"auto",
-background:"color-mix(in srgb, var(--bgSurfaceContainer) 82%, transparent)",backdropFilter:"blur(34px) saturate(180%)",WebkitBackdropFilter:"blur(34px) saturate(180%)",
-boxShadow:"0 8px 40px #0000004d, inset 0 0.5px 0 color-mix(in srgb, var(--bgSurfaceContainerInverted) 14%, transparent), 0 0 0 0.5px var(--strokeGlass)",transformOrigin:"50% 100%",animation:"menuPop 240ms cubic-bezier(.2,.9,.24,1) both"},
+// it hangs above the pill (translate -100%), so it grows from the pill's centre below its own bottom edge
+ctxSheetStyle:Object.assign({},MENU_SURF,{position:"absolute",left:G.barX,width:G.barW,top:top - 10,translate:"0 -100%",zIndex:30,boxSizing:"border-box",padding:12,display:"flex",flexDirection:"column",gap:4,pointerEvents:"auto",
+transformOrigin:(()=>{const c=this.srcCentre("[data-ctxpill]",true);return c?Math.round(c.x - G.barX)+"px calc(100% + "+Math.round(c.y -(top - 10))+"px)":"50% 100%";})(),animation:MENU_IN}),
 ctxSheetTitleSt:{fontSize:17,lineHeight:"22px",fontWeight:700,color:"var(--fgPrimary)"},ctxSheetSubSt:{fontSize:13,lineHeight:"18px",color:"var(--fgSecondary)"},
 ctxSheetBigSt:{fontSize:44,lineHeight:"52px",fontWeight:700,letterSpacing:"-0.02em",color:"var(--fgPrimary)",padding:"2px 6px",fontVariantNumeric:"tabular-nums"}};}
 // Autumn Fortress's play button (the mint one in the corner): play ↔ pause, "Battle" / "Pause" across the field
@@ -4015,6 +4401,9 @@ this.state.dockMode==="mini"?{toggle:this.toggle("Context pill","ctxPill")}:null
 this.state.dockMode==="mini"?{toggle:this.toggle("Product button","ctxBtn")}:null,
 {toggle:this.toggle("No dock in a chat","chatNoDock")},
 this.state.dockMode==="mini"?{seg:this.seg("Collapses to","miniSide",[["Left","left"],["Right","right"]])}:null,
+// the collapsed Docklet's glyph: a double chevron (reads "slides out this way", no media meaning) or the old solid
+// play-back triangle (read as play / rewind, worse in a game)
+this.state.dockMode==="mini"?{seg:this.seg("Collapsed icon","miniGlyph",[["Chevrons","chev"],["Triangle","tri"]])}:null,
 this.state.dockMode==="mini"?{toggle:this.toggle("Tuck in full-screen apps","edgeDock")}:null,
 {note:this.state.dockMode==="mini"?"Context pill: what the open product has going on (News: the story you are reading; Gallery: an upload; Timer, Calc, Paint, Dice, BPM) sits above the dock and moves into its row when it closes. Product button: some products bring one button of their own that the top bar doesn't have (News: listen; Gallery: filter; Tally: count, without a pill); it stands to the right of the pill and goes into the row with it. Collapses: scroll or tap anywhere and the dock closes to one button with the icon of where you are, on the left or, right-handed (Collapses to → Right), on the right; the pill and the product button then sit to its left. Tap it to open the dock again; a tap on the icon of where you are closes it again (that icon's menu is then a long press). The dock doesn't hide in this mode (Hide gesture is off). With Settings → Auto-hide Docklet off it never closes on its own either: only a tap on the icon of where you are closes it. Right-handed, the new chat button is mirrored too: it stands at the left and drops into the dock's left end. Collapses is the default.":"Classic: the dock stays in place and hides by the Hide gesture settings."},{note:"No dock in a chat: an open chat has no dock at all, neither full nor collapsed; its composer takes the bottom and Back in the top bar leads out. On by default."+(this.state.dockMode==="mini"?" Tuck in full-screen apps (Autumn Fortress): a tap on the game sends the collapsed dock into its edge with a sliver showing, and the ID bar up with it; only a swipe that starts at the very edge brings them back (a tap on the sliver does nothing). Nothing goes on a timer, and nothing at all with Settings → Auto-hide Docklet off.":"")}]],
 ["Size",rename([].concat(pick("Dock",["Width","Height","Corner radius","Bottom offset"]),pick("Tab items",["Inner padding"]),pick("Dock",["Expanded (tap the pill)"])),{"Bottom offset":"Distance from bottom","Inner padding":"Padding","Expanded (tap the pill)":"Show it expanded"})],
@@ -4221,7 +4610,13 @@ RAF(()=>RAF(()=>{if(this._lqS){this._lqS.getTracks().forEach((t)=>t.stop());this
 lqVals(){
 // the window over the dock's glass is on only while the dock is collapsed or moving; at rest, open, the glass is plain
 // again (same picture), so the launcher can grow it as it always did (lqGrow sets its height and mask itself)
-const s=this.state,mm=s.dockMode==="mini",mi=mm&&!!s.dockMini,wo=mm&&(mi||!!this._miniPrep||Date.now()<(this._miniAnimUntil||0)),M=this.miniT(),PD=this.miniPillD(s,mi),MBw=Math.round(s.barHeight*M.K),
+const s=this.state,mm=s.dockMode==="mini",mi=mm&&!!s.dockMini,
+// the expand's window timing starts in the render that opens it, not after it (componentDidUpdate was one render late:
+// that render drew the open dock without the window, its box jumped to full width while the glass inside still slid
+// its left back from the collapsed offset, and the glass showed outside the window, left of the button)
+// (not when it opens for the launcher, search or a card: those grow out of the same glass, which the window would cut)
+_mx=(()=>{const ov=this.miniOver(s);if(this._miniSeen&&mm&&!mi&&!ov&&Date.now()>=(this._miniAnimUntil||0))this._miniAnimUntil=Date.now()+this.navMs(this.miniT().W+this.miniHold(s)+120);this._miniSeen=mi;return 0;})(),
+wo=mm&&(mi||!!this._miniPrep||Date.now()<(this._miniAnimUntil||0)),M=this.miniT(),PD=this.miniPillD(s,mi),MBw=Math.round(s.barHeight*M.K),
 wR=this.miniR()&&mi?s.barWidth - MBw:0,pin={position:"absolute",left:-wR,top:"50%",marginTop:-s.barHeight / 2,width:s.barWidth,height:s.barHeight},L=window.DockletLiquid,v=s.lqView||0,kb=s.kbLayout||"v1",g=L?L.geo(v||1,kb):{top:0,h:0},chat=this.chatVis();
 const v3=v===2&&kb==="v3",shell=s.expanded||s.appsOpen||s.appsFade||s.expFade;
 const names=["noblePine.12","oceanBreeze.45","pureMountain.91","quietHorizon.34","radiantSunset.78","morales"],cols=["#0d5c3f","#c2501b","#a5163c","#0b8fa8","#2a2b30","#2a2b30"];
@@ -4289,7 +4684,12 @@ return Object.assign({},pin,cm,{pointerEvents:"none",
 background:"radial-gradient(169.988px 61.872px at 50% 0%, #91919133, #2b2b2b33)",backdropFilter:"blur(10px) saturate(150%)",WebkitBackdropFilter:"blur(10px) saturate(150%)",
 opacity:mi?1:0,transition:cm.transition+", opacity "+M.pillF+"ms ease "+PD+"ms"});})():{display:"none"},
 lqRimCb:(el)=>{if(!el||!L)return;const m=L.rimMarkup(s.barWidth,s.barHeight,s.barWidth / 2,22,32);if(el._m!==m){el.innerHTML=m;el._m=m;}},lqDockGlassRef:this.lqDockGlassRef,lqRimCvRef:this.lqRimCvRef,
-lqDockGlassStyle:{position:"absolute",left:0,top:0,width:"100%",height:"100%",...(wo?pin:{}),...(()=>{if(!L)return{};const m="url(\"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+s.barWidth+'" height="'+s.barHeight+'"><path d="'+L.dockPath(s.barWidth,s.barHeight)+'"/></svg>')+"\")";return wo?this.miniCapMask(s,mi,m):{WebkitMaskImage:m,maskImage:m,WebkitMaskSize:"100% 100%",maskSize:"100% 100%",WebkitMaskRepeat:"no-repeat",maskRepeat:"no-repeat"};})(),
+// with Collapses the glass always carries the capsule mask (open: as wide as the dock; not while the launcher, search or
+// a card grows out of it: those draw the open dock's own shape at once, as before), so a collapse starts from the
+// same four mask layers: switching from the plain dock mask to four layers at the start, the browser interpolated the
+// new layers from 0 0, the fixed end cap slid in from the far end, and the glass stopped short of the button with a
+// straight edge at the end of the collapse
+lqDockGlassStyle:{position:"absolute",left:0,top:0,width:"100%",height:"100%",...(wo?pin:{}),...(()=>{if(!L)return{};const m="url(\"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+s.barWidth+'" height="'+s.barHeight+'"><path d="'+L.dockPath(s.barWidth,s.barHeight)+'"/></svg>')+"\")";return wo||(mm&&!this.miniOver(s))?this.miniCapMask(s,mi,m):{WebkitMaskImage:m,maskImage:m,WebkitMaskSize:"100% 100%",maskSize:"100% 100%",WebkitMaskRepeat:"no-repeat",maskRepeat:"no-repeat"};})(),
 background:"radial-gradient(169.988px 61.872px at 50% 0%, #91919133, #2b2b2b33)",backdropFilter:"blur(10px) saturate(150%)",WebkitBackdropFilter:"blur(10px) saturate(150%)"},
 lqDimStyle:{position:"absolute",left:0,top:0,width:402,height:874,zIndex:chat?71:3,pointerEvents:"none",opacity:0,background:"linear-gradient(#0000004D,#0000004D), var(--matDim)",backdropFilter:"blur(8px)",WebkitBackdropFilter:"blur(8px)"},lqDimRef:this.lqDimRef,
 };
@@ -4533,6 +4933,56 @@ h=(h*60+360)% 360;
 }
 return{h:Math.round(h),s:Math.round(sat*100),l:Math.round(l*100)};
 }
+// the centre of a control on the 402 × 874 screen (null before it's drawn)
+srcCentre(sel,local){if(typeof document==="undefined")return null;const e=document.querySelector(sel),sc=document.querySelector("[data-screen]");if(!e||!sc)return null;
+// local: in the coordinates of the control's positioned container (the dock's layer is offset from the screen)
+const O=local&&e.offsetParent?e.offsetParent.getBoundingClientRect():sc.getBoundingClientRect(),S=sc.getBoundingClientRect(),k=S.width / SCREEN_W||1,r=e.getBoundingClientRect();if(!r.width)return null;return{x:(r.left+r.width / 2 - O.left)/ k,y:(r.top+r.height / 2 - O.top)/ k};}
+// a menu's style with its transform origin on the centre of the control that opened it, so it grows out of that control
+// the same, but out of the control's leading end (the middle of its height in from the left, at its bottom), for a menu
+// that hangs from a wide title: from the title's middle it seemed to come out of nowhere in particular
+fromLead(open,sel,pos,...rest){const st=Object.assign({},rest[0]||{},pos,...rest.slice(1));if(st.rotate||!open||typeof document==="undefined")return st;
+const e=document.querySelector(sel),sc=document.querySelector("[data-screen]");if(!e||!sc)return st;const S=sc.getBoundingClientRect(),k=S.width / SCREEN_W||1,r=e.getBoundingClientRect();if(!r.width)return st;
+const L=typeof st.left==="number"?st.left:null,T=typeof st.top==="number"?st.top:null;
+if(L!=null&&T!=null)st.transformOrigin=Math.round((r.left - S.left)/ k+r.height / k / 2 - L)+"px "+Math.round((r.bottom - S.top)/ k - T)+"px";return st;}
+fromSrc(open,sel,pos,...rest){const st=Object.assign({},rest[0]||{},pos,...rest.slice(1));if(st.rotate||!open)return st;
+const c=this.srcCentre(sel),L=typeof st.left==="number"?st.left:null,T=typeof st.top==="number"?st.top:null;
+if(c&&L!=null&&T!=null)st.transformOrigin=Math.round(c.x - L)+"px "+Math.round(c.y - T)+"px";return st;}
+// a menu that closes plays its way out: the open flag flips at once (Back, the trigger's press, the next menu all see it
+// closed), and a snapshot of what was drawn stays on screen for MENU_OUT_MS, faded and shrunk back toward its control
+ghost(key,open,snap){const G=this._ghost||(this._ghost={}),g=G[key]||(G[key]={was:false,until:0,p:null,t:0});const now=performance.now();
+if(open){g.was=true;g.p=snap;g.until=0;if(g.t){clearTimeout(g.t);g.t=0;}return null;}
+if(g.was){g.was=false;const ms=this.navMs(MENU_OUT_MS);g.until=now+ms;clearTimeout(g.t);g.t=setTimeout(()=>{g.t=0;this.forceUpdate();},ms+30);}
+return g.until>now?g.p:null;}
+outro(v){const pick=(re)=>{const o={};Object.keys(v).forEach((k)=>{if(re.test(k))o[k]=v[k];});return o;},out=(st)=>Object.assign({},st,{animation:MENU_OUT,pointerEvents:"none"});
+let g=this.ghost("idMenu",!!v.idMenuOpen,pick(/^idMenu/));
+if(g){Object.assign(v,g);v.idMenuOpen=true;v.idMenuStyle=out(g.idMenuStyle);}
+g=this.ghost("idPop",!!v.idPopOpen,pick(/^(idPop|pop[A-Z]|net[A-Z]|v[A-Z])/));
+if(g){Object.assign(v,g);v.idPopOpen=true;v.idPopStyle=out(g.idPopStyle);}
+g=this.ghost("ctxSheet",!!v.ctxSheetShown,pick(/^ctxSheet/));
+if(g){Object.assign(v,g);v.ctxSheetShown=true;v.ctxSheetStyle=out(g.ctxSheetStyle);}
+g=this.ghost("menu",!!v.menuShown,pick(/^menu/));
+if(g){Object.assign(v,g);v.menuShown=true;v.menuStyle=out(g.menuStyle);v.menuBackdropStyle=Object.assign({},g.menuBackdropStyle,{pointerEvents:"none"});v.menuDimStyle=Object.assign({},g.menuDimStyle,{animation:"menuDimOut "+MENU_OUT_MS+"ms ease both"});}
+return v;}
+// a launcher icon held until its menu comes up lifts 1.08 and stays so until the menu goes
+liftWatch(t){clearInterval(this._liftT);const t0=performance.now();let up=null;
+this._liftT=setInterval(()=>{const open=this.state.menuFor!=null;
+if(!up){if(open){up=t.animate([{scale:"1"},{scale:"1.08"}],{duration:220,easing:"cubic-bezier(.3,1.25,.5,1)",fill:"forwards"});return;}
+if(this._pressEl!==t&&performance.now()- t0>1200){clearInterval(this._liftT);}return;}
+if(!open){clearInterval(this._liftT);const d=t.animate([{scale:"1.08"},{scale:"1"}],{duration:300,easing:"cubic-bezier(.3,1.25,.5,1)"});up.cancel();d.onfinish=()=>d.cancel();}},40);}
+// the launcher, search or a card is open over the dock, or still shrinking back into it: they grow out of the dock's
+// glass and back, so it keeps the open dock's own shape (no capsule window) until they are gone
+miniOver(s){return !!(s.expanded||s.inputMode||s.appsOpen||s.lqOpen||s.lqView||s.appsFade||s.expFade||this._lqClosing||this._lqRun);}
+// a tap on a dock icon plays its motion (CSS, data-fx on the icon's svg or the product's icon box)
+dockFx(t){if(reducedMotion())return;
+// a tap on the open tab with Collapses folds the dock: no hop, the glyph knocks into the wall instead (data-fold)
+if(this.state.dockMode==="mini"&&t.querySelector("[data-sel]"))return;const g=t.querySelector("[data-tg]");if(!g)return;
+const sv=g.querySelector(":scope > svg"),box=sv?null:g.querySelector(":scope > div"),el=sv||box;if(!el)return;
+const h=sv?(sv.querySelector("use")||{getAttribute:()=>""}).getAttribute("href"):"";
+const k=box?"app":({"#ic-chats":"chats","#fx-wallet":"wallet","#fx-pin":"pin","#fx-apps":"apps","#fx-dots":"dots"})[h]||"chats";
+el.removeAttribute("data-fx");void el.getBoundingClientRect();el.setAttribute("data-fx",k);
+}
+// (data-fx stays on after the motion, at rest: taking it off would hand the icon back to its inline iconPop, which would
+// start again and pop it a second time)
 renderVals(){
 if(!loadData()){if(!this._ldT)this._ldT=setTimeout(()=>{this._ldT=0;this.forceUpdate();},30);return{};}
 const st0=this.state;
@@ -4569,7 +5019,7 @@ this.ss({pillDown:true});
 const up=()=>{window.removeEventListener("pointerup",up);window.removeEventListener("touchend",up);this._pillUpT=setTimeout(()=>this.ss({pillDown:false}),Math.max(0,150 -(performance.now()- downAt)));};
 window.addEventListener("pointerup",up);window.addEventListener("touchend",up);
 };
-return v;
+return this.outro(v);
 }
 renderVals0(){
 const s=this.state;
@@ -4766,16 +5216,20 @@ const on=ctx?false:(activeAppDef&&s.appFg
 const col=(s.expanded||s.inputMode)?"var(--fgSecondary)":"var(--fgPrimary)";
 const shown=pinned||slotIcon;
 // the highlighted slot, as the collapsed dock's button (Chats, Pocket or a product): the play triangle the other way round
-const mc=on&&s.dockMode==="mini"&&!!s.dockMini;
+// the collapsed button's glyph rides with the folding dock and, as the window's end stops, carries on a little: it
+// knocks into the button's far wall, squashes flat against it and springs back (data-fold, once per collapse; it
+// stays set while collapsed, so the glyph's own iconPop doesn't start again under it). No hop: an icon that jumps
+// while the dock folds looks broken
+const mc=on&&s.dockMode==="mini"&&!!s.dockMini,fold=mc&&!reducedMotion()?(this.miniR()?"bumpR":"bumpL"):"";
 return{
 label:shown?shown.name:emptySlot?"Apps":t.label,labelShown:s.labels&&s.labelWhere!=="launcher"&&!!(shown?shown.name:emptySlot?"Apps":t.label),
-icon:shown||mc?null:emptySlot?"#ic-apps":ctx?"#ic-ellipsis":(switcher&&s.appsIcon==="lines"?"#ic-lines":switcher&&s.appsIcon==="grid"?"#ic-apps":t.icon),viewBox:emptySlot?"0 0 24 24":ctx?"0 0 20 20":t.viewBox,iconSize:t.iconSize,
+icon:shown||mc?null:FX_ICON(emptySlot?"#ic-apps":ctx?"#ic-ellipsis":(switcher&&s.appsIcon==="lines"?"#ic-lines":switcher&&s.appsIcon==="grid"?"#ic-apps":t.icon)),viewBox:emptySlot?"0 0 24 24":ctx?"0 0 20 20":t.viewBox,iconSize:t.iconSize,
 appIcon:!!shown||mc,
 appInitial:shown?shown.initial:"",
 appFav:false,
 appBoxStyle:shown||mc?{position:"relative",width:28,height:28,display:"flex",alignItems:"center",justifyContent:"center"}:null,
-appIconHref:mc?"#ai-playrev":shown?shown.icon:"",
-appSvgStyle:shown||mc?{width:28,height:28,color:col,display:"block",transition:"color 280ms "+HC,animation:on?"iconPop 420ms cubic-bezier(.34,1.4,.64,1) backwards":"iconSettle 280ms "+HC+" backwards"}:null,
+appIconHref:mc?(s.miniGlyph==="tri"?"#ai-playrev":"#ai-dchev"):shown?shown.icon:"",
+appSvgStyle:shown||mc?{width:28,height:28,color:col,display:"block",scale:mc&&!this.miniR()?"-1 1":"1 1",transition:"color 280ms "+HC,animation:on?"iconPop 420ms cubic-bezier(.34,1.4,.64,1) backwards":"iconSettle 280ms "+HC+" backwards"}:null,
 appId:pinned?pinned.id:"",
 onDown:pinned?this.holdApp(pinned.id,true):(on&&mm&&!s.dockMini?this.holdApp(switcher&&slotIcon?slotIcon.id:(["@chats","@pocket","@pin"][i]||"@chats"),false):null),
 onClick:(e)=>{
@@ -4785,7 +5239,7 @@ if(s.gate!=="none"||s.barRetract!=="none")return;
 // its menu moves to a long press (holdApp, as on a pinned app)
 if(on&&mm&&!s.dockMini&&!s.expanded&&!s.inputMode&&!s.appsOpen&&!s.lqOpen&&s.menuFor==null&&!s.dockMenu){if(e&&e.stopPropagation)e.stopPropagation();this.haptic("light");this.miniCollapse(true);return;}
 const anchor=()=>{const el=e&&e.currentTarget,host=el&&el.closest?el.closest("[data-screen]"):null;if(!el||!host)return null;
-const hr=host.getBoundingClientRect(),r=el.getBoundingClientRect(),sc=hr.width / 402||1;return{cx:(r.left+r.width / 2 - hr.left)/ sc,top:(r.top - hr.top)/ sc,bottom:(r.bottom - hr.top)/ sc};};
+const hr=host.getBoundingClientRect(),r=el.getBoundingClientRect(),sc=hr.width / 402||1;return{cx:(r.left+r.width / 2 - hr.left)/ sc,w:r.width / sc,top:(r.top - hr.top)/ sc,bottom:(r.bottom - hr.top)/ sc};};
 if(hotMode){
 if(e&&e.stopPropagation)e.stopPropagation();
 if(on){const id=pinned?pinned.id:switcher?slotIcon.id:(["@chats","@pocket","@pin"][i]||"@chats");
@@ -4803,7 +5257,7 @@ this.ss({chatKb:false});
 if(switcher){
 if(e&&e.stopPropagation)e.stopPropagation();
 const el=e&&e.currentTarget,host=el&&el.closest?el.closest("[data-screen]"):null;let at=null;
-if(el&&host){const hr=host.getBoundingClientRect(),r=el.getBoundingClientRect(),sc=hr.width / 402||1;at={cx:(r.left+r.width / 2 - hr.left)/ sc,top:(r.top - hr.top)/ sc,bottom:(r.bottom - hr.top)/ sc};}
+if(el&&host){const hr=host.getBoundingClientRect(),r=el.getBoundingClientRect(),sc=hr.width / 402||1;at={cx:(r.left+r.width / 2 - hr.left)/ sc,w:r.width / sc,top:(r.top - hr.top)/ sc,bottom:(r.bottom - hr.top)/ sc};}
 if(lastApp){this.openApp(lastApp.id,this.tune().autoHideFromDock);return;}
 if(keepMode&&!curApp&&s.active!==2)return;
 const id=curApp?curApp.id:(["@chats","@pocket","@pin"][s.active]||"@chats");
@@ -4830,7 +5284,7 @@ selStyle:on&&s.selection==="pill"
 iconStyle:{position:"relative",color:col,transition:"color 280ms "+HC,animation:on?"iconPop 420ms cubic-bezier(.34,1.4,.64,1) backwards":"iconSettle 280ms "+HC+" backwards"},
 // a name fits its tab ("…" past it; in Autumn Fortress, turned on its side, no taller than the bar), and goes while the
 // dock is collapsed so the icon sits in the middle of the button
-grpStyle:{position:"relative",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"inherit",minWidth:0,maxWidth:"100%"},
+grpStyle:{position:"relative",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"inherit",minWidth:0,maxWidth:"100%"},fold,
 labelStyle:{position:"relative",fontSize:10,fontWeight:600,lineHeight:"100%",textAlign:"center",color:col,display:"block",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",
 maxWidth:s.appFg&&s.activeApp==="game"?Math.min(tabW - 8,s.barHeight - 10):tabW - 8,maxHeight:mi?0:12,opacity:mi?0:1,transition:"opacity 160ms ease, max-height 240ms cubic-bezier(.3,1,.3,1)"},
 };
@@ -5271,23 +5725,30 @@ onCloseMenu:()=>{if(this.held&&this._retarget){this.held=this._retarget=false;re
 onMenuBackdropDown:(e)=>{const bd=e.currentTarget,cell=document.elementsFromPoint(e.clientX,e.clientY).filter((x)=>x!==bd).map((x)=>x.closest&&x.closest("[data-app-id]")).find((x)=>x&&x.getAttribute("data-app-id"));
 if(cell)cell.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,cancelable:true,clientX:e.clientX,clientY:e.clientY,pointerId:e.pointerId,pointerType:e.pointerType,isPrimary:true,button:0}));},
 // above the Pill layer (zIndex 8, 74 in a chat) and the launcher's open-app highlight: the menu showed behind them
+// a long press (or a tap on the open tab) dims the screen around the app, as a context menu does: the app itself stays
+// lit in a hole cut out of the dim, lifted by the press
 menuBackdropStyle:{position:"absolute",inset:0,zIndex:75},
+// the dim is the shadow of a hole-sized box (no full-screen mask: those cost a frame each on the phone)
+menuDimStyle:(()=>{const a=s.menuAt;if(!a)return{display:"none"};
+const w=Math.max(56,a.w||((a.bottom||a.top+54)- a.top)*1.45)+12,h=((a.bottom||a.top+54)- a.top)+12;
+return{position:"absolute",zIndex:75,left:Math.round(a.cx - w / 2),top:Math.round(a.top - 6),width:Math.round(w),height:Math.round(h),borderRadius:Math.min(h / 2,30),
+boxShadow:"0 0 0 2000px #00000038",pointerEvents:"none",animation:"menuDimIn 200ms ease both"};})(),
 menuStyle:(()=>{
 const MW=244;
 const a=s.menuAt||{cx:SCREEN_W / 2,top:SCREEN_H - s.bottom - shellH,bottom:SCREEN_H - s.bottom};
-const left=Math.max(12,Math.min(SCREEN_W - 12 - MW,Math.round(a.cx - MW / 2)));
+const left=Math.max(10,Math.min(SCREEN_W - 10 - MW,Math.round(a.cx - MW / 2)));
 const originX=Math.round(Math.max(8,Math.min(MW - 8,a.cx - left)));
 return{
 position:"absolute",zIndex:76,left,width:MW,
 bottom:Math.round(SCREEN_H - a.top+12),
 boxSizing:"border-box",padding:0,overflow:"hidden",
-borderRadius:16,
-background:"color-mix(in srgb, var(--bgSurfaceContainer) 74%, transparent)",
-backdropFilter:"blur(34px) saturate(180%)",WebkitBackdropFilter:"blur(34px) saturate(180%)",
-boxShadow:"0 24px 60px #0000008c, inset 0 0.5px 0 color-mix(in srgb, var(--bgSurfaceContainerInverted) 14%, transparent), 0 0 0 0.5px var(--strokePrimary)",
+borderRadius:MENU_SURF.borderRadius,background:MENU_SURF.background,
+backdropFilter:MENU_SURF.backdropFilter,WebkitBackdropFilter:MENU_SURF.WebkitBackdropFilter,
+boxShadow:MENU_SURF.boxShadow,
 display:"flex",flexDirection:"column",
-transformOrigin:originX+"px 100%",
-animation:"menuPop 240ms cubic-bezier(.2,.9,.24,1) both",
+// it grows out of the app it belongs to: the origin is that app's centre, 12 below the menu
+transformOrigin:originX+"px calc(100% + "+Math.round(12+((a.bottom||a.top+54)- a.top)/ 2)+"px)",
+animation:MENU_IN,
 };
 })(),
 menuItems:menuItems.filter(Boolean),
@@ -5754,7 +6215,9 @@ opacity:mi?1:0,transition:mi?"opacity 120ms ease "+Math.round(M.wD+M.W*(1 - Math
 };})(),
 // where you are has no tab (a product open from the top bar, not pinned): its icon appears in the button instead
 // in a product the collapsed button shows the play triangle turned the other way instead of the product's icon
-miniIconShown:false,miniPlayShown:mm&&!anyOn&&!!miniDef,miniIconHref:miniDef?miniDef.icon:"",
+miniIconShown:false,miniPlayShown:mm&&!anyOn&&!!miniDef,miniPlayHref:s.miniGlyph==="tri"?"#ai-playrev":"#ai-dchev",
+// it points the way the dock opens: left when it collapses to the right, mirrored when it collapses to the left
+miniPlaySvg:{width:28,height:28,display:"block",scale:this.miniR()?"1 1":"-1 1"},miniIconHref:miniDef?miniDef.icon:"",
 miniIconStyle:{position:"absolute",left:mCx - 14,top:barTop+MD / 2 - 14,width:28,height:28,color:"var(--fgPrimary)",pointerEvents:"none",
 opacity:mi?1:0,transform:mi?"scale("+M.K+")":"scale(0.4)",transition:"opacity "+M.selF+"ms ease "+(mi?M.selInD:0)+"ms, transform "+M.selF+"ms cubic-bezier(.3,1,.3,1) "+(mi?M.selInD:0)+"ms"},
 miniHitShown:mi,
