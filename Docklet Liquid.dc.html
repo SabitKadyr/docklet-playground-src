@@ -1902,8 +1902,10 @@ if(row&&bar){const cs=[...row.children].filter((c)=>c.hasAttribute("data-app-id"
 if(k!==this._tabCk){this._tabCk=k;this._tabC=cs;if(st.dockMini)this.forceUpdate();}}}
 // something that needs the whole dock (search / input card, launcher) opens from the collapsed button: the dock opens
 // for it and closes again once it is gone (the card has shrunk back into the dock), as it was before
-{const gOn=!!st.appFg&&st.activeApp==="game"&&!st.appLeaving,rt=document.documentElement;
-if(gOn!==!!this._gTurn){this._gTurn=gOn;clearTimeout(this._gTurnT);if(!gOn&&(st.gPlay||st.gTap))setTimeout(()=>this.ss({gPlay:false,gTap:0,gPress:false}),500);const cur=rt.dataset.turn;
+// the search card, typing and the launcher are drawn upright: on its side the keyboard can't be used, so while any of them
+// is open the interface stands up (the game is paused) and lies down again when they close, without waiting for a splash
+{const gApp=!!st.appFg&&st.activeApp==="game"&&!st.appLeaving,up=gApp&&!!(st.expanded||st.inputMode||st.appsOpen),gOn=gApp&&!up,rt=document.documentElement;
+if(gOn!==!!this._gTurn){this._gTurn=gOn;clearTimeout(this._gTurnT);if(!gApp&&(st.gPlay||st.gTap))setTimeout(()=>this.ss({gPlay:false,gTap:0,gPress:false}),500);if(up&&st.gPlay)this.ss({gPlay:false,gTap:(st.gTap||0)+1,gPress:false});const back=!!this._gUp;this._gUp=up;const cur=rt.dataset.turn;
 // in: with the logo's turn (36 to 60 % of the 2.4 s splash); out: at once, when the game closes
 // the ID bar's title doesn't turn: it blurs out quickly and blurs in already lying along the edge, 24 pt off it and 16 up, nearer the status bar (TI_X)
 // with the product's icon before it, the icon goes where the title's end was and the title follows it down the edge:
@@ -1918,7 +1920,7 @@ return el.animate([Object.assign({opacity:1,filter:"blur(0px)"},f[0]),Object.ass
 ttl=(dir)=>{const v=tiV(),tl=document.querySelector("[data-ti='l']"),ia=document.querySelector("[data-idapp]");
 return[tl?swap(tl,{rotate:"90deg",translate:v.ti},dir):null,ia?swap(ia,{rotate:"90deg",translate:v.ia},dir):null].filter(Boolean);},
 play=(k,ms,dir)=>{(this._gAnims||[]).forEach((a)=>a.cancel());this._gAnims=[...document.querySelectorAll(SEL)].map((el)=>el.animate(k,{duration:ms,easing:"cubic-bezier(.65,0,.3,1)",fill:"both"}));this._gAnims.push(...ttl(dir));};
-if(gOn)this._gTurnT=setTimeout(()=>{play([{rotate:"0deg"},{rotate:"90deg"}],576,1);this._gTurnT=setTimeout(()=>{rt.dataset.turn="on";(this._gAnims||[]).forEach((a)=>a.cancel());this._gAnims=null;},600);},864);
+if(gOn)this._gTurnT=setTimeout(()=>{play([{rotate:"0deg"},{rotate:"90deg"}],576,1);this._gTurnT=setTimeout(()=>{rt.dataset.turn="on";(this._gAnims||[]).forEach((a)=>a.cancel());this._gAnims=null;},600);},back?120:864);
 else{if(cur==="on"||this._gAnims)play([{rotate:"90deg"},{rotate:"0deg"}],480,-1);delete rt.dataset.turn;this._gTurnT=setTimeout(()=>{(this._gAnims||[]).forEach((a)=>a.cancel());this._gAnims=null;},520);}}}
 {const ea=this.edgeApp();
 if(ea&&st.activeApp!==this._edgeId){this._edgeId=st.activeApp;clearTimeout(this._edgeCT);this._edgeCT=setTimeout(()=>{if(this.edgeApp()&&!this.state.dockMini)this.miniCollapse();},st.activeApp==="game"?2300:700);}

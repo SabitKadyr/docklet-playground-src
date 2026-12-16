@@ -321,6 +321,10 @@ The phone is turned to the left: the screen's left edge is the player's bottom, 
 - **The same with Auto-hide Docklet off:** a game always gets the whole screen; everywhere else that setting decides.
 - **While the bar is away** the game has the screen to itself, and the free zone shrinks to what stays (see below).
 
+### Search, typing and the launcher stand the interface up
+
+The dock's search card, its keyboard and the launcher (a swipe up on the dock) are drawn upright: on its side the keyboard can't be used. So while any of them is open, the whole interface stands up as on an upright product: the bar's title stands at the top, the status button and the dock's icons turn upright (480 ms), and a game that is playing is paused. When they close, the interface lies down again (the title blurs back along the edge, the icons turn in 576 ms) and the game stays paused until the player resumes it. The game's own picture doesn't turn: the player turns the phone.
+
 ### Product menu and popover on the side
 
 <table><tr>
