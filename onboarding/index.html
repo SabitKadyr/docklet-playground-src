@@ -190,6 +190,14 @@ body.v-inv .screen.live { transition: none; }
 #base { background: transparent; }
 #base > .paperL { position: absolute; inset: 0; z-index: -1; background: var(--bgSurfaceMain); will-change: transform; pointer-events: none; }
 body.v-inv #base > .paperL { background: var(--paper); }
+/* ?mode=theme: the theme's name and the line alone, on Liquid's own page */
+html.themeonly, body.themeonly { background: transparent; }
+body.themeonly #device { background: transparent !important; width: 100%; height: 100%; }
+body.themeonly #base > .paperL, body.themeonly .statusbar, body.themeonly #kb, body.themeonly .itop, body.themeonly .isp1,
+body.themeonly .iblock, body.themeonly .isp2, body.themeonly .irow { display: none !important; }
+body.themeonly .screen { padding: 0 !important; }
+body.themeonly .inv { justify-content: flex-end; padding-bottom: 12px; }
+body.themeonly .itheme { display: block; margin: 0 0 14px; font-size: 17px; line-height: 22px; font-weight: 600; color: var(--ink); }
 body.v-inv.sb .screen { padding-top: 83px; }       /* the logo sits 21 px under the status bar */
 body.v-inv.framed .screen { padding-bottom: 50px; } /* 16 px over the home indicator */
 /* Underline and Block sit the bottom row 2 px lower and closer to the line, as their frames do */
@@ -483,6 +491,9 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
   const NAME_MODE = q.get("name") === "line" ? "line" : "break"; // inverted variants: a name over 10 letters goes onto two lines at full size (default), or one shrinking line
   document.body.classList.add("v-" + VARIANT);
   if (INV) document.body.classList.add("v-inv");
+  // ?mode=theme: only the theme line, on a clear page, for Liquid's Settings → Theme; every pick goes to Liquid
+  const THEME_ONLY = q.get("mode") === "theme";
+  if (THEME_ONLY) { document.body.classList.add("themeonly"); document.documentElement.classList.add("themeonly"); }
   const TITLES = { 1: "How do you want to be known?", 2: "Your ID" };
 
   /* ---------- usernames ---------- */
@@ -539,7 +550,7 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
   // switching picker variants reloads the page; the username and theme travel in the URL (u=name.NN, t=theme id or hNNN)
   const uq = /^([a-z0-9]{1,20})\.(\d{2})$/.exec(q.get("u") || "");
   if (uq) { S.name = uq[1]; S.idx = Math.max(1, +uq[2]); S.manual = q.get("m") === "1"; }
-  const tq = q.get("t") || "";
+  const tq = q.get("t") || (matchMedia("(prefers-color-scheme: dark)").matches ? "berlinNight" : "berlinDay"); // no theme given: the system's
   const views = []; // extra renderings of the same state (the inverted variants): { sync(), hint(kind, text, ok) }
   const nameIn = R(base, "name"), numIn = R(base, "numin"), numBox = R(base, "num");
 
@@ -559,6 +570,7 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
     const dark = luma < 0.4;
     if (paintChrome.dark === dark) return; // the grip and the controls only change with light and dark
     paintChrome.dark = dark;
+    if (EMBED && parent !== window && !THEME_ONLY) parent.postMessage({ type: "docklet-onboard-dark", dark }, "*"); // Liquid turns the status bar icons with it
     grip.style.setProperty("--grip", dark ? "#FFFFFF4D" : "#0000002E");
     const ui = dark ? ["#FFFFFF14", "#FFFFFF1F", "#F4F4F5", "#F4F4F5", "#0B0C0F"] : ["#0000000D", "#00000014", "#0B0C0F", "#0B0C0F", "#FFFFFF"];
     ["--uiBg", "--uiLine", "--uiFg", "--uiOn", "--uiOnFg"].forEach((k, i) => device.style.setProperty(k, ui[i]));
@@ -728,7 +740,7 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
   syncText(); validate();
   const api = { S, THEMES, regenerate, VARIANT };
   window.__onb = api;
-  if (EMBED && parent !== window) parent.postMessage({ type: "docklet-onboard-ready" }, "*"); // Liquid drops the layer if this never comes
+  if (EMBED && parent !== window && !THEME_ONLY) parent.postMessage({ type: "docklet-onboard-ready" }, "*"); // Liquid drops the layer if this never comes
 
   // reload with one setting changed, carrying the name, the number and the theme across
   function reloadWith(change) {
@@ -1595,7 +1607,7 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
       if (!fieldFocused()) { ed.focus({ preventScroll: true }); caretEnd(ed); }
       kbShow(true); // up even when the window has no focus (a background tab, a pane): the focus event never comes then
     };
-    document.fonts.ready.then(() => setTimeout(openKb, EMBED ? 650 : 450));
+    if (!THEME_ONLY) document.fonts.ready.then(() => setTimeout(openKb, EMBED ? 650 : 450));
     el("irecover").addEventListener("click", () => toast("Recover isn't wired in this prototype"));
     base.querySelectorAll('[data-r="ilink"]').forEach(a => a.addEventListener("click", e => e.preventDefault()));
 
@@ -1644,20 +1656,21 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
         const n = NEUTRAL[dk ? "dark" : "light"];
         S.mode = dk ? "dark" : "light"; S.hue = null; S.themeKey = n.key;
         hue.classList.add("neutral"); track.removeAttribute("aria-valuenow");
-        label(n.name); paint(n.paper, n.ink, dk);
+        label(THEME_ONLY ? (dk ? "Berlin Night" : "Berlin Day") : n.name); paint(n.paper, n.ink, dk); // Liquid's own names in Settings
       } else {
         if (near && snap) { H = near.hue; t = posOfHue(H); }
         const tok = gen(H % 360, dk);
         S.mode = "hue"; S.hue = H % 360;
         S.themeKey = near && snap ? near.id : (dk ? "d" : "h") + Math.round(H % 360);
         hue.classList.remove("neutral"); track.setAttribute("aria-valuenow", Math.round(H % 360));
-        label(near ? near.name : dk ? "Custom dark" : "Custom");
+        label(near ? near.name : dk ? (THEME_ONLY ? "Custom Night" : "Custom dark") : "Custom");
         paint(tok.bgSurfaceMain, tok.bgSurfaceContainerInverted, dk);
       }
       S.t = t;
       if (sws.dk !== dk) { sws.dk = dk; sws.forEach(s => { const on = (s.dataset.m === "dark") === dk; s.classList.toggle("on", on); s.setAttribute("aria-pressed", on); }); }
       paintTrack(); placeThumb(); tintKnob();
       if (near && near !== lastNear) haptic(8); // a tick on entering a designed theme's pull
+      if (THEME_ONLY && EMBED && parent !== window && S.themeKey !== setPos.sent) { setPos.sent = S.themeKey; parent.postMessage({ type: "docklet-theme-pick", theme: S.themeKey }, "*"); } // Liquid recolours with it
       lastNear = near || null;
     }
     // the sun and the moon pick the side; the pill stays where it is

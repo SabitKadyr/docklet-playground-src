@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.net.Uri;
@@ -279,6 +280,16 @@ public class MainActivity extends Activity {
          * is the only way to pull the upper part of the glow. Needs android:enableOnBackInvokedCallback, which
          * make_apk.sh sets when PREDICTIVE_BACK=1; without it Android ignores the callback.
          */
+        /**
+         * Whether Android is in dark mode. The page cannot tell from prefers-color-scheme: the app's framework theme
+         * (Theme.Material) is a dark one, so WebView reports dark whatever the system setting is.
+         */
+        @JavascriptInterface
+        public boolean isSystemDark() {
+            int night = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+            return night == Configuration.UI_MODE_NIGHT_YES;
+        }
+
         /** Dark status and navigation bar icons for the page's light themes, light ones for its dark theme. */
         @JavascriptInterface
         public void setLightBars(final boolean light) {
