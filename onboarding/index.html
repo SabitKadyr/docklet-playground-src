@@ -248,13 +248,13 @@ body.v-block .iname { background: var(--ink); border-radius: 32px; padding: 28px
 /* picker: Light and Dark swatches, then the hue line; one of the three is chosen */
 /* the picker (Figma "Light / Dark" on the hue track): a pill riding the track, its middle knob on the chosen hue,
    with Light and Dark either side. The chosen knob sits pressed into the pill; a knob sinks further while held. */
-.hue { flex: none; position: relative; height: 36px; margin: 0; }
-.htrack { position: absolute; left: 51px; right: 51px; top: 0; height: 36px; touch-action: none; cursor: pointer; outline: 0; } /* the pill's half-width in from each edge: at either end it stops on the column's edge */
-.htrack::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 8px; border-radius: 4px; opacity: .6;
+.hue { flex: none; position: relative; height: 42px; margin: 0; }
+.htrack { position: absolute; left: 58px; right: 58px; top: 0; height: 42px; touch-action: none; cursor: pointer; outline: 0; } /* the pill's half-width in from each edge: at either end it stops on the column's edge */
+.htrack::before { content: ""; position: absolute; left: 0; right: 0; top: 16.5px; height: 9px; border-radius: 4.5px; opacity: .6;
   background: var(--trackBg); /* drawn by the script: hues out to both ends, white (black by night) in the middle */ }
 .htrack:focus-visible::before { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 25%, transparent); }
-.hthumb { position: absolute; left: -50.5px; top: 0; width: 101px; height: 36px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 2.5px;
-  border-radius: 18px; border: .5px solid transparent; background: linear-gradient(#FBFCFE, #FBFCFE) padding-box, linear-gradient(180deg, #7B838740, #1E202159) border-box; /* the frame's 0.5 px grey-to-ink rim, which reads this light at phone density */
+.hthumb { position: absolute; left: -58px; top: 0; width: 116px; height: 42px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 4px;
+  border-radius: 21px; border: .5px solid transparent; background: linear-gradient(#FBFCFE, #FBFCFE) padding-box, linear-gradient(180deg, #7B838740, #1E202159) border-box; /* the frame's 0.5 px grey-to-ink rim, which reads this light at phone density */
   box-shadow: 0 1px 3px #00000033; will-change: transform; transition: transform .28s cubic-bezier(.2,.8,.2,1); }
 .hue.live .hthumb { transition: none; }
 .hthumb.spring { transition: transform .28s cubic-bezier(.2,.8,.2,1), translate .34s cubic-bezier(.3,1.35,.5,1), scale .34s cubic-bezier(.3,1.35,.5,1); }
@@ -271,27 +271,34 @@ body.v-block .iname { background: var(--ink); border-radius: 32px; padding: 28px
 .hue.dk .hthumb { background: color-mix(in srgb, #2A2B2F 38%, transparent); box-shadow: 0 4px 14px #00000066, 0 1px 2px #00000080, inset 0 .5px 0 #FFFFFF33; }
 .hue.dk .hthumb::after { background: linear-gradient(135deg, #FFFFFF73 0%, #FFFFFF26 14%, #FFFFFF08 38%, #FFFFFF05 62%, #FFFFFF1F 86%, #FFFFFF59 100%); }
 .picker .hue { flex: 1; } /* Slider: the pill on the 16 px column */
-.htrack.own::before { content: none; }
-.htrack.segd::before { content: none; } /* the line is drawn as three pieces instead */
-.tseg { position: absolute; top: 14px; height: 8px; border-radius: 4px; pointer-events: none; }
+/* the line takes a press 12 px above and below it, and out to the pill's ends at either end: 66 px tall. Drawn first, so the
+   pill and its sun and moon stay on top of it (the line itself is the three pieces) */
+.htrack.segd::before, .htrack.own::before { content: ""; position: absolute; left: -58px; right: -58px; top: -12px; bottom: -12px; height: auto; background: none; opacity: 1; border-radius: 0; box-shadow: none; }
+/* while dragging, the knob's colour rises over the finger as a loupe, so the colour under the thumb stays in sight */
+.hlens { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; pointer-events: none; z-index: 2;
+  background: var(--tc, #98C660); box-shadow: inset 0 0 0 3px #FFFFFF, 0 6px 16px #00000033, 0 1px 3px #00000033;
+  opacity: 0; transform: translateY(0) scale(.7); transition: transform .2s cubic-bezier(.3,.7,.4,1), opacity .12s ease .06s; }
+.hue.dk .hlens { box-shadow: inset 0 0 0 3px #3A3B40, 0 6px 16px #00000080, 0 1px 3px #00000080; }
+.hue.lens .hlens { opacity: 1; transform: translateY(-58px) scale(1.4); transition: transform .26s cubic-bezier(.3,1.3,.5,1), opacity .08s ease; }
+.tseg { position: absolute; top: 16.5px; height: 9px; border-radius: 4.5px; pointer-events: none; }
 /* one capsule for all three, at full strength (the colours are soft of themselves); the white (black) one gets a hairline
    drawn outside it, so it keeps the full 8 px and still shows on the paper */
 .tseg.m { box-shadow: none; }
-.tseg.m::before { content: ""; position: absolute; inset: -1px; border-radius: 5px; border: 1px solid #00000024; pointer-events: none; } /* the edge sits wholly outside the 8 px fill */
+.tseg.m::before { content: ""; position: absolute; inset: -1px; border-radius: 5.5px; border: 1px solid #00000024; pointer-events: none; } /* the edge sits wholly outside the 8 px fill */
 .segdk > .tseg.m::before { border-color: #FFFFFF47; }
 .sltrack.segd { background: none !important; }
 .sltrack .tseg { top: 0; height: 100%; }
-.sltrack { position: absolute; left: 0; right: 0; top: 14px; height: 8px; border-radius: 4px; } /* Slider draws its own line: no tint first, then the spectrum in the mode's lightness */
+.sltrack { position: absolute; left: 0; right: 0; top: 16.5px; height: 9px; border-radius: 4.5px; } /* Slider draws its own line: no tint first, then the spectrum in the mode's lightness */
 /* dark theme: the pill goes dark with it */
 .hue.dk .sw[data-m="light"] { color: #F4F4F5; background: linear-gradient(color-mix(in srgb, #4A4B4F 55%, transparent), color-mix(in srgb, #4A4B4F 55%, transparent)) padding-box, linear-gradient(180deg, #FFFFFF40, #FFFFFF0A) border-box; box-shadow: 0 1px 3px #00000080; }
 .hue.dk .sw[data-m="dark"] { color: #F4F4F5; background: linear-gradient(color-mix(in srgb, #0E0F11 80%, transparent), color-mix(in srgb, #0E0F11 80%, transparent)) padding-box, linear-gradient(180deg, #FFFFFF2E, #FFFFFF0A) border-box; box-shadow: 0 1px 3px #00000080; }
 .hue.dk .knob.pk { box-shadow: inset 0 0 0 2px #2E2F33, 0 1px 3px #00000080; }
-.pk { position: relative; flex: none; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; padding: 0;
+.pk { position: relative; flex: none; width: 34px; height: 34px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; padding: 0;
   transition: transform .2s cubic-bezier(.3,1.5,.5,1), box-shadow .2s ease; }
-.pk svg { width: 16px; height: 16px; display: block; }
+.pk svg { width: 18px; height: 18px; display: block; }
 .sw[data-m="light"] { color: #1E2021; border: 1px solid transparent; background: linear-gradient(#FBFCFE, #FBFCFE) padding-box, linear-gradient(180deg, #FFFFFF, #1E202140) border-box; box-shadow: 0 1px 3px #00000033; }
 .sw[data-m="dark"] { color: #F4F4F5; border: 1px solid transparent; background: linear-gradient(#303030, #303030) padding-box, linear-gradient(180deg, #686868, #242424) border-box; box-shadow: 0 1px 3px #0000004D; }
-.sw::before { content: ""; position: absolute; inset: -4px -1px; } /* 32 x 38 under the finger */
+.sw::before { content: ""; position: absolute; inset: -8px -2px; } /* 38 x 50 under the finger */
 .knob.pk { background: var(--tc, #98C660); box-shadow: inset 0 0 0 2px #FFFFFF, 0 1px 3px #00000033; cursor: grab; }
 .knob.pk::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #FFFFFF8C; background: radial-gradient(circle at 42% 30%, #FFFFFF59, #FFFFFF14 70%); } /* the glass lens */
 /* chosen: pressed into the pill (no lift, a shadow inside); held: pressed further */
@@ -527,11 +534,16 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
     const t = THEMES[i];
     root.dataset.theme = t.id;
   }
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
   function paintChrome(paper) {
-    document.querySelector('meta[name="theme-color"]').content = paper;
+    if (paintChrome.last === paper) return;
+    paintChrome.last = paper;
+    themeMeta.content = paper;
     device.style.background = paper;
     const n = parseInt(paper.slice(1, 7), 16), luma = (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
     const dark = luma < 0.4;
+    if (paintChrome.dark === dark) return; // the grip and the controls only change with light and dark
+    paintChrome.dark = dark;
     grip.style.setProperty("--grip", dark ? "#FFFFFF4D" : "#0000002E");
     const ui = dark ? ["#FFFFFF14", "#FFFFFF1F", "#F4F4F5", "#F4F4F5", "#0B0C0F"] : ["#0000000D", "#00000014", "#0B0C0F", "#0B0C0F", "#FFFFFF"];
     ["--uiBg", "--uiLine", "--uiFg", "--uiOn", "--uiOnFg"].forEach((k, i) => device.style.setProperty(k, ui[i]));
@@ -784,6 +796,8 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
         segs = host.querySelectorAll(":scope > .tseg");
         host.classList.add("segd");
       }
+      if (host._segDk === !!dark && host._segFn === hueColor.key) return; // drawn already: a drag only moves the pill
+      host._segDk = !!dark; host._segFn = hueColor.key;
       const [l, m, r] = segs, a = (half * 100).toFixed(3), b = ((1 - half) * 100).toFixed(3);
       const eL = 0, eR = 0;
       l.style.left = -eL + "px"; l.style.width = `calc(${a}% - ${GAP / 2}px + ${eL}px)`;
@@ -853,7 +867,21 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
     }).sort((a, b) => a.hue - b.hue);
     probe.remove();
 
+    // a drag asks for a new hue every frame and the rule takes ~2 ms a hue on a phone: hues are kept, at 0.5° (a quarter of
+    // a pixel on the line; a designed theme's own hue stays exact), and the rest of the circle is filled in while idle
+    const memo = new Map();
     function gen(H, dark) {
+      const exact = ANCHORS.some(a => Math.abs(a.hue - H) < 0.01);
+      const q = exact ? H : Math.round(H * 2) / 2 % 360, key = (dark ? "d" : "l") + q;
+      let out = memo.get(key);
+      if (!out) { out = gen0(q, dark); memo.set(key, out); }
+      return out;
+    }
+    const idle = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 8 }), 50));
+    let fill = 0; // 0..1439: day then night, every half degree
+    const warm = d => { while (fill < 1440 && d.timeRemaining() > 2) { gen((fill % 720) / 2, fill >= 720); fill++; } if (fill < 1440) idle(warm); };
+    setTimeout(() => idle(warm), 1500); // after the screen and the keyboard are up
+    function gen0(H, dark) {
       // the one-colour rule (theme-rule.js): any hue by day or by night, the same values Docklet Liquid builds from it
       const v = ThemeRule.palette(H, dark), out = {};
       for (const k of KEYS) if (v[k]) out[k] = v[k];
@@ -1133,7 +1161,7 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
       }
       S.p = p; S.themeKey = key;
       thumb.style.setProperty("--tc", colorAt(p, H => tone(H, dark), dark)); // the middle knob shows the line's colour under it
-      thumb.style.transform = `translate3d(${p * slider.clientWidth}px,0,0)`;
+      thumb.style.transform = `translate3d(${p * (sW || (sW = slider.clientWidth))}px,0,0)`;
       mode.classList.toggle("neutral", S.hue == null); // no tint: the middle knob stands up; a colour: it sits pressed in
       slider.setAttribute("aria-valuetext", S.themeName);
       paintChrome(paper);
@@ -1148,26 +1176,59 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
       paintTrack(); apply(S.p, true);
       requestAnimationFrame(() => requestAnimationFrame(() => base.classList.remove("swap")));
     }
-    mode.querySelectorAll(".sw").forEach(b => b.addEventListener("click", () => { if (S.mode !== b.dataset.m) { setMode(b.dataset.m); haptic(10); } }));
+    let swDragged = false; // a press on the sun or moon that turned into a drag is no tap
+    mode.querySelectorAll(".sw").forEach(b => b.addEventListener("click", () => { if (swDragged) return; if (S.mode !== b.dataset.m) { setMode(b.dataset.m); haptic(10); } }));
     pressable(thumb);
+    thumb.insertAdjacentHTML("beforeend", '<i class="hlens" aria-hidden="true"></i>'); // the knob's colour over the finger
 
-    const pOf = e => { const r = slider.getBoundingClientRect(); return (e.clientX - r.left) / r.width; };
+    // as the inverted variants: drag the pill from anywhere on it (sun and moon too), a tap on the sun or moon picks it
+    let sL = null, sW = 0;
+    const sw0 = () => sW || (sW = slider.clientWidth);
+    const pOf = e => { if (sL == null) sL = slider.getBoundingClientRect().left; return (e.clientX - sL) / sw0(); };
     let sd = null;
-    slider.addEventListener("pointerdown", e => {
-      if (e.button > 0 || e.target.closest(".sw")) return; // Light and Dark are buttons of their own
-      sd = e.pointerId; mode.classList.add("drag", "live"); base.classList.add("swap");
-      try { slider.setPointerCapture(e.pointerId); } catch (err) {}
-      const prev = S.p; apply(pOf(e), false); fx.hit(prev, S.p, true);
-    });
     const fx = edgeBounce(thumb);
-    slider.addEventListener("pointermove", e => { if (sd !== e.pointerId) return; const raw = pOf(e), prev = S.p; apply(raw, false); fx.hit(prev, S.p, false); fx.pull(raw, slider.clientWidth); });
-    const up = e => { if (sd !== e.pointerId) return; sd = null; mode.classList.remove("drag", "live"); base.classList.remove("swap"); fx.release(); apply(S.p, true); };
+    function begin() {
+      sd.started = true; mode.classList.add("drag", "live"); base.classList.add("swap");
+      try { slider.setPointerCapture(sd.id); } catch (err) {}
+      if (sd.sw) { swDragged = true; thumb.querySelectorAll(".pk.press").forEach(k => k.classList.remove("press")); }
+    }
+    slider.addEventListener("pointerdown", e => {
+      if (e.button > 0) return;
+      sL = null; sW = 0; swDragged = false;
+      const sw = e.target.closest(".sw"), onPill = !!e.target.closest(".hthumb");
+      sd = { id: e.pointerId, x0: e.clientX, p0: S.p, rel: onPill, sw, started: false, live: false };
+      if (sw) return;
+      begin();
+      if (!onPill) { const prev = S.p; apply(pOf(e), false); fx.hit(prev, S.p, true); }
+    });
+    slider.addEventListener("pointermove", e => {
+      if (!sd || sd.id !== e.pointerId) return;
+      const dx = e.clientX - sd.x0;
+      if (!sd.started) { if (Math.abs(dx) < 6) return; begin(); }
+      if (!sd.live && Math.abs(dx) > 3) { sd.live = true; mode.classList.add("lens"); }
+      sd.raw = sd.rel ? sd.p0 + dx / sw0() : pOf(e);
+      if (!sd.f) sd.f = requestAnimationFrame(step);
+    });
+    function step() {
+      if (!sd) return;
+      sd.f = 0;
+      const raw = sd.raw, prev = S.p; apply(raw, false); fx.hit(prev, S.p, false); fx.pull(raw, sw0());
+    }
+    const up = e => {
+      if (!sd || sd.id !== e.pointerId) return;
+      const d = sd;
+      if (d.f) { cancelAnimationFrame(d.f); step(); }
+      sd = null;
+      if (swDragged) setTimeout(() => { swDragged = false; }, 0);
+      if (!d.started) return;
+      mode.classList.remove("drag", "live", "lens"); base.classList.remove("swap"); fx.release(); apply(S.p, true);
+    };
     slider.addEventListener("pointerup", up); slider.addEventListener("pointercancel", up);
     slider.addEventListener("keydown", e => {
       if (e.key === "ArrowRight") apply(S.p + 0.02, true);
       if (e.key === "ArrowLeft") apply(S.p - 0.02, true);
     });
-    addEventListener("resize", () => apply(S.p, false));
+    addEventListener("resize", () => { sW = 0; apply(S.p, false); });
 
     // start on the theme carried over from the pages variant (berlinNight/berlinDay, a designed id, hNNN light or dNNN dark)
     const an = ANCHORS.find(a => a.id === tq);
@@ -1531,20 +1592,25 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
     const SNAP = 10; // degrees: a release this close to a designed theme lands on it
     function paint(paper, ink, dark) {
       base.style.setProperty("--paper", paper); base.style.setProperty("--ink", ink);
+      paintChrome(paper);
+      if (paint.dark === !!dark) return; // the rest only changes with the side
+      paint.dark = !!dark;
       base.style.setProperty("--sbFg", dark ? "#FFFFFF" : "#000000");
       base.style.setProperty("--err", dark ? "#FF7A7A" : "#D9363E");
       [["--kbBg", "#1B1B1B", "#D1D3D9"], ["--kbKey", "#707070", "#FFFFFF"], ["--kbGlyph", "#F4F4F5", "#000000"]].forEach(([k, d, l]) => device.style.setProperty(k, dark ? d : l));
-      paintChrome(paper);
       hue.classList.toggle("dk", !!dark);
     }
-    function label(name) { S.themeName = name; themeEl.textContent = name; track.setAttribute("aria-valuetext", name); }
-    const placeThumb = () => { thumb.style.transform = `translate3d(${S.t * track.clientWidth}px,0,0)`; };
+    function label(name) { if (S.themeName === name && themeEl.textContent === name) return; S.themeName = name; themeEl.textContent = name; track.setAttribute("aria-valuetext", name); }
+    let trackW = 0; // read once per layout, not after each colour write (that forced a style pass a step)
+    const tw = () => trackW || (trackW = track.clientWidth);
+    const placeThumb = () => { thumb.style.transform = `translate3d(${S.t * tw()}px,0,0)`; };
     const { hueOfPos, posOfHue, colorAt, pieces, tone } = themeLine(lchToHex); // white (black by night) in the middle, see themeLine
-    const lineColor = H => tone(H, !!S.dark);
+    const lineColor = H => tone(H, !!S.dark); lineColor.key = "inv";
     const trackColor = t => colorAt(t, lineColor, !!S.dark);
     function paintTrack() { pieces(track, lineColor, !!S.dark); }
     const knob = el("iknob");
-    const tintKnob = () => knob.style.setProperty("--tc", trackColor(S.t));
+    const tintKnob = () => thumb.style.setProperty("--tc", trackColor(S.t)); // the knob and its loupe
+    thumb.insertAdjacentHTML("beforeend", '<i class="hlens" aria-hidden="true"></i>');
     let lastNear = null;
     // one place on the line, on the side (Light or Dark) the sun and moon have set
     let glideT = 0;
@@ -1574,7 +1640,7 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
         paint(tok.bgSurfaceMain, tok.bgSurfaceContainerInverted, dk);
       }
       S.t = t;
-      sws.forEach(s => { const on = (s.dataset.m === "dark") === dk; s.classList.toggle("on", on); s.setAttribute("aria-pressed", on); });
+      if (sws.dk !== dk) { sws.dk = dk; sws.forEach(s => { const on = (s.dataset.m === "dark") === dk; s.classList.toggle("on", on); s.setAttribute("aria-pressed", on); }); }
       paintTrack(); placeThumb(); tintKnob();
       if (near && near !== lastNear) haptic(8); // a tick on entering a designed theme's pull
       lastNear = near || null;
@@ -1583,31 +1649,56 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
     function setSide(m) { S.dark = m === "dark"; setPos(S.t, true); }
     const setHue = (f, snap) => setPos(posOfHue(f * 360), snap); // a hue as a share of the circle
     const setNeutral = m => { S.dark = m === "dark"; setPos(0.5, true); };
-    sws.forEach(s => s.addEventListener("click", () => { if (!!S.dark !== (s.dataset.m === "dark")) { setSide(s.dataset.m); haptic(10); } }));
+    let swDragged = false; // a press on the sun or moon that turned into a drag is no tap
+    sws.forEach(s => s.addEventListener("click", () => { if (swDragged) return; if (!!S.dark !== (s.dataset.m === "dark")) { setSide(s.dataset.m); haptic(10); } }));
     pressable(thumb);
 
-    // a tap glides (thumb and colours keep their transitions); a drag follows the finger with them off
-    const tOf = e => { const r = track.getBoundingClientRect(); return (e.clientX - r.left) / r.width; };
+    // Press and drag anywhere on the pill (its sun and moon too) or the line: the pill follows. Press and let go on the sun or
+    // the moon: that side. A tap on the line away from the pill glides it there (thumb and colours keep their transitions);
+    // a drag follows the finger with them off, the pill keeping the place it was taken by.
+    let trackL = null; // the line's left edge, taken at the press
+    const tOf = e => { if (trackL == null) trackL = track.getBoundingClientRect().left; return (e.clientX - trackL) / tw(); };
+    const SLOP = 6; // px a press on the sun or moon may wander and still be a tap
     let drag = null;
+    function begin(e) {
+      drag.started = true;
+      try { track.setPointerCapture(drag.id); } catch (err) {}
+      hue.classList.add("drag");
+      if (drag.sw) { swDragged = true; thumb.querySelectorAll(".pk.press").forEach(k => k.classList.remove("press")); }
+    }
     track.addEventListener("pointerdown", e => {
-      if (e.button > 0 || e.target.closest(".sw")) return; // Light and Dark are buttons of their own
+      if (e.button > 0) return;
       e.preventDefault(); // no text selection while dragging; a name being edited is let go instead
       if (document.activeElement === ed || document.activeElement === dg) document.activeElement.blur();
-      drag = { id: e.pointerId, x0: e.clientX, live: false };
-      try { track.setPointerCapture(e.pointerId); } catch (err) {}
-      hue.classList.add("drag");
-      const prev = S.t; setPos(tOf(e), false); fx.hit(prev, S.t, true);
+      trackL = null; trackW = 0; swDragged = false;
+      const sw = e.target.closest(".sw"), onPill = !!e.target.closest(".hthumb");
+      drag = { id: e.pointerId, x0: e.clientX, t0: S.t, rel: onPill, sw, started: false, live: false };
+      if (sw) return; // a tap or a drag: the finger decides
+      begin(e);
+      if (!onPill) { const prev = S.t; setPos(tOf(e), false); fx.hit(prev, S.t, true); }
     });
     const fx = edgeBounce(thumb);
     track.addEventListener("pointermove", e => {
       if (!drag || e.pointerId !== drag.id) return;
-      if (!drag.live && Math.abs(e.clientX - drag.x0) > 3) { drag.live = true; hue.classList.add("live"); base.classList.add("live"); }
-      const raw = tOf(e), prev = S.t; setPos(raw, false); fx.hit(prev, S.t, false); fx.pull(raw, track.clientWidth);
+      const dx = e.clientX - drag.x0;
+      if (!drag.started) { if (Math.abs(dx) < SLOP) return; begin(e); }
+      if (!drag.live && Math.abs(dx) > 3) { drag.live = true; hue.classList.add("live", "lens"); base.classList.add("live"); }
+      drag.raw = drag.rel ? drag.t0 + dx / tw() : tOf(e); // one step a frame, however many moves the finger sends
+      if (!drag.f) drag.f = requestAnimationFrame(step);
     });
+    function step() {
+      if (!drag) return;
+      drag.f = 0;
+      const raw = drag.raw, prev = S.t; setPos(raw, false); fx.hit(prev, S.t, false); fx.pull(raw, tw());
+    }
     const up = e => {
       if (!drag || e.pointerId !== drag.id) return;
+      const d = drag;
+      if (d.f) { cancelAnimationFrame(d.f); step(); }
       drag = null;
-      hue.classList.remove("drag", "live"); base.classList.remove("live");
+      if (swDragged) setTimeout(() => { swDragged = false; }, 0); // the click that may follow belongs to the drag
+      if (!d.started) return; // a tap on the sun or moon: its click picks the side
+      hue.classList.remove("drag", "live", "lens"); base.classList.remove("live");
       fx.release(); setPos(S.t, true);
     };
     track.addEventListener("pointerup", up); track.addEventListener("pointercancel", up);
@@ -1615,7 +1706,7 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
       const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
       if (d) { e.preventDefault(); setPos(S.t + d / 72, false); }
     });
-    addEventListener("resize", () => { placeThumb(); paintTrack(); fitName(); });
+    addEventListener("resize", () => { trackW = 0; placeThumb(); paintTrack(); fitName(); });
 
     // start on the theme carried over from another variant; with none, on Tokyo as in the frames' rest state
     S.t = 0.5; // Light or Dark: the pill waits mid-track
