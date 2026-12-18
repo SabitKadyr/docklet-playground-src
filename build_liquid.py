@@ -38,8 +38,8 @@ def main():
         print("helper      : " + name)
     for name in ICONS:
         shutil.copy(os.path.join(ROOT, "dist-app", name), STAGE)
-    # the Collectibles SPA loads in a same-origin iframe from beside index.html (not inlined)
-    for folder in build.SHIPPED_DIRS + ["assets/collectibles"]:
+    # the Collectibles SPA and the onboarding load in same-origin iframes from beside index.html (not inlined)
+    for folder in build.SHIPPED_DIRS + ["assets/collectibles", "onboarding"]:
         shutil.copytree(os.path.join(ROOT, folder), os.path.join(STAGE, folder))
     print("page        : %s  %.1f KB (%d assets inlined)" % (os.path.basename(src_path), len(html.encode()) / 1024, inlined))
 

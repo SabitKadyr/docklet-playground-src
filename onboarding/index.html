@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0B0C0F">
+<title>Polkadot Onboarding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&family=Martian+Mono:wght@300;400&family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">
+<script src="theme-rule.js"></script>
+<style>
+/* Theme tokens: copied verbatim from Docklet Liquid.dc.html so both prototypes agree */
+[data-screen],[data-screen][data-theme="berlinNight"],[data-tweak]{--strokeGlass:#EFF1F329;--fgPrimary:#EFF1F3;--fgSecondary:#B5B6B9;--fgTertiary:#8B8B8D;--fgDisabled:#585A5A;--fgPrimaryInverted:#131314;--fgLink:#7BACFE;--bgSurfaceMain:#0D0E11;--bgSurfaceContainer:#1A1C1C;--bgSurfaceNested:#282A2E;--bgSurfaceContainerInverted:#F2F3F9;--bgSurfaceNestedInverted:#DBDDE2;--bgActionPrimary:#DBDDE2;--bgActionSecondary:#3F4043;--bgActionTertiary:#34343A;--strokePrimary:#37393E;--strokeSecondary:#4A4B50;--strokeTertiary:#8A8B90;--kbBg:#1B1B1B;--chatField:#404249;--matBar:transparent;--matCenter:transparent;--matDim:transparent;--kbKey:#707070;--kbGlyph:#F4F4F5;--bgAccent:#84B1FF;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#F59E0B;--fgError:#D9363E;}
+[data-screen][data-theme="berlinDay"]{--strokeGlass:#1E202114;--fgPrimary:#1E2021;--fgSecondary:#535557;--fgTertiary:#717274;--fgDisabled:#A5A6A7;--fgPrimaryInverted:#FFFFFF;--fgLink:#1855C3;--bgSurfaceMain:#EEF1F5;--bgSurfaceContainer:#FBFCFE;--bgSurfaceNested:#E0E2EB;--bgSurfaceContainerInverted:#1F1F24;--bgSurfaceNestedInverted:#2F3034;--bgActionPrimary:#1B1B1F;--bgActionSecondary:#D3D4D8;--bgActionTertiary:#DADDE2;--strokePrimary:#CACCD2;--strokeSecondary:#B4B6BC;--strokeTertiary:#75777B;--kbBg:#D1D3D9;--chatField:var(--bgSurfaceContainer);--matBar:#FFFFFF80;--matCenter:#FFFFFFB3;--matDim:#FFFFFF2E;--kbKey:#FFFFFF;--kbGlyph:#000000;--bgAccent:#2765D4;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#D17F00;--fgError:#D9363E;}
+[data-screen][data-theme="tokyo"]{--strokeGlass:#42091614;--fgPrimary:#420916;--fgSecondary:#8B3A46;--fgTertiary:#9A6368;--fgDisabled:#C69B9F;--fgPrimaryInverted:#FFFFFF;--fgLink:#1855C3;--bgSurfaceMain:#FEEDEE;--bgSurfaceContainer:#FFFBFB;--bgSurfaceNested:#FEDADC;--bgSurfaceContainerInverted:#910030;--bgSurfaceNestedInverted:#AA2242;--bgActionPrimary:#B02846;--bgActionSecondary:#FFC6CA;--bgActionTertiary:#FFD2D5;--strokePrimary:#F0C0C4;--strokeSecondary:#D8ABAE;--strokeTertiary:#916E71;--kbBg:#D1D3D9;--chatField:var(--bgSurfaceContainer);--matBar:#FFFFFF80;--matCenter:#FFFFFFB3;--matDim:#FFFFFF2E;--kbKey:#FFFFFF;--kbGlyph:#000000;--bgAccent:#2765D4;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#D17F00;--fgError:#D9363E;}
+[data-screen][data-theme="malta"]{--strokeGlass:#00251714;--fgPrimary:#002517;--fgSecondary:#006142;--fgTertiary:#497C64;--fgDisabled:#8CAD9C;--fgPrimaryInverted:#FFFFFF;--fgLink:#1855C3;--bgSurfaceMain:#D5F9E6;--bgSurfaceContainer:#F3FFF9;--bgSurfaceNested:#B2F0D1;--bgSurfaceContainerInverted:#005236;--bgSurfaceNestedInverted:#006745;--bgActionPrimary:#006C49;--bgActionSecondary:#8EE6BC;--bgActionTertiary:#BCE6D1;--strokePrimary:#ACD5C0;--strokeSecondary:#96BFAA;--strokeTertiary:#5E7E6E;--kbBg:#D1D3D9;--chatField:var(--bgSurfaceContainer);--matBar:#FFFFFF80;--matCenter:#FFFFFFB3;--matDim:#FFFFFF2E;--kbKey:#FFFFFF;--kbGlyph:#000000;--bgAccent:#2765D4;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#D17F00;--fgError:#D9363E;}
+[data-screen][data-theme="lisbon"]{--strokeGlass:#39150014;--fgPrimary:#391500;--fgSecondary:#864213;--fgTertiary:#95684E;--fgDisabled:#C19F8D;--fgPrimaryInverted:#FFFFFF;--fgLink:#1855C3;--bgSurfaceMain:#FFEDE4;--bgSurfaceContainer:#FEFCF9;--bgSurfaceNested:#FFDBC8;--bgSurfaceContainerInverted:#763300;--bgSurfaceNestedInverted:#934200;--bgActionPrimary:#9A4600;--bgActionSecondary:#FFC9AC;--bgActionTertiary:#FDD5BF;--strokePrimary:#ECC4AF;--strokeSecondary:#D5AE99;--strokeTertiary:#8E7161;--kbBg:#D1D3D9;--chatField:var(--bgSurfaceContainer);--matBar:#FFFFFF80;--matCenter:#FFFFFFB3;--matDim:#FFFFFF2E;--kbKey:#FFFFFF;--kbGlyph:#000000;--bgAccent:#2765D4;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#D17F00;--fgError:#D9363E;}
+/* Onboarding-only extras: bg/action/disabled from the Figma theme variables, plus a success colour */
+[data-screen]{--bgActionDisabled:#2C2E34;--fgSuccess:#4ADE80;--field:#00000033;}
+[data-screen][data-theme="berlinDay"]{--bgActionDisabled:#C9CAD0;--fgSuccess:#15803D;--field:#FFFFFF;}
+[data-screen][data-theme="tokyo"]{--bgActionDisabled:#FEDADC;--fgSuccess:#047857;--field:#FFFBFB;}
+[data-screen][data-theme="malta"]{--bgActionDisabled:#C7EBD8;--fgSuccess:#047857;--field:#F3FFF9;}
+/* hue themes from the spectrum slider: the hue tokens are set inline; the rest match the light themes */
+[data-screen][data-theme="custom"]{--fgPrimaryInverted:#F4F4F5;--fgSuccess:#047857;--fgWarning:#D17F00;--fgError:#D9363E;--shadowSoft:#0000003D;}
+[data-screen][data-theme="lisbon"]{--bgActionDisabled:#FDDCCA;--fgSuccess:#047857;--field:#FEFCF9;}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #050506; overscroll-behavior: none; overflow: hidden; }
+body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; display: flex; align-items: center; justify-content: center; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+body, body * { -webkit-user-select: none; user-select: none; }
+input { -webkit-user-select: auto; user-select: auto; }
+
+/* Device: full screen on a phone, a 402×874 frame on a desktop. --pw is the width of one page edge in the stack. */
+#device { position: relative; width: 100vw; height: 100dvh; overflow: hidden; touch-action: pan-y; isolation: isolate; --pw: 14px; }
+body.framed #device { width: 402px; height: 874px; border-radius: 48px; box-shadow: 0 0 0 10px #1c1c1f, 0 30px 80px #000c; }
+/* the drawn status bar shows wherever the system does not draw one (desktop, framed or not) */
+.statusbar { display: none; }
+body.nosb .statusbar { display: none !important; }
+body.embed .sb-time { letter-spacing: -0.4px; }
+/* the status bar is Docklet Liquid's own: 54 px, time on 50 px, the same three glyphs */
+body.sb .statusbar { display: flex; position: absolute; left: 0; right: 0; top: 0; height: 54px; padding: 4px 26px 0 50px; box-sizing: border-box; align-items: center; justify-content: space-between; font: 600 17px/22px Inter, -apple-system, system-ui, sans-serif; letter-spacing: -0.4px; color: var(--fgPrimary); pointer-events: none; }
+.statusbar .sb-icons { display: flex; gap: 6px; align-items: center; }
+body.v-pages .statusbar { padding-right: calc(var(--pw) * 4 + 14px); } /* keep the icons clear of the page stack */
+/* long-press the time to reveal the picker-variant switch */
+.sb-time { pointer-events: auto; cursor: default; padding: 4px 8px; margin: -4px -8px; border-radius: 8px; -webkit-touch-callout: none; transition: opacity .15s, transform .15s; }
+.sb-time.press { opacity: .45; transform: scale(.94); }
+#timehot { position: absolute; left: 0; top: 0; width: 120px; height: calc(env(safe-area-inset-top, 0px) + 36px); z-index: 4; -webkit-touch-callout: none; }
+body.sb #timehot { display: none; }
+.statusbar svg { display: block; flex: none; }
+
+/* A screen is one full themed copy of the interface. The base copy is live; the ghost copy rides in the curtain. */
+.screen { position: absolute; inset: 0; background: var(--bgSurfaceMain); color: var(--fgPrimary); display: flex; flex-direction: column;
+  padding: calc(env(safe-area-inset-top, 0px) + 24px) var(--padR) calc(env(safe-area-inset-bottom, 0px) + 8px) 16px; will-change: transform; }
+body.v-pages .screen { --padR: calc(var(--pw) * 4 + 12px); } /* four page edges + a gap */
+body.v-slider .screen { --padR: 16px; }
+body.sb .screen { padding-top: 98px; } /* below the drawn status bar and the long-press switch */
+body.framed .screen { padding-bottom: 30px; }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.title { margin: 0; font: 700 28px/36px Manrope, Inter, sans-serif; letter-spacing: 0; color: var(--fgPrimary); }
+
+.idrow { margin-top: 24px; display: flex; align-items: flex-end; gap: 4px; }
+.field { flex: 1; min-width: 0; height: 56px; border-radius: 999px; background: var(--field); box-shadow: inset 0 0 0 1px var(--strokePrimary); display: flex; align-items: center; padding: 0 6px 0 20px; transition: box-shadow .2s; }
+.field:focus-within { box-shadow: inset 0 0 0 1.5px var(--strokeTertiary); }
+.field.bad { box-shadow: inset 0 0 0 1.5px var(--fgError); }
+.name { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--fgPrimary); caret-color: var(--fgPrimary); font: 400 16px/20px Inter, sans-serif; padding: 0; }
+.name::placeholder { color: var(--fgDisabled); }
+.dice { flex: none; width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; color: var(--fgSecondary); transition: background .15s, color .15s; }
+.dice:active { background: color-mix(in srgb, var(--fgPrimary) 8%, transparent); color: var(--fgPrimary); }
+.dice svg { width: 22px; height: 22px; display: block; }
+.dice.spin svg { animation: diceSpin .55s cubic-bezier(.2,.9,.25,1.25); }
+@keyframes diceSpin { from { transform: rotate(0) scale(1); } 40% { transform: rotate(200deg) scale(.82); } to { transform: rotate(360deg) scale(1); } }
+.dot { width: 10px; flex: none; font: 600 32px/40px Manrope, Inter, sans-serif; letter-spacing: -0.5px; color: var(--fgTertiary); padding-bottom: 8px; text-align: center; }
+
+/* number carousel: two digits on a reel; drag it up/down or tap to type */
+.num { position: relative; flex: none; width: 61px; height: 56px; border-radius: 999px; background: var(--field); box-shadow: inset 0 0 0 1px var(--strokePrimary); overflow: hidden; touch-action: none; cursor: ns-resize; }
+.num:focus-within { box-shadow: inset 0 0 0 1.5px var(--strokeTertiary); }
+.reel-mask { position: absolute; inset: 0; -webkit-mask: linear-gradient(transparent 0, #000 34%, #000 66%, transparent 100%); mask: linear-gradient(transparent 0, #000 34%, #000 66%, transparent 100%); }
+.reel { position: absolute; left: 0; right: 0; top: -14px; will-change: transform; } /* centres the middle row: (56 − 28) / 2 − 28 */
+.reel span { display: block; height: 28px; font: 300 20px/28px "Martian Mono", ui-monospace, monospace; text-align: center; color: var(--fgSecondary); transition: opacity .25s; }
+.reel span.cur { color: var(--fgPrimary); font-weight: 400; }
+.reel.rest span:not(.cur) { opacity: 0; } /* neighbours only show while the reel moves */
+.numin { position: absolute; inset: 0; width: 100%; border: 0; outline: 0; background: transparent; text-align: center; font: 400 20px/28px "Martian Mono", ui-monospace, monospace; color: transparent; caret-color: transparent; padding: 0; cursor: ns-resize; }
+.num.typing .reel-mask { opacity: 0; }
+.num.typing .numin { color: var(--fgPrimary); caret-color: var(--fgPrimary); cursor: text; background: var(--field); }
+
+.hint { margin: 12px 0 0 20px; min-height: 18px; /* on the same line as the text inside the field */ font: 400 14px/18px Inter, sans-serif; color: var(--fgTertiary); display: flex; align-items: center; gap: 6px; transition: color .2s; }
+.hint.ok { color: var(--fgSuccess); }
+.hint.bad { color: var(--fgError); }
+.hint.wait::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.spacer { flex: 1; min-height: 16px; }
+.center { flex: none; }
+
+/* spectrum picker (variant ?picker=slider): a light/dark switch and a thin hue line, nothing else */
+.picker { display: none; align-self: stretch; align-items: center; gap: 14px; margin-bottom: 20px; }
+body.v-slider .picker { display: flex; }
+.mode { position: relative; flex: none; display: flex; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--fgPrimary) 6%, transparent); box-shadow: inset 0 0 0 0.5px var(--strokeGlass); }
+.mode .knob { position: absolute; top: 3px; left: 3px; width: 30px; height: 30px; border-radius: 50%; background: var(--bgSurfaceContainer); box-shadow: 0 1px 3px #00000033, inset 0 0 0 0.5px var(--strokeGlass); transition: transform .34s cubic-bezier(.3,1.35,.5,1); }
+.mode.dark .knob { transform: translateX(30px); }
+.mode button { position: relative; width: 30px; height: 30px; display: grid; place-items: center; color: var(--fgTertiary); transition: color .2s; }
+.mode button.on { color: var(--fgPrimary); }
+.mode svg { width: 16px; height: 16px; display: block; }
+.slider { position: relative; flex: 1; height: 36px; touch-action: none; cursor: pointer; }
+.track { position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 999px; }
+.thumb { position: absolute; left: 0; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: var(--tc, #fff);
+  box-shadow: 0 0 0 2.5px #FFFFFF, 0 0 0 3px #0000000F, 0 2px 8px #00000038; will-change: transform; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.slider.drag .thumb { transition: none; }
+
+/* Bottom block. Everything hangs from the same left edge (16 px) and ends on the same right edge as the number pill.
+   Legal note first, right above the action it covers; then the two ways in on one line: Recover left, go right. */
+.logo { flex: none; display: block; width: 100px; height: 24px; background: var(--fgPrimary); /* 116×28 wordmark at 24 px tall, in the theme's ink */
+  -webkit-mask: url(./assets/polkadot.svg) left center / contain no-repeat; mask: url(./assets/polkadot.svg) left center / contain no-repeat; }
+/* top: the logo on the title's left edge, Recover as plain text whose last letter sits on the right edge */
+.topbar { flex: none; display: flex; align-items: flex-start; justify-content: space-between; height: 44px; padding-top: 6px; box-sizing: border-box; } /* the wordmark and the two-line Recover share a top edge */
+.recover { padding: 0 0 8px 12px; text-align: right; font: 500 12px/16px Inter, sans-serif; /* same size as the terms note */ color: var(--fgTertiary); white-space: nowrap; transition: opacity .15s; } /* no background; the hit area stays 44 px tall */
+.recover b { display: block; font-weight: 600; color: var(--fgPrimary); } /* "Recover it" on its own line */
+.recover:active { opacity: .6; }
+/* bottom: the legal note on the left, the go button it covers on the right edge, one line */
+.bottom { flex: none; display: flex; flex-direction: column; padding-bottom: 4px; }
+.act { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.terms { flex: 1; min-width: 0; margin: 0; max-width: 260px; text-align: left; font: 400 12px/16px Inter, sans-serif; color: var(--fgTertiary); text-wrap: pretty; }
+.terms a { color: var(--fgSecondary); text-decoration: none; font-weight: 500; white-space: nowrap; }
+.cta { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--bgActionPrimary); color: var(--fgPrimaryInverted); transition: background .2s, color .2s, transform .15s cubic-bezier(.2,.8,.2,1); }
+.cta svg { width: 24px; height: 24px; display: block; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.cta:active { transform: scale(.92); }
+.cta:not(:disabled):active svg { transform: translateX(3px); }
+.cta:disabled { background: var(--bgActionDisabled); color: var(--fgDisabled); cursor: default; transform: none; }
+
+/* Curtain: a clipping window (translateX x) over a counter-translated ghost screen (translateX -x). Transforms only. */
+#curtain { position: absolute; inset: 0; overflow: hidden; visibility: hidden; will-change: transform; z-index: 2; pointer-events: none; }
+#curtain.on { visibility: visible; }
+#curtain .inner { position: absolute; inset: 0; will-change: transform; }
+#dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 1; will-change: opacity; }
+.ghost .name, .ghost .numin { pointer-events: none; }
+/* a theme swap must land in one frame, or the curtain reveals colours still fading from the old theme */
+.ghost *, .screen.swap * { transition: none !important; }
+
+/* Page stack: the other themes as page edges of a book. The open page is the screen. */
+#pages { position: absolute; top: 0; right: 0; bottom: 0; width: calc(var(--pw) * 4); overflow: hidden; z-index: 3; display: none; }
+body.v-pages #pages { display: block; }
+.page { position: absolute; top: 0; bottom: 0; left: 0; width: var(--pw); background: var(--paper); will-change: transform; }
+/* shadow cast by the page lying on top of this one (the one to its left), and a hairline at the fold */
+.page::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #00000045, #00000014 3px, #00000000 9px); box-shadow: inset 0.5px 0 0 var(--hair); pointer-events: none; }
+/* the curtain handle, as in the stripe version: a short pill just left of the stack */
+/* it rides with the edge of the page being pulled, so it is moved by transform like the curtain */
+#grip { position: absolute; top: 66%; /* below the centred name row, in the thumb's reach */ right: calc(var(--pw) * 4 + 6px); width: 4px; height: 36px; margin-top: -18px; border-radius: 2px; background: var(--grip, #FFFFFF4D); z-index: 3; pointer-events: none; display: none; will-change: transform; }
+body.v-pages #grip { display: block; }
+
+/* prototype switch between the two pickers; not part of the design */
+#vswitch, #nswitch { position: absolute; z-index: 4; top: calc(env(safe-area-inset-top, 0px) + 76px); /* under the logo row */ left: 16px; display: flex; padding: 2px; border-radius: 999px; background: var(--uiBg); box-shadow: inset 0 0 0 0.5px var(--uiLine), 0 6px 20px #0000002E;
+  opacity: 0; transform: translateY(-6px) scale(.92); transform-origin: 20px 0; pointer-events: none; transition: opacity .18s, transform .22s cubic-bezier(.2,.9,.3,1.2); }
+#vswitch.open, #nswitch.open { opacity: 1; transform: none; pointer-events: auto; }
+body.sb #vswitch { top: 64px; }
+#nswitch { top: calc(env(safe-area-inset-top, 0px) + 108px); } /* how the name lays out: the inverted variants only */
+body.sb #nswitch { top: 96px; }
+body:not(.v-inv) #nswitch { display: none; }
+#vswitch button, #nswitch button { height: 24px; padding: 0 11px; border-radius: 999px; font: 600 12px/24px Inter, sans-serif; color: var(--uiFg); opacity: .65; }
+#vswitch button.on, #nswitch button.on { background: var(--uiOn); color: var(--uiOnFg); opacity: 1; }
+
+#toast { position: absolute; left: 50%; bottom: 150px; transform: translate(-50%, 12px); z-index: 5; padding: 10px 16px; border-radius: 999px; background: #000000D0; color: #fff; font: 500 14px/18px Inter, sans-serif; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; white-space: nowrap; }
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* =====================================================================
+   Inverted variants (?picker=minimal | underline | block), Figma "Exploration 07":
+   the whole screen is two colours, a pale paper and a deep ink, both from one hue.
+   Everything else is ink (or paper) at an opacity. The two are registered so a theme
+   change glides as one, and a drag follows the finger with transitions off (.live).
+   ===================================================================== */
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #F2F1EE; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #0B0C0F; }
+.inv { display: none; }
+body.v-inv .screen > :not(.statusbar):not(.inv) { display: none; }
+body.v-inv .screen { background: var(--paper); color: var(--ink); padding: calc(env(safe-area-inset-top, 0px) + 21px) 24px calc(env(safe-area-inset-bottom, 0px) + 16px);
+  transition: --paper .35s cubic-bezier(.3,.7,.3,1), --ink .35s cubic-bezier(.3,.7,.3,1); }
+body.v-inv .screen.live { transition: none; }
+body.v-inv.sb .screen { padding-top: 83px; }       /* the logo sits 21 px under the status bar */
+body.v-inv.framed .screen { padding-bottom: 50px; } /* 16 px over the home indicator */
+/* Underline and Block sit the bottom row 2 px lower and closer to the line, as their frames do */
+body.v-underline .irow, body.v-block .irow { margin-top: 22px; }
+body.v-underline .screen, body.v-block .screen { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); }
+body.v-underline.framed .screen, body.v-block.framed .screen { padding-bottom: 52px; }
+body.v-inv .statusbar { color: var(--ink); } /* the theme's own ink, as Liquid uses its fgPrimary */
+body.v-inv .inv { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+body.v-minimal { --g1: 131; --g2: 174; --fs0: 64px; --lh: 1.03125; --thm: 60%; }
+body.v-underline { --g1: 121; --g2: 244; --fs0: 60px; --lh: 1.0333; --thm: 50%; }
+body.v-block { --g1: 93; --g2: 168; --fs0: 60px; --lh: 1.0333; --thm: 50%; }
+
+/* top: the mark on the left edge, Recover as plain text ending on the right edge (as in the other variants) */
+.itop { flex: none; display: flex; align-items: flex-start; justify-content: space-between; height: 40.4px; padding-top: 12px; box-sizing: border-box; } /* the wordmark and Recover both start 12 px down, at the frame y 95 */
+.irecover { padding: 0 0 8px 12px; margin: 0; text-align: right; font: 500 12px/16px Inter, sans-serif; color: color-mix(in srgb, var(--ink) 60%, transparent); white-space: nowrap; transition: opacity .15s; }
+.irecover b { display: block; font-weight: 600; color: var(--ink); } /* "Recover it" on its own line */
+.irecover:active { opacity: .6; }
+.mark { flex: none; display: block; width: 100px; height: 24.06px; margin: 0 0 0 -2px; /* the wordmark's dots overhang the 24 px edge as in the frame */ background: var(--ink);
+  -webkit-mask: url(./assets/polkadot.svg) center / contain no-repeat; mask: url(./assets/polkadot.svg) center / contain no-repeat; }
+.isp1 { flex: var(--g1) 1 0; min-height: 16px; }  /* the gaps above and below the name, in the frames' proportions */
+.isp2 { flex: var(--g2) 1 0; min-height: 16px; }
+.iblock { flex: none; position: relative; }
+.ititle { margin: 0 4px 20px -0.08em; /* Inter's side bearing: the H's stem sits on the 24 px edge with the logo and the name */ text-wrap: balance; /* one line at 402 px; balanced if a narrower phone wraps it */ font: 500 22px/26px Inter, sans-serif; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+.iname { position: relative; cursor: text; }
+.nm { --fs: var(--fs0); display: inline-block; vertical-align: top; white-space: nowrap; font: 800 var(--fs)/var(--lh) Archivo, Inter, sans-serif; font-stretch: 125%; /* Archivo Expanded ExtraBold: wide like the frames' Unbounded */ letter-spacing: -0.03em; color: var(--ink);
+  margin-left: -0.065em; /* Archivo's side bearing at any size: stems (b, h, k…) start on the 24 px edge; round letters overshoot it slightly */ }
+body.v-block .nm { margin-left: 0; color: var(--paper); }
+.nm.wrap { white-space: normal; overflow-wrap: anywhere; }
+.ed { display: inline-block; vertical-align: top; min-width: 1px; outline: 0; caret-color: currentColor; -webkit-user-select: text; user-select: text; }
+.nm.wrap .ed { display: inline; }
+.nm.wrap .suf { white-space: nowrap; overflow-wrap: normal; } /* ".42" never splits */
+.nm.scr { white-space: nowrap; } /* while a reroll settles: the final name's lines, held by <br> */
+.nm.empty .ed::before { content: "nickname"; opacity: .3; }
+.suf { display: flex; align-items: center; font-size: var(--fs0); /* the number keeps full size: its row and the dice beside it never move */ color: color-mix(in srgb, var(--ink) 30%, transparent); }
+body.v-block .suf { color: color-mix(in srgb, var(--paper) 40%, transparent); }
+.dg { outline: 0; -webkit-user-select: text; user-select: text; border-radius: 6px; }
+.dg:focus { color: var(--ink); }
+body.v-block .dg:focus { color: var(--paper); }
+.nm ::selection { background: color-mix(in srgb, var(--ink) 18%, transparent); }
+body.v-block .nm ::selection { background: color-mix(in srgb, var(--paper) 25%, transparent); }
+
+/* reroll: the Figma icon as a mask; its stroke opacity (.55 / .6 / .7) is baked into the file */
+.reroll { position: relative; flex: none; width: 28px; height: 28px; margin-left: 21px; color: var(--ink); cursor: pointer; }
+.reroll::before { content: ""; position: absolute; inset: -8px; } /* 44 px hit area */
+.reroll i { display: block; width: 100%; height: 100%; background: currentColor; -webkit-mask: var(--rr) center / contain no-repeat; mask: var(--rr) center / contain no-repeat; }
+.reroll { --rr: url(./assets/reroll.svg); }
+.reroll.spin i { animation: diceSpin .55s cubic-bezier(.2,.9,.25,1.25); }
+/* The dice stay by the name and never move. The name's box keeps its full-size height and the name sits on its floor,
+   so the last row (".86" in Minimal and Block, the whole name in Underline) is always in the same place; the dice sit
+   at that row's right end, on the column's right edge (with Recover and Continue). A shrinking name gets smaller
+   upward, toward the title, and the number and the dice stay put under the thumb. */
+.iname { box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; }
+body.v-minimal .reroll { margin: 0; position: absolute; right: 0; bottom: 16px; }
+body.v-underline .reroll { --rr: url(./assets/reroll-26.svg); margin: 0; position: absolute; right: 17px; bottom: 15px; width: 26px; height: 26px; }
+body.v-block .reroll { --rr: url(./assets/reroll-block.svg); margin: 0; position: absolute; right: 24px; bottom: 26px; color: var(--paper); } /* the name's colour, so it reads on every card; Figma's #0B0C0F vanished on dark cards */
+
+.uline { display: none; height: 2px; margin-top: 12px; border-radius: 1px; background: color-mix(in srgb, var(--ink) 35%, transparent); }
+body.v-underline .uline { display: block; }
+.iblock:focus-within .uline { background: var(--ink); }
+body.v-block .iname { background: var(--ink); border-radius: 32px; padding: 28px 26px; overflow: hidden; }
+
+/* typed-name status: under the name, outside the layout, so the frames' spacing holds */
+.ihint { position: absolute; left: 0; right: 4px; top: calc(100% + 12px); display: flex; align-items: center; gap: 6px; font: 500 14px/18px Inter, sans-serif; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+.ihint.ok { color: var(--ink); }
+.ihint.ok::before { content: "✓"; }
+.ihint.bad { color: var(--err, #D9363E); }
+.ihint.wait::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
+
+/* picker: Light and Dark swatches, then the hue line; one of the three is chosen */
+/* the picker (Figma "Light / Dark" on the hue track): a pill riding the track, its middle knob on the chosen hue,
+   with Light and Dark either side. The chosen knob sits pressed into the pill; a knob sinks further while held. */
+.hue { flex: none; position: relative; height: 36px; margin: 0; }
+.htrack { position: absolute; left: 51px; right: 51px; top: 0; height: 36px; touch-action: none; cursor: pointer; outline: 0; } /* the pill's half-width in from each edge: at either end it stops on the column's edge */
+.htrack::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 8px; border-radius: 4px; opacity: .6;
+  background: var(--trackBg); /* drawn by the script: hues out to both ends, white (black by night) in the middle */ }
+.htrack:focus-visible::before { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 25%, transparent); }
+.hthumb { position: absolute; left: -50.5px; top: 0; width: 101px; height: 36px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 2.5px;
+  border-radius: 18px; border: .5px solid transparent; background: linear-gradient(#FBFCFE, #FBFCFE) padding-box, linear-gradient(180deg, #7B838740, #1E202159) border-box; /* the frame's 0.5 px grey-to-ink rim, which reads this light at phone density */
+  box-shadow: 0 1px 3px #00000033; will-change: transform; transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+.hue.live .hthumb { transition: none; }
+.hthumb.spring { transition: transform .28s cubic-bezier(.2,.8,.2,1), translate .34s cubic-bezier(.3,1.35,.5,1), scale .34s cubic-bezier(.3,1.35,.5,1); }
+.hthumb.bump { animation: pillBump .26s cubic-bezier(.3,.6,.4,1) backwards; } /* a short soft tap against the end */
+@keyframes pillBump { 0% { scale: 1; } 40% { scale: .97 1.025; } 100% { scale: 1; } }
+/* Liquid glass, as the app's dock and buttons: a thin clear body that lets the line through (blurred, its colour lifted),
+   a light rim brightest at the top left and bottom right corners, a soft lift off the page */
+.hthumb { border: 0; background: color-mix(in srgb, #FFFFFF 30%, transparent);
+  -webkit-backdrop-filter: blur(4px) saturate(1.9) brightness(1.05); backdrop-filter: blur(4px) saturate(1.9) brightness(1.05);
+  box-shadow: 0 4px 14px #0000001A, 0 1px 2px #0000001F, inset 0 .5px 0 #FFFFFFE6, inset 0 -.5px 0 #FFFFFF66; }
+.hthumb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, #FFFFFFE6 0%, #FFFFFF59 14%, #0000000F 38%, #0000000A 62%, #FFFFFF47 86%, #FFFFFFB3 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.hue.dk .hthumb { background: color-mix(in srgb, #2A2B2F 38%, transparent); box-shadow: 0 4px 14px #00000066, 0 1px 2px #00000080, inset 0 .5px 0 #FFFFFF33; }
+.hue.dk .hthumb::after { background: linear-gradient(135deg, #FFFFFF73 0%, #FFFFFF26 14%, #FFFFFF08 38%, #FFFFFF05 62%, #FFFFFF1F 86%, #FFFFFF59 100%); }
+.picker .hue { flex: 1; } /* Slider: the pill on the 16 px column */
+.htrack.own::before { content: none; }
+.htrack.segd::before { content: none; } /* the line is drawn as three pieces instead */
+.tseg { position: absolute; top: 14px; height: 8px; border-radius: 4px; pointer-events: none; }
+/* one capsule for all three, at full strength (the colours are soft of themselves); the white (black) one gets a hairline
+   drawn outside it, so it keeps the full 8 px and still shows on the paper */
+.tseg.m { box-shadow: none; }
+.tseg.m::before { content: ""; position: absolute; inset: -1px; border-radius: 5px; border: 1px solid #00000024; pointer-events: none; } /* the edge sits wholly outside the 8 px fill */
+.segdk > .tseg.m::before { border-color: #FFFFFF47; }
+.sltrack.segd { background: none !important; }
+.sltrack .tseg { top: 0; height: 100%; }
+.sltrack { position: absolute; left: 0; right: 0; top: 14px; height: 8px; border-radius: 4px; } /* Slider draws its own line: no tint first, then the spectrum in the mode's lightness */
+/* dark theme: the pill goes dark with it */
+.hue.dk .sw[data-m="light"] { color: #F4F4F5; background: linear-gradient(color-mix(in srgb, #4A4B4F 55%, transparent), color-mix(in srgb, #4A4B4F 55%, transparent)) padding-box, linear-gradient(180deg, #FFFFFF40, #FFFFFF0A) border-box; box-shadow: 0 1px 3px #00000080; }
+.hue.dk .sw[data-m="dark"] { color: #F4F4F5; background: linear-gradient(color-mix(in srgb, #0E0F11 80%, transparent), color-mix(in srgb, #0E0F11 80%, transparent)) padding-box, linear-gradient(180deg, #FFFFFF2E, #FFFFFF0A) border-box; box-shadow: 0 1px 3px #00000080; }
+.hue.dk .knob.pk { box-shadow: inset 0 0 0 2px #2E2F33, 0 1px 3px #00000080; }
+.pk { position: relative; flex: none; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; padding: 0;
+  transition: transform .2s cubic-bezier(.3,1.5,.5,1), box-shadow .2s ease; }
+.pk svg { width: 16px; height: 16px; display: block; }
+.sw[data-m="light"] { color: #1E2021; border: 1px solid transparent; background: linear-gradient(#FBFCFE, #FBFCFE) padding-box, linear-gradient(180deg, #FFFFFF, #1E202140) border-box; box-shadow: 0 1px 3px #00000033; }
+.sw[data-m="dark"] { color: #F4F4F5; border: 1px solid transparent; background: linear-gradient(#303030, #303030) padding-box, linear-gradient(180deg, #686868, #242424) border-box; box-shadow: 0 1px 3px #0000004D; }
+.sw::before { content: ""; position: absolute; inset: -4px -1px; } /* 32 x 38 under the finger */
+.knob.pk { background: var(--tc, #98C660); box-shadow: inset 0 0 0 2px #FFFFFF, 0 1px 3px #00000033; cursor: grab; }
+.knob.pk::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #FFFFFF8C; background: radial-gradient(circle at 42% 30%, #FFFFFF59, #FFFFFF14 70%); } /* the glass lens */
+/* chosen: pressed into the pill (no lift, a shadow inside); held: pressed further */
+.sw[data-m="light"] { background: linear-gradient(color-mix(in srgb, #FFFFFF 62%, transparent), color-mix(in srgb, #FFFFFF 62%, transparent)) padding-box, linear-gradient(180deg, #FFFFFF, #FFFFFF33) border-box; }
+.sw[data-m="dark"] { background: linear-gradient(color-mix(in srgb, #1E2021 86%, transparent), color-mix(in srgb, #1E2021 86%, transparent)) padding-box, linear-gradient(180deg, #FFFFFF59, #FFFFFF0D) border-box; }
+.sw.on { box-shadow: inset 0 2px 2px #00000033; }
+.sw[data-m="dark"].on { box-shadow: inset 0 2px 2px #00000080; }
+/* the opposite side's button wears the theme's own far tone: by day the moon is the theme's darkest shade (its ink), by
+   night the sun its lightest; the glyph on it is the paper. --ink / --paper are the inverted pickers', Slider's are the tokens */
+.hue { --swTone: var(--ink); --swGlyph: var(--paper); }
+.hue[data-r="mode"] { --swTone: var(--bgSurfaceContainerInverted); --swGlyph: var(--bgSurfaceMain); } /* Slider: the theme's tokens */
+.hue:not(.dk) .sw[data-m="dark"] { color: var(--swGlyph); background: linear-gradient(color-mix(in srgb, var(--swTone) 92%, transparent), color-mix(in srgb, var(--swTone) 92%, transparent)) padding-box, linear-gradient(180deg, #FFFFFF59, #FFFFFF0D) border-box; }
+.hue.dk .sw[data-m="light"] { color: var(--swGlyph); background: linear-gradient(color-mix(in srgb, var(--swTone) 92%, transparent), color-mix(in srgb, var(--swTone) 92%, transparent)) padding-box, linear-gradient(180deg, #FFFFFF, #FFFFFF33) border-box; }
+.hue:not(.neutral) .knob.pk { box-shadow: inset 0 0 0 2px #FFFFFF, inset 0 2px 2px #00000033; }
+.pk.press { transform: scale(.86); }
+.sw.pk.press { box-shadow: inset 0 2px 3px #00000040; }
+.hue.drag .knob.pk { transform: scale(.92); }
+.hue.dk .sw.on { box-shadow: inset 0 2px 3px #000000B3; }
+.hue.dk:not(.neutral) .knob.pk { box-shadow: inset 0 0 0 2px #2E2F33, inset 0 2px 3px #00000099; }
+
+.irow { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 24px 4px 0 0; }
+/* the legal note on the left, the go button it covers on the right */
+.iterms { flex: 1; min-width: 0; max-width: 250px; margin: 0 0 0 -0.08em; /* Inter's side bearing, so the B starts on 24 px */ font: 400 12px/16px Inter, sans-serif; color: color-mix(in srgb, var(--ink) 55%, transparent); text-wrap: pretty; }
+.iterms a { color: color-mix(in srgb, var(--ink) 85%, transparent); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.itheme { display: none; flex: none; margin: 0 4px 10px -0.08em; /* the picker's label, right above the swatches; ink on the 24 px edge */ font: 500 15px/18px Inter, sans-serif; color: color-mix(in srgb, var(--ink) var(--thm), transparent); }
+.icta { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); transition: opacity .2s, transform .15s cubic-bezier(.2,.8,.2,1); }
+.icta svg { width: 24px; height: 24px; display: block; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.icta:active { transform: scale(.92); }
+.icta:not(:disabled):active svg { transform: translateX(3px); }
+.icta:disabled { opacity: .3; cursor: default; transform: none; }
+
+@media (prefers-reduced-motion: reduce) { .dice.spin svg, .reroll.spin i { animation: none; } }
+
+/* The drawn keyboard (inverted variants). The screen opens with it up and a generated name already in the field,
+   caret at the end: typing edits it, the dice or a suggestion swaps it. The screen does not move: the theme row
+   and Continue wait under the keys and come back when it goes down (done, or a tap off the name).
+   It is the name's own keyboard (inputmode="none" keeps the system one down), like Liquid's: same keys, same colours. */
+#device { --kbH: 342px; }
+#kb { display: none; position: absolute; left: 0; right: 0; bottom: 0; height: var(--kbH); z-index: 4; flex-direction: column; background: var(--kbBg, #D1D3D9);
+  transform: translateY(100%); transition: transform .42s cubic-bezier(.2,.8,.2,1), background-color .35s; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+body.v-inv #kb { display: flex; }
+body.kb #kb { transform: none; }
+body.kb #toast { bottom: calc(var(--kbH) + 24px); }
+#kb .sg { flex: none; height: 44px; display: flex; align-items: center; padding: 0 8px; }
+#kb .sgi { flex: 1 1 0; min-width: 0; height: 36px; display: grid; place-items: center; border-radius: 8px; font: 400 16px/20px -apple-system, "SF Pro Text", Inter, sans-serif; letter-spacing: -0.3px; color: var(--kbGlyph, #000); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+#kb .sgi + .sgi { box-shadow: -1px 0 0 color-mix(in srgb, var(--kbGlyph, #000) 12%, transparent); }
+#kb .sgi.down { background: color-mix(in srgb, var(--kbGlyph, #000) 10%, transparent); }
+#kb .rows { flex: none; display: flex; flex-direction: column; gap: 12px; padding: 6px 8.5px 0; }
+#kb .row { display: flex; gap: 6px; justify-content: center; height: 42px; }
+#kb .r2 { padding: 0 19.5px; }
+#kb .r3 { gap: 14.25px; }
+#kb .mid { flex: 1; display: flex; gap: 6px; }
+#kb .k { flex: 0 0 33.1px; height: 42px; border-radius: 8.5px; display: grid; place-items: center; background: var(--kbKey, #FFF); box-shadow: 0 1px 0 #00000059;
+  font: 400 25px/30px "SF Compact", -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; color: var(--kbGlyph, #000); cursor: pointer; transition: background-color .08s; }
+#kb .mid .k { flex: 1 1 0; min-width: 0; }
+#kb .k.fn { flex-basis: 44.67px; }
+#kb .k.del { flex-basis: 45px; }
+#kb .k.ab { flex: 0 0 88px; font-size: 17px; }
+#kb .k.space { flex: 1 1 0; font-size: 17px; color: color-mix(in srgb, var(--kbGlyph, #000) 55%, transparent); }
+#kb .k.ret { flex: 0 0 88px; font-size: 17px; font-weight: 600; background: #0088FF; color: #FFF; }
+#kb .k svg { width: 24px; height: 24px; display: block; }
+#kb .k.down { background: color-mix(in srgb, var(--kbKey, #FFF) 70%, var(--kbGlyph, #000)); }
+#kb .k.ret.down { background: #0070D6; }
+/* the caret is drawn: a field shows as focused whenever the keyboard is up, even in a window without focus
+   (where the browser draws none). It blinks like the system one and goes solid while it moves. */
+body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
+.icaret { position: absolute; left: 0; top: 0; width: 3px; border-radius: 1.5px; pointer-events: none; z-index: 3; opacity: 0; }
+.icaret.on { animation: caretBlink 1.1s ease-in-out infinite; }
+@keyframes caretBlink { 0%, 45% { opacity: 1; } 55%, 90% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #kb { transition: none; } .icaret.on { animation: none; opacity: 1; } }
+</style>
+</head>
+<body>
+<div id="device">
+  <div class="screen" id="base" data-screen data-theme="berlinNight">
+    <div class="statusbar"><span class="sb-time" data-r="time">9:41</span><span class="sb-icons"><svg width="19" height="12" viewBox="0 0 19 12" fill="currentColor" aria-hidden="true"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="5.2" y="5" width="3.2" height="7" rx="1"/><rect x="10.4" y="2.5" width="3.2" height="9.5" rx="1"/><rect x="15.6" y="0" width="3.2" height="12" rx="1"/></svg><svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor" aria-hidden="true"><path d="M8.5 2.6c2.3 0 4.4.9 6 2.4.2.2.5.2.7 0l1.1-1.1c.2-.2.2-.5 0-.7C14.3 1.2 11.5 0 8.5 0S2.7 1.2.7 3.2c-.2.2-.2.5 0 .7L1.8 5c.2.2.5.2.7 0 1.6-1.5 3.7-2.4 6-2.4z"/><path d="M8.5 6.3c1.3 0 2.5.5 3.4 1.3.2.2.5.2.7 0l1.1-1.1c.2-.2.2-.5 0-.7-1.4-1.3-3.2-2-5.2-2s-3.8.7-5.2 2c-.2.2-.2.5 0 .7l1.1 1.1c.2.2.5.2.7 0 .9-.8 2.1-1.3 3.4-1.3z"/><path d="M10.9 9.2c.2-.2.2-.5 0-.7-.6-.6-1.5-.9-2.4-.9s-1.8.3-2.4.9c-.2.2-.2.5 0 .7l2 2c.2.2.5.2.7 0l2.1-2z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" fill="none" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="12" rx="3.8" stroke="currentColor" opacity="0.35"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity="0.4"/></svg></span></div>
+    <div class="topbar">
+      <i class="logo" role="img" aria-label="Polkadot"></i>
+      <button class="recover" data-r="recover" type="button">Had an account before? <b>Recover it</b></button>
+    </div>
+    <div class="spacer"></div>
+    <!-- the title and the name, together, at the optical centre -->
+    <div class="center">
+    <div class="head">
+      <h1 class="title" data-r="title">How do you want to be known?</h1>
+    </div>
+    <div class="idrow">
+      <label class="field" data-r="field">
+        <input class="name" data-r="name" placeholder="Nickname" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" enterkeyhint="done" aria-label="Username">
+        <button class="dice" data-r="dice" type="button" aria-label="Generate another username">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.6" cy="8.6" r="1.25" fill="currentColor" stroke="none"/><circle cx="15.4" cy="8.6" r="1.25" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"/><circle cx="8.6" cy="15.4" r="1.25" fill="currentColor" stroke="none"/><circle cx="15.4" cy="15.4" r="1.25" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </label>
+      <div class="dot" aria-hidden="true">.</div>
+      <div class="num" data-r="num">
+        <div class="reel-mask"><div class="reel" data-r="reel"></div></div>
+        <input class="numin" data-r="numin" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" aria-label="Number after the dot">
+      </div>
+    </div>
+    <div class="hint" data-r="hint"></div>
+    </div>
+    <div class="spacer"></div>
+    <!-- bottom: the legal note and the go button it covers, on one line -->
+    <div class="bottom">
+    <div class="picker">
+      <div class="hue" data-r="mode" role="group" aria-label="Appearance and colour">
+        <div class="htrack own" data-r="slider" role="slider" aria-label="Theme colour" tabindex="0"><div class="sltrack" data-r="track"></div><div class="hthumb" data-r="thumb"><button class="sw pk" data-m="light" type="button" aria-label="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button><i class="knob pk"></i><button class="sw pk" data-m="dark" type="button" aria-label="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div></div>
+      </div>
+    </div>
+    <div class="act">
+      <p class="terms">By continuing, you agree to our <a href="#" data-r="link">Terms &amp; Conditions</a> and <a href="#" data-r="link">Privacy Policy</a></p>
+      <button class="cta" data-r="cta" aria-label="Continue" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    </div>
+    <!-- inverted variants (minimal / underline / block): one markup, three layouts by body class -->
+    <div class="inv">
+      <div class="itop">
+        <i class="mark" role="img" aria-label="Polkadot"></i>
+        <button class="irecover" data-r="irecover" type="button">Had an account before? <b>Recover it</b></button>
+      </div>
+      <div class="isp1"></div>
+      <div class="iblock">
+        <p class="ititle" data-r="ititle">How do you want to be known?</p>
+        <div class="iname" data-r="iname">
+          <div class="nm" data-r="inm"><span class="ed" data-r="ied" contenteditable="plaintext-only" role="textbox" aria-label="Username" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" enterkeyhint="done"></span><span class="suf"><span class="sdot">.</span><span class="dg" data-r="idg" contenteditable="plaintext-only" role="textbox" aria-label="Number after the dot" inputmode="numeric" enterkeyhint="done"></span><button class="reroll" data-r="ireroll" type="button" aria-label="Generate another username"><i></i></button></span></div>
+        </div>
+        <div class="uline"></div>
+        <div class="ihint" data-r="ihint" role="status"></div>
+      </div>
+      <div class="isp2"></div>
+      <span class="itheme" data-r="itheme"></span>
+      <div class="hue" data-r="ihue">
+        <div class="htrack" data-r="itrack" role="slider" aria-label="Theme colour" aria-valuemin="0" aria-valuemax="360" tabindex="0"><div class="hthumb" data-r="ithumb"><button class="sw pk" data-m="light" type="button" aria-label="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button><i class="knob pk" data-r="iknob"></i><button class="sw pk" data-m="dark" type="button" aria-label="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div></div>
+      </div>
+      <div class="irow">
+        <p class="iterms">By continuing, you agree to our <a href="#" data-r="ilink">Terms &amp; Conditions</a> and <a href="#" data-r="ilink">Privacy Policy</a></p>
+        <button class="icta" data-r="icta" type="button" aria-label="Continue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div id="dim"></div>
+  <div id="curtain" aria-hidden="true"><div class="inner"></div></div>
+  <div id="grip"></div>
+  <div id="timehot" aria-hidden="true"></div>
+  <div id="vswitch" role="tablist" aria-label="Theme picker variant"><button type="button" role="tab" data-v="pages">Pages</button><button type="button" role="tab" data-v="slider">Slider</button><button type="button" role="tab" data-v="minimal">Minimal</button><button type="button" role="tab" data-v="underline">Underline</button><button type="button" role="tab" data-v="block">Block</button></div>
+  <div id="nswitch" role="tablist" aria-label="Name layout"><button type="button" role="tab" data-n="line">One line</button><button type="button" role="tab" data-n="break">Break</button></div>
+  <div id="pages" role="group" aria-label="App theme"></div>
+  <div id="toast" role="status"></div>
+</div>
+
+<script>
+(() => {
+  /* ---------- themes ---------- */
+  // paper = bg/surface/main (the page edge), mark = bg/action/primary (the swatch by the theme name)
+  const THEMES = [
+    { id: "berlinNight", name: "Berlin Night", paper: "#0D0E11", mark: "#DBDDE2", hair: "#FFFFFF2E", dark: true },
+    { id: "berlinDay",   name: "Berlin Day",   paper: "#EEF1F5", mark: "#1B1B1F", hair: "#00000014" },
+    { id: "tokyo",       name: "Tokyo",        paper: "#FEEDEE", mark: "#B02846", hair: "#00000014" },
+    { id: "malta",       name: "Malta",        paper: "#D5F9E6", mark: "#006C49", hair: "#00000014" },
+    { id: "lisbon",      name: "Lisbon",       paper: "#FFEDE4", mark: "#9A4600", hair: "#00000014" },
+  ];
+  const NT = THEMES.length;
+  const q = new URLSearchParams(location.search);
+  const VARIANTS = ["pages", "slider", "minimal", "underline", "block"];
+  // embed=1: shown by Docklet Liquid on first launch, inside its 402×874 screen (sb=0: the Android app's own status bar is drawn by the system)
+  const EMBED = q.get("embed") === "1";
+  const VARIANT = VARIANTS.includes(q.get("picker")) ? q.get("picker") : "pages";
+  const INV = ["minimal", "underline", "block"].includes(VARIANT); // the inverted designs (Figma Exploration 07)
+  const NAME_MODE = q.get("name") === "line" ? "line" : "break"; // inverted variants: a name over 10 letters goes onto two lines at full size (default), or one shrinking line
+  document.body.classList.add("v-" + VARIANT);
+  if (INV) document.body.classList.add("v-inv");
+  const TITLES = { 1: "How do you want to be known?", 2: "Your ID" };
+
+  /* ---------- usernames ---------- */
+  const ADJ = ["quiet","lunar","velvet","cosmic","amber","brisk","silver","nimble","solar","misty","bold","clever","gentle","hidden","polar","rapid","sunny","witty","coral","crimson","dusky","golden","hazy","ivory","jolly","mellow","neon","olive","plush","rustic","stellar","tidal","urban","vivid","wild","zesty","frosty","noble","swift","calm"];
+  const NOUN = ["otter","falcon","fern","comet","maple","lynx","harbor","pixel","koala","orbit","cedar","heron","meadow","nova","panda","quartz","raven","sparrow","tiger","willow","yak","badger","canyon","dune","ember","fjord","gecko","iris","jaguar","kiwi","lotus","marlin","nebula","owl","pebble","reef","summit","tulip","walrus","zephyr","parrot","bison"];
+  const TAKEN = new Set(["polkadot","satoshi","gavinwood","andrey","username","polkadotapp"]);
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  function genName() {
+    for (;;) { const n = pick(ADJ) + pick(NOUN); if (n.length >= 6 && n.length <= 16) return n; }
+  }
+  const genIdx = () => 1 + Math.floor(Math.random() * 99);
+  const pad = n => String(n).padStart(2, "0");
+  const clean = s => s.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 20);
+
+  /* ---------- DOM ---------- */
+  const device = document.getElementById("device");
+  const base = document.getElementById("base");
+  const curtain = document.getElementById("curtain");
+  const inner = curtain.querySelector(".inner");
+  const grip = document.getElementById("grip");
+  const dim = document.getElementById("dim");
+  const pagesEl = document.getElementById("pages");
+  const toastEl = document.getElementById("toast");
+
+  // The ghost is a permanent second copy of the interface in the incoming theme. It never takes input.
+  const ghost = base.cloneNode(true);
+  ghost.removeAttribute("id");
+  ghost.classList.add("ghost");
+  ghost.setAttribute("inert", "");
+  ghost.querySelectorAll("input").forEach(i => { i.readOnly = true; i.tabIndex = -1; });
+  inner.appendChild(ghost);
+  const R = (root, r) => root.querySelector(`[data-r="${r}"]`);
+  const both = r => [R(base, r), R(ghost, r)];
+
+  // desktop: a 402×874 phone frame, scaled down to fit a short window; pointer deltas are divided by SCALE
+  let SCALE = 1;
+  function fit() {
+    const touch = matchMedia("(pointer: coarse)").matches;
+    const framed = innerWidth >= 520 && !touch && !EMBED;
+    document.body.classList.toggle("framed", framed);
+    document.body.classList.toggle("sb", !touch || EMBED); // on a phone the system draws the time (in Liquid the layout always leaves room for it)
+    document.body.classList.toggle("nosb", EMBED && q.get("sb") === "0");
+    document.body.classList.toggle("embed", EMBED);
+    SCALE = framed ? Math.min(1, (innerHeight - 40) / 874, (innerWidth - 40) / 402) : 1;
+    device.style.transform = SCALE < 1 ? `scale(${SCALE})` : "";
+  }
+  fit();
+  addEventListener("resize", fit);
+  const tv = TITLES[q.get("title")] || TITLES[1];
+  both("title").forEach(el => el.textContent = tv);
+
+  /* ---------- state ---------- */
+  const S = { name: genName(), idx: genIdx(), theme: 0, themeName: THEMES[0].name, themeKey: THEMES[0].id, check: null };
+  // switching picker variants reloads the page; the username and theme travel in the URL (u=name.NN, t=theme id or hNNN)
+  const uq = /^([a-z0-9]{1,20})\.(\d{2})$/.exec(q.get("u") || "");
+  if (uq) { S.name = uq[1]; S.idx = Math.max(1, +uq[2]); S.manual = q.get("m") === "1"; }
+  const tq = q.get("t") || "";
+  const views = []; // extra renderings of the same state (the inverted variants): { sync(), hint(kind, text, ok) }
+  const nameIn = R(base, "name"), numIn = R(base, "numin"), numBox = R(base, "num");
+
+  function setTheme(root, i) {
+    const t = THEMES[i];
+    root.dataset.theme = t.id;
+  }
+  function paintChrome(paper) {
+    document.querySelector('meta[name="theme-color"]').content = paper;
+    device.style.background = paper;
+    const n = parseInt(paper.slice(1, 7), 16), luma = (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
+    const dark = luma < 0.4;
+    grip.style.setProperty("--grip", dark ? "#FFFFFF4D" : "#0000002E");
+    const ui = dark ? ["#FFFFFF14", "#FFFFFF1F", "#F4F4F5", "#F4F4F5", "#0B0C0F"] : ["#0000000D", "#00000014", "#0B0C0F", "#0B0C0F", "#FFFFFF"];
+    ["--uiBg", "--uiLine", "--uiFg", "--uiOn", "--uiOnFg"].forEach((k, i) => device.style.setProperty(k, ui[i]));
+  }
+  function renderReel(root, v) {
+    // static reel: neighbours above and below the current value
+    const reel = R(root, "reel");
+    const vals = [v - 1, v, v + 1].map(x => ((x - 1 + 99) % 99) + 1);
+    reel.innerHTML = vals.map((x, k) => `<span class="${k === 1 ? "cur" : ""}">${pad(x)}</span>`).join("");
+    reel.style.transition = "none";
+    reel.style.transform = "translateY(0px)";
+    reel.classList.add("rest");
+  }
+  function wake(reel) {
+    reel.classList.remove("rest");
+    clearTimeout(reel._t);
+    reel._t = setTimeout(() => reel.classList.add("rest"), 700);
+  }
+  function syncText() {
+    both("name").forEach(el => { if (el !== document.activeElement) el.value = S.name; });
+    both("numin").forEach(el => { if (el !== document.activeElement) el.value = pad(S.idx); });
+    renderReel(ghost, S.idx);
+    views.forEach(v => v.sync());
+  }
+  function setHint(kind, text, ok) {
+    both("hint").forEach(el => { el.className = "hint" + (kind ? " " + kind : ""); el.textContent = text; });
+    both("field").forEach(el => el.classList.toggle("bad", kind === "bad"));
+    both("cta").forEach(el => el.disabled = !(ok != null ? ok : kind === "ok"));
+    views.forEach(v => v.hint(kind, text, ok));
+  }
+  function validate() {
+    clearTimeout(S.check);
+    // a generated name is free by construction: no hint, ready to go. Hints only follow the person's own typing.
+    if (!S.manual) { setHint("", "", true); return; }
+    if (S.name.length < 6) { setHint("", "At least 6 characters"); return; }
+    setHint("wait", "Checking…");
+    const name = S.name, idx = S.idx;
+    S.check = setTimeout(() => {
+      if (name !== S.name || idx !== S.idx) return;
+      const taken = TAKEN.has(name);
+      setHint(taken ? "bad" : "ok", taken ? "This username was taken" : "Username is available");
+    }, 380);
+  }
+
+  /* reel animation for the two digits */
+  function rollTo(target, steps, ms) {
+    const reel = R(base, "reel");
+    const seq = [S.idx];
+    // a run of numbers ending on target, read top-to-bottom; the reel slides up
+    for (let k = 1; k < steps - 1; k++) seq.push(1 + Math.floor(Math.random() * 99));
+    seq.push(target);
+    const all = [((seq[0] - 2 + 99) % 99) + 1, ...seq, (target % 99) + 1];
+    reel.innerHTML = all.map((x, k) => `<span class="${k === all.length - 2 ? "cur" : ""}">${pad(x)}</span>`).join("");
+    reel.classList.remove("rest");
+    reel.style.transition = "none";
+    reel.style.transform = "translateY(0px)";
+    reel.getBoundingClientRect();
+    reel.style.transition = `transform ${ms}ms cubic-bezier(.15,.85,.25,1.08)`;
+    reel.style.transform = `translateY(${-(all.length - 3) * 28}px)`;
+    S.idx = target;
+    clearTimeout(rollTo.t);
+    rollTo.t = setTimeout(() => { renderReel(base, S.idx); wake(reel); }, ms + 30);
+  }
+  function stepIdx(d) {
+    const reel = R(base, "reel");
+    const next = ((S.idx - 1 + d + 99) % 99) + 1;
+    S.idx = next;
+    renderReel(base, next);
+    wake(reel);
+    reel.style.transform = `translateY(${d * 28}px)`;
+    reel.getBoundingClientRect();
+    reel.style.transition = "transform .18s cubic-bezier(.2,.8,.2,1)";
+    reel.style.transform = "translateY(0px)";
+    syncText(); validate(); haptic(4);
+  }
+
+  /* name scramble on regenerate */
+  function scrambleTo(target, ms) {
+    const L = "abcdefghijklmnopqrstuvwxyz";
+    const t0 = performance.now();
+    S.name = target;
+    cancelAnimationFrame(scrambleTo.raf);
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / ms);
+      const lock = Math.floor(p * target.length);
+      let s = target.slice(0, lock);
+      for (let k = lock; k < target.length; k++) s += L[Math.floor(Math.random() * 26)];
+      both("name").forEach(el => el.value = p < 1 ? s : target);
+      if (p < 1) scrambleTo.raf = requestAnimationFrame(tick);
+    };
+    scrambleTo.raf = requestAnimationFrame(tick);
+  }
+  function regenerate() {
+    const dice = R(base, "dice");
+    dice.classList.remove("spin"); dice.getBoundingClientRect(); dice.classList.add("spin");
+    if (numBox.classList.contains("typing")) numIn.blur();
+    S.manual = false;
+    scrambleTo(genName(), 420);
+    rollTo(genIdx(), 9, 620);
+    syncText(); validate(); haptic(8);
+  }
+
+  /* ---------- inputs ---------- */
+  nameIn.addEventListener("input", () => {
+    const c = clean(nameIn.value);
+    if (c !== nameIn.value) { const p = nameIn.selectionStart - (nameIn.value.length - c.length); nameIn.value = c; try { nameIn.setSelectionRange(p, p); } catch (e) {} }
+    cancelAnimationFrame(scrambleTo.raf);
+    S.name = c; S.manual = true; R(ghost, "name").value = c; validate();
+  });
+  nameIn.addEventListener("keydown", e => { if (e.key === "Enter") nameIn.blur(); });
+  R(base, "dice").addEventListener("click", e => { e.preventDefault(); regenerate(); });
+
+  // digits: vertical drag steps the reel; a tap without drag opens typing
+  let nd = null;
+  numBox.addEventListener("pointerdown", e => {
+    if (numBox.classList.contains("typing")) return;
+    e.preventDefault();
+    nd = { y: e.clientY, acc: 0, moved: false };
+    try { numBox.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  numBox.addEventListener("pointermove", e => {
+    if (!nd) return;
+    const dy = e.clientY - nd.y - nd.acc;
+    if (Math.abs(e.clientY - nd.y) > 6) nd.moved = true;
+    if (Math.abs(dy) >= 22) { const s = dy < 0 ? 1 : -1; nd.acc += s === 1 ? -22 : 22; stepIdx(s); }
+  });
+  numBox.addEventListener("pointerup", () => {
+    if (!nd) return;
+    const tap = !nd.moved; nd = null;
+    if (tap) { numBox.classList.add("typing"); numIn.value = ""; numIn.placeholder = pad(S.idx); numIn.focus(); }
+  });
+  numBox.addEventListener("pointercancel", () => { nd = null; });
+  numBox.addEventListener("wheel", e => { e.preventDefault(); stepIdx(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+  numIn.addEventListener("input", () => {
+    numIn.value = numIn.value.replace(/\D/g, "").slice(0, 2);
+    if (numIn.value.length === 2) numIn.blur();
+  });
+  numIn.addEventListener("keydown", e => { if (e.key === "Enter") numIn.blur(); });
+  numIn.addEventListener("blur", () => {
+    const v = parseInt(numIn.value, 10);
+    if (!isNaN(v)) S.idx = Math.min(99, Math.max(1, v));
+    numBox.classList.remove("typing"); numIn.placeholder = "";
+    renderReel(base, S.idx); syncText(); validate();
+  });
+
+  R(base, "cta").addEventListener("click", () => done());
+  // Continue: standalone it shows what was picked; inside Liquid it hands the name and theme over (a custom hue becomes the nearest of Liquid's five themes)
+  function done() {
+    if (!EMBED || parent === window) { toast(`@${S.name}.${pad(S.idx)} · ${S.themeName}`); return; }
+    const theme = S.themeKey || "berlinNight"; // a designed id, or hNNN / dNNN: Liquid builds any hue with the same rule
+    parent.postMessage({ type: "docklet-onboard", name: S.name + "." + pad(S.idx), theme, picked: S.themeName }, "*");
+  }
+  R(base, "recover").addEventListener("click", () => toast("Recover isn't wired in this prototype"));
+  base.querySelectorAll('[data-r="link"]').forEach(a => a.addEventListener("click", e => e.preventDefault()));
+
+  function toast(t) {
+    toastEl.textContent = t; toastEl.classList.add("on");
+    clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove("on"), 1800);
+  }
+  function haptic(ms) {
+    const ua = navigator.userActivation;
+    if (ua && !ua.hasBeenActive) return; // Chrome refuses vibrate before the first tap
+    try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {}
+  }
+
+  renderReel(base, S.idx);
+  syncText(); validate();
+  const api = { S, THEMES, regenerate, VARIANT };
+  window.__onb = api;
+  if (EMBED && parent !== window) parent.postMessage({ type: "docklet-onboard-ready" }, "*"); // Liquid drops the layer if this never comes
+
+  // reload with one setting changed, carrying the name, the number and the theme across
+  function reloadWith(change) {
+    const p = new URLSearchParams(location.search);
+    change(p);
+    if (S.name) p.set("u", S.name + "." + pad(S.idx));
+    if (S.manual) p.set("m", "1"); else p.delete("m");
+    p.set("t", S.themeKey);
+    location.replace(location.pathname + "?" + p.toString());
+  }
+  function switchRow(sel, cur, change) {
+    document.querySelectorAll(sel + " button").forEach(b => {
+      const v = b.dataset.v || b.dataset.n, on = v === cur;
+      b.classList.toggle("on", on); b.setAttribute("aria-selected", on);
+      b.addEventListener("click", () => { if (!on) reloadWith(p => change(p, v)); });
+    });
+  }
+  switchRow("#vswitch", VARIANT, (p, v) => { if (v === "pages") p.delete("picker"); else p.set("picker", v); });
+  switchRow("#nswitch", NAME_MODE, (p, v) => { if (v === "break") p.delete("name"); else p.set("name", v); });
+
+  // the switch hides until the time in the status bar is long-pressed; a tap anywhere else hides it again
+  const vsw = document.getElementById("vswitch"), nsw = document.getElementById("nswitch");
+  function longPress(el) {
+    let t = null, x0 = 0, y0 = 0;
+    const clear = () => { clearTimeout(t); t = null; el.classList.remove("press"); };
+    el.addEventListener("pointerdown", e => {
+      x0 = e.clientX; y0 = e.clientY; el.classList.add("press");
+      t = setTimeout(() => { t = null; el.classList.remove("press"); haptic(15); vsw.classList.add("open"); nsw.classList.add("open"); }, 550);
+    });
+    el.addEventListener("pointermove", e => { if (t && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) clear(); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(ev => el.addEventListener(ev, clear));
+    el.addEventListener("contextmenu", e => e.preventDefault());
+  }
+  longPress(R(base, "time"));
+  longPress(document.getElementById("timehot"));
+  document.addEventListener("pointerdown", e => {
+    if (vsw.classList.contains("open") && !e.target.closest("#vswitch, #nswitch, .sb-time, #timehot")) { vsw.classList.remove("open"); nsw.classList.remove("open"); }
+  }, true);
+
+  /* ---------- colour model, shared by the Slider and the inverted variants ----------
+     A light hue theme is built in OKLCH from the designed ones: each token keeps its lightness,
+     chroma and hue offset; between Tokyo, Lisbon and Malta those are interpolated, so the
+     line passes exactly through all three. A dark hue theme takes Berlin Night's lightness. */
+  let CM = null;
+  /* The theme line of the pickers, in three pieces with a hair of paper between them: the colours on the left, white
+     (black by night: Berlin Day / Berlin Night) on its own in the middle, the colours on the right.
+     Left: orange, amber, olive, green, teal, cyan (40°→200°). Right: sky, blue, indigo, violet, magenta, pink, Tokyo's red
+     (200°→373.7°), so the two ends are not one colour; the reds between 14° and 40° (no designed theme) are left out.
+     All three are the same capsule (height, ends, edge, strength); the white one is only much shorter (9 % of the pill travel).
+     A colour is a colour: the piece the pill sits on is what you get. */
+  function themeLine(lchToHex) {
+    const START = 40, OPEN = 200, END = 360 + 13.7, MID = 0.045, half = 0.5 - MID, GAP = 3; // GAP: px of paper between pieces
+    const hueOfPos = t => t < 0.5 - MID ? START + Math.min(1, t / half) * (OPEN - START) : t > 0.5 + MID ? (OPEN + Math.min(1, (t - 1 + half) / half) * (END - OPEN)) % 360 : null;
+    const posOfHue = H => {
+      H = ((H % 360) + 360) % 360;
+      if (H >= START && H < OPEN) return (H - START) / (OPEN - START) * half;
+      const d = (H - OPEN + 360) % 360;
+      if (d <= END - OPEN) return 1 - half + d / (END - OPEN) * half;
+      return d - (END - OPEN) < (START + 360 - OPEN) - d ? 1 : 0; // a left-out red: the nearer end
+    };
+    const toRgb = c => c[0] === "#" ? [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)) : c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
+    const midOf = dark => dark ? [0, 0, 0] : [255, 255, 255];
+    // the line's own colours: clear and bright, one lightness and chroma for every hue (OKLCH), so the whole run is even
+    // and none of them goes muddy; by night a touch lighter, so they glow on the dark paper
+    const TONE = { light: [0.74, 0.16], dark: [0.76, 0.15] };
+    const tone = (H, dark) => { const [L, C] = TONE[dark ? "dark" : "light"]; return lchToHex(L, C, H); };
+    const mix = (a, b, w) => { const x = toRgb(a), y = Array.isArray(b) ? b : toRgb(b); return `rgb(${x.map((v, k) => Math.round(v + (y[k] - v) * w)).join(",")})`; };
+    // the colour of the line at t, from a hue's colour (hueColor) and the middle's
+    const colorAt = (t, hueColor, dark) => { const H = hueOfPos(t); return H == null ? `rgb(${midOf(dark).join(",")})` : mix(hueColor(H), midOf(dark), 0); };
+    // draw the three pieces into host (made once, repainted on every change)
+    // draw the three pieces into host (made once, laid out and repainted on every change). The line is the path of the
+    // pill's centre: it ends where the knob stands with the pill against a screen margin, so the colour at either end of
+    // the line is the one under the knob there.
+    function pieces(host, hueColor, dark) {
+      let segs = host.querySelectorAll(":scope > .tseg");
+      if (!segs.length) {
+        const f = document.createDocumentFragment();
+        ["l", "m", "r"].forEach(k => { const d = document.createElement("i"); d.className = "tseg " + k; d.setAttribute("aria-hidden", "true"); f.appendChild(d); });
+        host.insertBefore(f, host.firstChild); // under the pill
+        segs = host.querySelectorAll(":scope > .tseg");
+        host.classList.add("segd");
+      }
+      const [l, m, r] = segs, a = (half * 100).toFixed(3), b = ((1 - half) * 100).toFixed(3);
+      const eL = 0, eR = 0;
+      l.style.left = -eL + "px"; l.style.width = `calc(${a}% - ${GAP / 2}px + ${eL}px)`;
+      m.style.left = `calc(${a}% + ${GAP / 2}px)`; m.style.width = `calc(${(b - a).toFixed(3)}% - ${GAP}px)`;
+      r.style.left = `calc(${b}% + ${GAP / 2}px)`; r.style.right = -eR + "px";
+      const stops = (h0, h1, from, to) => { const st = []; for (let i = 0; i <= 32; i++) st.push(`${hueColor((h0 + (h1 - h0) * i / 32) % 360)} calc(${from}px + (100% - ${from + to}px) * ${(i / 32).toFixed(4)})`); return st; };
+      const c0 = hueColor(START), c1 = hueColor(END % 360);
+      l.style.background = `linear-gradient(90deg, ${c0} 0px, ${stops(START, OPEN, eL, 0).join(", ")})`;
+      r.style.background = `linear-gradient(90deg, ${stops(OPEN, END, 0, eR).join(", ")}, ${c1} 100%)`;
+      m.style.background = dark ? "#000000" : "#FFFFFF";
+      host.classList.toggle("segdk", !!dark);
+    }
+    return { hueOfPos, posOfHue, colorAt, pieces, MID, mix, tone };
+  }
+
+  function colourModel() {
+    if (CM) return CM;
+    const KEYS = ["fgPrimary","fgSecondary","fgTertiary","fgDisabled","fgLink","bgSurfaceMain","bgSurfaceContainer","bgSurfaceNested",
+      "bgSurfaceContainerInverted","bgSurfaceNestedInverted","bgActionPrimary","bgActionSecondary","bgActionTertiary",
+      "strokePrimary","strokeSecondary","strokeTertiary","bgActionDisabled","field","strokeGlass"];
+
+    // OKLab / OKLCH (Björn Ottosson)
+    const toLin = c => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+    const toGam = c => c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
+    function hexToLch(hex) {
+      const n = parseInt(hex.slice(1, 7), 16), r = toLin(n >> 16 & 255), g = toLin(n >> 8 & 255), b = toLin(n & 255);
+      const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+      const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+      const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+      const L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+      const A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+      const B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+      return [L, Math.hypot(A, B), (Math.atan2(B, A) * 180 / Math.PI + 360) % 360];
+    }
+    function lchToRgb(L, C, h) {
+      const a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180);
+      const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+      const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+      const s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3;
+      return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+             -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+             -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+    }
+    const inGamut = c => c.every(v => v >= -1e-4 && v <= 1 + 1e-4);
+    function lchToHex(L, C, h) {
+      let rgb = lchToRgb(L, C, h);
+      if (!inGamut(rgb)) { // keep lightness and hue, give up chroma until it fits sRGB
+        let lo = 0, hi = C;
+        for (let k = 0; k < 14; k++) { const mid = (lo + hi) / 2; if (inGamut(lchToRgb(L, mid, h))) lo = mid; else hi = mid; }
+        rgb = lchToRgb(L, lo, h);
+      }
+      return "#" + rgb.map(v => Math.round(Math.min(1, Math.max(0, toGam(Math.max(0, v)))) * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+    }
+    const wrap = d => ((d % 360) + 540) % 360 - 180;
+
+    // read the designed themes from the stylesheet, so the CSS stays the single source
+    const probe = document.createElement("div"); probe.setAttribute("data-screen", ""); probe.style.display = "none"; document.body.appendChild(probe);
+    const ANCHORS = ["tokyo", "lisbon", "malta"].map(id => {
+      probe.dataset.theme = id;
+      const cs = getComputedStyle(probe);
+      const raw = Object.fromEntries(KEYS.map(k => [k, cs.getPropertyValue("--" + k).trim().slice(0, 7)]));
+      const hue = { tokyo: 13.7, lisbon: 49.63, malta: 162.48 }[id]; // the themes' seed hues, so a hue on one lands exactly on it
+      (window.__onbHues = window.__onbHues || {})[id] = hue;
+      const tok = {};
+      for (const k of KEYS) { const [L, C, h] = hexToLch(raw[k]); tok[k] = [L, C, C < 0.008 ? 0 : wrap(h - hue)]; }
+      return { id, name: THEMES.find(t => t.id === id).name, hue, tok };
+    }).sort((a, b) => a.hue - b.hue);
+    probe.remove();
+
+    function gen(H, dark) {
+      // the one-colour rule (theme-rule.js): any hue by day or by night, the same values Docklet Liquid builds from it
+      const v = ThemeRule.palette(H, dark), out = {};
+      for (const k of KEYS) if (v[k]) out[k] = v[k];
+      if (!dark) out.field = v.bgSurfaceContainer; // translucent in Night; stays as it is
+      return out;
+    }
+    return (CM = { KEYS, gen, ANCHORS, lchToHex, hexToLch, wrap });
+  }
+
+  if (VARIANT === "pages") initPages(); else if (VARIANT === "slider") initSlider(); else initInv();
+
+  /* =====================================================================
+     Variant 1 — pages: the other themes are page edges stacked at the right,
+     with the curtain handle beside them. Pull a page out (swipe anywhere) or tap one.
+     ===================================================================== */
+  function initPages() {
+    const PW = 14, STACK = PW * (NT - 1);
+    const slotOf = i => (i - S.theme - 1 + NT) % NT;   // 0 = right under the open page … 3 = bottom; the open page is NT-1
+    const pages = THEMES.map((t, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "page"; b.setAttribute("aria-label", "Theme " + t.name);
+      b.style.setProperty("--paper", t.paper); b.style.setProperty("--hair", t.hair);
+      b.addEventListener("click", () => { if (suppressClick) return; animateTo(i, +1, 0); });
+      pagesEl.appendChild(b);
+      return b;
+    });
+    function layoutStack(animate, prev, dir) {
+      const T = "transform .44s cubic-bezier(.2,.8,.2,1)";
+      pages.forEach((el, i) => {
+        const s = slotOf(i);
+        el.style.zIndex = 10 - s;
+        el.tabIndex = i === S.theme ? -1 : 0;
+        if (!animate || i === S.theme) { el.style.transition = "none"; el.style.transform = `translate3d(${s * PW}px,0,0)`; }
+      });
+      if (!animate) return;
+      // the page we just left slides back into the stack: from under the open page (dir −1) or from the bottom (dir +1)
+      if (prev != null) { const el = pages[prev]; el.style.transition = "none"; el.style.transform = `translate3d(${dir > 0 ? STACK : -PW}px,0,0)`; }
+      pagesEl.getBoundingClientRect();
+      pages.forEach((el, i) => { if (i === S.theme) return; el.style.transition = T; el.style.transform = `translate3d(${slotOf(i) * PW}px,0,0)`; });
+    }
+
+    /* ---------- curtain ---------- */
+    // The curtain is the pulled page. dir +1: it leaves the stack leftward (starts at the stack's edge);
+    // dir −1: the bottom page comes round from the left edge.
+    let W = device.clientWidth;
+    let anim = null, armed = null, suppressClick = false;
+    const neighbour = dir => (S.theme + dir + NT) % NT;
+
+    function place(off) {
+      armed.off = off;
+      curtain.style.transform = `translate3d(${off}px,0,0)`;
+      inner.style.transform = `translate3d(${-off}px,0,0)`;
+      // the handle travels with the edge of a page pulled from the stack
+      if (armed.dir > 0) grip.style.transform = `translate3d(${off - armed.start}px,0,0)`;
+      const p = 1 - Math.abs(off) / Math.abs(armed.start);
+      dim.style.opacity = Math.max(0, Math.min(1, p)) * 0.28;
+    }
+    function arm(target, dir, start) {
+      W = device.clientWidth;
+      setTheme(ghost, target);
+      syncText();
+      armed = { target, dir, start: start != null ? start : (dir > 0 ? W - STACK : -W), off: 0 };
+      pages.forEach((p, i) => p.style.visibility = i === target ? "hidden" : "");
+      curtain.style.boxShadow = dir > 0 ? "-12px 0 32px #00000040" : "12px 0 32px #00000040";
+      curtain.classList.add("on");
+    }
+    // a new gesture never waits: whatever is still settling lands at its end state at once
+    function interrupt() { if (anim) finish(anim.commit); }
+    function setTransitions(on, ms, ease) {
+      const v = on ? `transform ${ms}ms ${ease}` : "none";
+      curtain.style.transition = v; inner.style.transition = v; grip.style.transition = v;
+      dim.style.transition = on ? `opacity ${ms}ms ${ease}` : "none";
+    }
+    function finish(commit) {
+      const { target, dir } = armed;
+      setTransitions(false);
+      if (commit) {
+        const prev = S.theme;
+        S.theme = target; S.themeName = THEMES[target].name; S.themeKey = THEMES[target].id;
+        base.classList.add("swap");
+        setTheme(base, target);
+        base.getBoundingClientRect();
+        requestAnimationFrame(() => requestAnimationFrame(() => base.classList.remove("swap")));
+        paintChrome(THEMES[target].paper);
+        layoutStack(true, prev, dir);
+        haptic(12);
+      }
+      pages.forEach(p => p.style.visibility = "");
+      curtain.classList.remove("on");
+      dim.style.opacity = 0;
+      // the handle left with the page; the open page's own handle fades in beside the stack
+      grip.style.transition = "none"; grip.style.transform = "";
+      if (commit && dir > 0) {
+        grip.style.opacity = 0; grip.getBoundingClientRect();
+        grip.style.transition = "opacity .3s ease .1s"; grip.style.opacity = 1;
+      }
+      anim = null; armed = null;
+    }
+    function settle(commit, vel) {
+      // duration scales with the distance left; a fast flick finishes quicker
+      const to = commit ? 0 : armed.start;
+      const rest = Math.abs(to - armed.off);
+      const ms = Math.max(220, Math.min(560, rest / Math.max(0.9, Math.abs(vel || 0)) + 160));
+      const ease = commit ? "cubic-bezier(.22,.9,.24,1)" : "cubic-bezier(.3,.7,.2,1)";
+      setTransitions(true, ms, ease);
+      place(to);
+      const id = { commit };
+      anim = id;
+      const done = () => { if (anim === id) finish(commit); };
+      curtain.addEventListener("transitionend", function te(e) { if (e.target !== curtain) return; curtain.removeEventListener("transitionend", te); done(); });
+      setTimeout(done, ms + 80);
+    }
+    function animateTo(target, dir, vel) {
+      interrupt();
+      if (target === S.theme) return;
+      W = device.clientWidth;
+      // a tapped page leaves from where it lies in the stack
+      const start = dir > 0 ? W - STACK + slotOf(target) * PW : -W;
+      arm(target, dir, start);
+      setTransitions(false);
+      place(start);
+      curtain.getBoundingClientRect();
+      settle(true, vel || 0);
+    }
+
+    /* ---------- swipe anywhere ---------- */
+    let g = null;
+    device.addEventListener("pointerdown", e => {
+      if (e.button > 0) return;
+      if (e.target.closest("input, .num, .dice, .cta, .recover, a, #vswitch, #nswitch, .sb-time, #timehot")) return;
+      g = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lock: null, dir: 0, d: 0, hist: [] };
+    });
+    device.addEventListener("pointermove", e => {
+      if (!g || e.pointerId !== g.id) return;
+      const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+      if (!g.lock) {
+        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+          g.lock = "x"; interrupt(); try { device.setPointerCapture(e.pointerId); } catch (err) {}
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          setTransitions(false);
+        } else if (Math.abs(dy) > 10) { g = null; return; }
+        else return;
+      }
+      const raw = -dx / SCALE; // leftward drag = positive = the top page of the stack comes out
+      const dir = raw >= 0 ? 1 : -1;
+      if (dir !== g.dir) { if (armed) pages.forEach(p => p.style.visibility = ""); g.dir = dir; arm(neighbour(dir), dir); }
+      const span = Math.abs(armed.start);
+      g.d = Math.min(span, Math.abs(raw));
+      place(armed.start - dir * g.d);
+      g.hist.push([performance.now(), g.d]); while (g.hist.length > 5) g.hist.shift();
+    });
+    function endDrag(e) {
+      if (!g || (e && e.pointerId !== g.id)) return;
+      const gg = g; g = null;
+      if (gg.lock !== "x" || !armed) return;
+      suppressClick = true; setTimeout(() => suppressClick = false, 0);
+      let vel = 0;
+      if (gg.hist.length > 1) { const a = gg.hist[0], b = gg.hist[gg.hist.length - 1]; vel = (b[1] - a[1]) / Math.max(1, b[0] - a[0]); }
+      if (performance.now() - (gg.hist.length ? gg.hist[gg.hist.length - 1][0] : 0) > 120) vel = 0; // finger rested before lifting
+      const commit = gg.d > Math.abs(armed.start) * 0.33 || (vel > 0.45 && gg.d > 24);
+      settle(commit && !(vel < -0.3), Math.abs(vel));
+    }
+    device.addEventListener("pointerup", endDrag);
+    device.addEventListener("pointercancel", () => { if (g && g.lock === "x" && armed) { g = null; settle(false, 0); } else g = null; });
+
+    document.addEventListener("keydown", e => {
+      if (e.target.closest && e.target.closest("input")) return;
+      if (e.key === "ArrowRight") animateTo(neighbour(1), 1, 0);
+      if (e.key === "ArrowLeft") animateTo(neighbour(-1), -1, 0);
+    });
+    addEventListener("resize", () => { W = device.clientWidth; });
+
+    // start on the theme carried over from the slider: a named one as is, a free hue as the nearest designed theme
+    let first = THEMES.findIndex(t => t.id === tq);
+    if (first < 0 && /^h\d+$/.test(tq)) {
+      const HUES = { tokyo: 13.7, lisbon: 49.6, malta: 166.9 }, h = +tq.slice(1);
+      const id = Object.keys(HUES).sort((a, b) => Math.abs(((HUES[a] - h + 540) % 360) - 180) - Math.abs(((HUES[b] - h + 540) % 360) - 180))[0];
+      first = THEMES.findIndex(t => t.id === id);
+    }
+    S.theme = Math.max(0, first); S.themeName = THEMES[S.theme].name; S.themeKey = THEMES[S.theme].id;
+    setTheme(base, S.theme); setTheme(ghost, neighbour(1));
+    paintChrome(THEMES[S.theme].paper);
+    layoutStack(false);
+    // a one-time peek: the top page of the stack slides out a little and back, so the stack reads as pullable
+    if (!q.has("nopeek") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTimeout(() => {
+        if (anim || g) return;
+        arm(neighbour(1), 1); setTransitions(false); place(armed.start); curtain.getBoundingClientRect();
+        const id = { commit: false }; anim = id;
+        setTransitions(true, 420, "cubic-bezier(.3,.8,.3,1)"); place(armed.start - 46);
+        setTimeout(() => { if (anim !== id) return; setTransitions(true, 520, "cubic-bezier(.4,0,.2,1)"); place(armed.start);
+          setTimeout(() => { if (anim === id) finish(false); }, 560); }, 520);
+      }, 900);
+    }
+    Object.assign(api, { animateTo, pages, slotOf });
+  }
+
+  /* =====================================================================
+     Variant 2 — light/dark switch + a thin hue line. The start of the line is "no tint"
+     (Berlin Day / Berlin Night). A light hue theme is built in OKLCH from the designed
+     ones: each token keeps its lightness, chroma and hue offset; between Tokyo, Lisbon
+     and Malta those are interpolated, so the line passes exactly through all three.
+     A dark hue theme takes each token's lightness from Berlin Night instead.
+     ===================================================================== */
+  // every knob of the picker pill sinks into it while held
+  function pressable(pill) {
+    [...pill.querySelectorAll(".pk")].forEach(k => {
+      k.addEventListener("pointerdown", () => k.classList.add("press"));
+      const off = () => k.classList.remove("press");
+      ["pointerup", "pointercancel", "pointerleave"].forEach(t => k.addEventListener(t, off));
+    });
+  }
+  /* The pill meets the ends of the line like a soft body: arriving at an end it squashes against it and springs back;
+     a finger pulled on past the end drags it a little further, stretched toward the finger (a rubber band that tightens),
+     and on letting go it springs back into place. Uses the individual translate / scale properties, so the position
+     (transform) is left alone. */
+  function edgeBounce(thumb) {
+    let pulled = false;
+    thumb.addEventListener("animationend", e => { if (e.animationName === "pillBump") thumb.classList.remove("bump"); }); // the pull's own scale comes back
+    const clear = () => { thumb.style.translate = ""; thumb.style.scale = ""; };
+    return {
+      pull(raw, w) {
+        const s = raw < 0 ? -1 : raw > 1 ? 1 : 0;
+        if (!s) { if (pulled) { clear(); pulled = false; } return; }
+        const k = 1 - Math.exp(-(s < 0 ? -raw : raw - 1) * w / 70); // 0 → 1 the further past the end
+        thumb.style.transformOrigin = s < 0 ? "100% 50%" : "0% 50%"; // it stretches out toward the finger
+        thumb.style.translate = `${s * 8 * k}px 0`; thumb.style.scale = `${1 + 0.045 * k} ${1 - 0.035 * k}`;
+        pulled = true;
+      },
+      release() {
+        if (!pulled) return;
+        pulled = false; thumb.classList.add("spring"); clear();
+        setTimeout(() => thumb.classList.remove("spring"), 400);
+      },
+      hit(prev, t, glide) { // glide: a tap, the pill gets there over its .28 s
+        const E = 0.02, at = x => x <= E ? -1 : x >= 1 - E ? 1 : 0;
+        if (!at(t) || at(prev) === at(t)) return;
+        thumb.style.transformOrigin = at(t) < 0 ? "0% 50%" : "100% 50%"; // it squashes against the end it met
+        thumb.classList.remove("bump"); void thumb.offsetWidth;
+        thumb.style.animationDelay = glide ? ".22s" : "0s"; thumb.classList.add("bump");
+        setTimeout(() => haptic(5), glide ? 220 : 0);
+      }
+    };
+  }
+  function initSlider() {
+    const { KEYS, gen, ANCHORS, lchToHex, wrap } = colourModel();
+
+    const slider = R(base, "slider"), track = R(base, "track"), thumb = R(base, "thumb"), mode = R(base, "mode");
+    const { hueOfPos, posOfHue, colorAt, pieces, MID, tone } = themeLine(lchToHex); // white (black by night) in the middle, see themeLine
+    S.mode = "dark";
+    function paintTrack() {
+      const dark = S.mode === "dark";
+      pieces(track, H => tone(H, dark), dark);
+    }
+
+    let applied = null;
+    function apply(p, snap) {
+      p = Math.min(1, Math.max(0, p));
+      const dark = S.mode === "dark";
+      let key, paper, accent;
+      const H0 = hueOfPos(p);
+      if (H0 == null) {
+        if (snap) p = 0.5;
+        const t = THEMES[dark ? 0 : 1];
+        KEYS.forEach(k => base.style.removeProperty("--" + k));
+        base.dataset.theme = t.id;
+        key = t.id; paper = t.paper; accent = t.mark; S.hue = null; S.themeName = t.name;
+      } else {
+        let H = H0;
+        const near = !dark && ANCHORS.find(a => Math.abs(wrap(H - a.hue)) < 10); // designed themes are magnetic (≈7 px either side)
+        if (near && snap) { H = near.hue; p = posOfHue(H); }
+        const tok = gen(H, dark);
+        base.dataset.theme = dark ? "customDark" : "custom";
+        for (const k of KEYS) { if (tok[k]) base.style.setProperty("--" + k, tok[k]); else base.style.removeProperty("--" + k); }
+        key = near ? near.id : (dark ? "d" : "h") + Math.round(H); paper = tok.bgSurfaceMain; accent = tok.bgActionPrimary;
+        S.hue = H; S.themeName = near ? near.name : dark ? "Custom dark" : "Custom";
+      }
+      S.p = p; S.themeKey = key;
+      thumb.style.setProperty("--tc", colorAt(p, H => tone(H, dark), dark)); // the middle knob shows the line's colour under it
+      thumb.style.transform = `translate3d(${p * slider.clientWidth}px,0,0)`;
+      mode.classList.toggle("neutral", S.hue == null); // no tint: the middle knob stands up; a colour: it sits pressed in
+      slider.setAttribute("aria-valuetext", S.themeName);
+      paintChrome(paper);
+      if (applied && applied !== key && !/^[hd]\d/.test(key)) haptic(8); // a tick when the thumb lands on a designed theme
+      applied = key;
+    }
+    function setMode(m) {
+      S.mode = m;
+      mode.classList.toggle("dk", m === "dark"); // the pill goes dark with the theme
+      mode.querySelectorAll(".sw").forEach(b => { const on = b.dataset.m === m; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+      base.classList.add("swap");
+      paintTrack(); apply(S.p, true);
+      requestAnimationFrame(() => requestAnimationFrame(() => base.classList.remove("swap")));
+    }
+    mode.querySelectorAll(".sw").forEach(b => b.addEventListener("click", () => { if (S.mode !== b.dataset.m) { setMode(b.dataset.m); haptic(10); } }));
+    pressable(thumb);
+
+    const pOf = e => { const r = slider.getBoundingClientRect(); return (e.clientX - r.left) / r.width; };
+    let sd = null;
+    slider.addEventListener("pointerdown", e => {
+      if (e.button > 0 || e.target.closest(".sw")) return; // Light and Dark are buttons of their own
+      sd = e.pointerId; mode.classList.add("drag", "live"); base.classList.add("swap");
+      try { slider.setPointerCapture(e.pointerId); } catch (err) {}
+      const prev = S.p; apply(pOf(e), false); fx.hit(prev, S.p, true);
+    });
+    const fx = edgeBounce(thumb);
+    slider.addEventListener("pointermove", e => { if (sd !== e.pointerId) return; const raw = pOf(e), prev = S.p; apply(raw, false); fx.hit(prev, S.p, false); fx.pull(raw, slider.clientWidth); });
+    const up = e => { if (sd !== e.pointerId) return; sd = null; mode.classList.remove("drag", "live"); base.classList.remove("swap"); fx.release(); apply(S.p, true); };
+    slider.addEventListener("pointerup", up); slider.addEventListener("pointercancel", up);
+    slider.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") apply(S.p + 0.02, true);
+      if (e.key === "ArrowLeft") apply(S.p - 0.02, true);
+    });
+    addEventListener("resize", () => apply(S.p, false));
+
+    // start on the theme carried over from the pages variant (berlinNight/berlinDay, a designed id, hNNN light or dNNN dark)
+    const an = ANCHORS.find(a => a.id === tq);
+    const light = tq === "berlinDay" || !!an || /^h\d+$/.test(tq);
+    S.p = an ? posOfHue(an.hue) : /^[hd]\d+$/.test(tq) ? posOfHue(+tq.slice(1) % 360) : 0.5;
+    setMode(light ? "light" : "dark"); // lands on the start theme without a fade
+    Object.assign(api, { gen, apply, setMode, ANCHORS, posOfHue, MID });
+  }
+
+  /* =====================================================================
+     Variants 3–5 — inverted (Figma "Exploration 07"): Minimal, Underline, Block.
+     Two colours from one hue: paper = bgSurfaceMain and ink = bgSurfaceContainerInverted of the
+     same generated theme the Slider builds, so a hue looks alike in both and Tokyo, Lisbon and
+     Malta come out exact. Light and Dark are swatches beside the line; one of the three is chosen.
+     The name is set large in Archivo Expanded, adjective over noun, and stays editable in place.
+     ===================================================================== */
+  function initInv() {
+    const { gen, ANCHORS, wrap, lchToHex } = colourModel();
+    const el = r => R(base, r);
+    const iname = el("iname"), nm = el("inm"), ed = el("ied"), dg = el("idg"), reroll = el("ireroll");
+    const hintEl = el("ihint"), cta = el("icta"), themeEl = el("itheme"), hue = el("ihue"), track = el("itrack"), thumb = el("ithumb");
+    const sws = [...hue.querySelectorAll(".sw")];
+    el("ititle").textContent = tv;
+
+    /* ----- the name: one word; S.name stays [a-z0-9] -----
+       A typed or served name has no seam between its words, so nothing here looks for one.
+       "break" (default): up to 10 letters on one line, shrinking only if wide letters need it; longer, two lines at full size,
+       adjective over noun when the name starts with one of ours, else halved. The number always has its own row below, with the dice.
+       "line" (?name=line): the whole name on one line, shrinking to fit. */
+    // room on the right: Underline keeps clear of its reroll
+    const RIGHT_ADJ = 0; // the dice sit on the number's row, so the name has the column's full width
+    const FS0 = VARIANT === "minimal" ? 64 : 60, FS_MIN = 24, BREAK_AT = 10;
+    const sdot = nm.querySelector(".sdot");
+    // lines the name takes; in Underline ".42" rides the last one and may be pushed onto its own
+    function lineCount() {
+      const r = document.createRange(); r.selectNodeContents(ed);
+      const ys = [...r.getClientRects()].map(x => x.bottom);
+      return new Set(ys.map(Math.round)).size;
+    }
+    // fit, then keep the block at the tallest height it has needed (full size, or two full-size lines in "break"),
+    // so the title never moves; the status line follows the name, not the reserved room
+    function fitName() {
+      const blk = iname.parentNode, hint = blk.querySelector(".ihint");
+      blk.style.minHeight = ""; iname.style.minHeight = "";
+      fitName0(0);
+      iname.style.minHeight = iname._h0 + "px";
+      // a small name comes down level with the dice: then it stops short of them too
+      if (diceHit()) { fitName0(-(reroll.offsetWidth + 14)); iname.style.minHeight = iname._h0 + "px"; }
+      blk._h0 = Math.max(blk.offsetHeight, blk._h0 || 0); blk.style.minHeight = blk._h0 + "px";
+      const end = Math.max(...[...blk.children].filter(c => c !== hint && c.offsetParent).map(c => c.offsetTop + c.offsetHeight));
+      if (hint) hint.style.top = end + 12 + "px";
+    }
+    function diceHit() {
+      const d = reroll.getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(ed);
+      return [...r.getClientRects()].some(x => x.width > 0 && x.top < d.bottom - 1 && x.bottom > d.top + 1 && x.right > d.left - 12); // descenders (p, g) reach the line box's floor
+    }
+    function fitName0(extra) {
+      nm.classList.remove("wrap"); nm.style.width = "";
+      nm.style.setProperty("--fs", FS0 + "px");
+      const blk = iname.parentNode;
+      if (!iname._res) { // the height to keep: one full-size line and the number, plus a second full-size line in "break" — measured once on a stand-in
+        iname._res = true;
+        const kids = [...ed.childNodes]; ed.textContent = "x";
+        const add = NAME_MODE === "break" ? parseFloat(getComputedStyle(nm).lineHeight) : 0;
+        blk._h0 = Math.max(blk._h0 || 0, blk.offsetHeight + add); iname._h0 = Math.max(iname._h0 || 0, iname.offsetHeight + add);
+        ed.replaceChildren(...kids);
+      }
+      blk._h0 = Math.max(blk.offsetHeight, blk._h0 || 0); iname._h0 = Math.max(iname.offsetHeight, iname._h0 || 0);
+      const cs = getComputedStyle(iname);
+      const base = iname.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + RIGHT_ADJ + (extra || 0);
+      const k = -parseFloat(getComputedStyle(nm).marginLeft) / FS0; // the side-bearing hang left of the column grows with the type
+      const room = fs => base + k * fs;
+      const w = nm.offsetWidth / FS0; // the widest line's width per px of type
+      if (w * FS0 <= room(FS0)) return;
+      let fs = Math.floor(base / (w - k) * 10) / 10; // the largest size whose widest line fits
+      if (ed.querySelector("br")) { nm.style.setProperty("--fs", Math.max(FS_MIN, fs) + "px"); return; } // a long name's two set lines: the wider one fits
+      const floor = extra ? Math.round(FS_MIN * 0.85) : FS_MIN; // making room for the dice may go a little under the floor rather than wrap
+      if (fs >= floor) { nm.style.setProperty("--fs", fs + "px"); return; }
+      fs = floor; // longer than a line even at the floor ("line" mode): wrap at the floor
+      nm.style.setProperty("--fs", fs + "px"); nm.classList.add("wrap");
+      // the narrowest width that keeps as many lines as the widest: the lines come out even, never one lone letter
+      let hi = room(fs); nm.style.width = hi + "px";
+      const n = lineCount();
+      let lo = fs; // one em: surely more lines
+      while (hi - lo > 0.5) { const mid = (lo + hi) / 2; nm.style.width = mid + "px"; if (lineCount() > n) lo = mid; else hi = mid; }
+      nm.style.width = Math.ceil(hi) + "px";
+    }
+    // "break": a name over 10 letters goes onto two lines, adjective over noun when it is one of ours, else halved
+    function splitAt(n) {
+      if (NAME_MODE !== "break" || n.length <= BREAK_AT) return 0;
+      let a = 0; for (const x of ADJ) if (x.length > a && n.startsWith(x) && n.length - x.length >= 3) a = x.length;
+      return a && Math.max(a, n.length - a) <= 13 ? a : Math.ceil(n.length / 2);
+    }
+    function paintName(n, caret) {
+      const i = splitAt(n);
+      if (i) ed.replaceChildren(document.createTextNode(n.slice(0, i)), document.createElement("br"), document.createTextNode(n.slice(i)));
+      else ed.textContent = n;
+      if (caret != null) setCaret(caret);
+    }
+    // the caret as letters from the start (the break counts for nothing)
+    function caretOffs() {
+      const sel = getSelection();
+      if (!sel.rangeCount || !ed.contains(sel.anchorNode)) return [S.name.length, S.name.length];
+      const r = sel.getRangeAt(0), pre = document.createRange(); pre.selectNodeContents(ed);
+      pre.setEnd(r.startContainer, r.startOffset); const a = pre.toString().length;
+      pre.setEnd(r.endContainer, r.endOffset); return [a, Math.max(a, pre.toString().length)];
+    }
+    function setCaret(n) {
+      let left = n;
+      for (const t of ed.childNodes) if (t.nodeType === 3) {
+        if (left <= t.length) { const r = document.createRange(); r.setStart(t, left); r.collapse(true); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); return; }
+        left -= t.length;
+      }
+      caretEnd(ed);
+    }
+    // every edit of the name goes through here, so the break follows the text and the caret keeps its letter
+    function applyName(c, caret) {
+      cancelAnimationFrame(scramble.raf); scrambling = false; nm.classList.remove("scr");
+      S.name = c; S.manual = true;
+      paintName(c, caret);
+      nm.classList.toggle("empty", !c);
+      fitName(); validate();
+    }
+    const nameFilter = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+    function typeName(raw) {
+      const [a, b] = caretOffs(), n = S.name;
+      const c = nameFilter(raw).slice(0, Math.max(0, 20 - (n.length - (b - a))));
+      if (!c && a === b) return;
+      applyName(n.slice(0, a) + c + n.slice(b), a + c.length);
+    }
+    function deleteName(back) {
+      let [a, b] = caretOffs(); const n = S.name;
+      if (a === b) { if (back) a = Math.max(0, a - 1); else b = Math.min(n.length, b + 1); }
+      if (a === b) return;
+      applyName(n.slice(0, a) + n.slice(b), a);
+    }
+    let scrambling = false;
+    let kbOn = false, kbHold = false; // the drawn keyboard: up, and kept up while a reroll or a suggestion lands
+    function renderName() {
+      if (scrambling || document.activeElement === ed) return;
+      paintName(S.name);
+      nm.classList.toggle("empty", !S.name);
+      fitName();
+    }
+    function renderIdx() { if (!scrambling && document.activeElement !== dg) dg.textContent = pad(S.idx); }
+    function caretEnd(node) {
+      const r = document.createRange(); r.selectNodeContents(node); r.collapse(false);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+
+    // typing: filter what comes in (letters and digits, lower case, 20 max; digits only, 2 max) and insert the clean text
+    const selLen = root => { const s = getSelection(); return s && s.rangeCount && root.contains(s.anchorNode) ? s.toString().length : 0; };
+    function guard(root, filter, max) {
+      root.addEventListener("beforeinput", e => {
+        const t = e.inputType;
+        if (t === "insertParagraph" || t === "insertLineBreak") { e.preventDefault(); root.blur(); return; }
+        if (!t.startsWith("insert") || t === "insertCompositionText") return;
+        const raw = e.data ?? (e.dataTransfer ? e.dataTransfer.getData("text/plain") : "") ?? "";
+        const room = max - (filter(root.textContent).length - selLen(root));
+        const c = filter(raw).slice(0, Math.max(0, room));
+        if (c !== raw) { e.preventDefault(); if (c) document.execCommand("insertText", false, c); }
+      });
+    }
+    ed.addEventListener("beforeinput", e => {
+      const t = e.inputType;
+      if (t === "insertCompositionText") return; // an IME: the input handler below cleans up after it
+      e.preventDefault();
+      if (t === "insertParagraph" || t === "insertLineBreak") { ed.blur(); return; }
+      if (t.startsWith("insert")) typeName(e.data ?? (e.dataTransfer ? e.dataTransfer.getData("text/plain") : "") ?? "");
+      else if (t.startsWith("delete")) deleteName(!t.includes("Forward"));
+    });
+    guard(dg, s => s.replace(/\D/g, ""), 2);
+
+    ed.addEventListener("input", () => {
+      applyName(clean(ed.textContent), Math.min(caretOffs()[0], clean(ed.textContent).length)); // only what slipped past beforeinput (an IME)
+    });
+    ed.addEventListener("blur", () => { syncText(); validate(); });
+    // a tap into the name while a reroll settles: land it now, so no held line break stays in the text being edited
+    ed.addEventListener("focus", () => {
+      if (!scrambling) return;
+      cancelAnimationFrame(scramble.raf); scrambling = false; nm.classList.remove("scr");
+      paintName(S.name); renderIdx(); fitName(); caretEnd(ed);
+    });
+    // a tap on the name block but off the letters still edits the name, caret at the end
+    iname.addEventListener("pointerdown", e => {
+      if (e.target.closest(".ed, .dg, .reroll")) return;
+      e.preventDefault(); ed.focus(); caretEnd(ed);
+    });
+    dg.addEventListener("focus", () => setTimeout(() => {
+      if (document.activeElement !== dg) return;
+      const r = document.createRange(); r.selectNodeContents(dg); const s = getSelection(); s.removeAllRanges(); s.addRange(r); // typing replaces both digits
+    }));
+    dg.addEventListener("input", () => { if (dg.textContent.length >= 2) dg.blur(); else fitName(); });
+    dg.addEventListener("blur", () => {
+      const v = parseInt(dg.textContent, 10);
+      if (!isNaN(v)) S.idx = Math.min(99, Math.max(1, v));
+      syncText(); validate();
+    });
+
+    /* ----- reroll: the letters settle left to right, the digits spin down ----- */
+    function scramble(name, idx) {
+      const L = "abcdefghijklmnopqrstuvwxyz", t0 = performance.now(), MN = 420, MD = 620;
+      paintName(name); dg.textContent = pad(idx); nm.classList.remove("empty");
+      fitName(); // size for the final name, so the type does not jitter while it settles
+      // and hold its line breaks: a random letter wider than the real one must not push the name onto another line
+      const cut = splitAt(name), lens = cut ? [cut, name.length - cut] : [0]; let top = null;
+      if (!cut) for (let i = 0; i < name.length; i++) {
+        const r = document.createRange(); r.setStart(ed.firstChild, i); r.setEnd(ed.firstChild, i + 1);
+        const y = r.getClientRects()[0]?.top ?? 0;
+        if (top === null) top = y; else if (y > top + 2) { lens.push(0); top = y; }
+        lens[lens.length - 1]++;
+      }
+      const lined = s => { let i = 0; return lens.map(n => s.slice(i, i += n)).join("<br>"); }; // s is [a-z] only
+      // a stand-in letter is never wider than the real one it stands for, so the settling name never runs wider than
+      // the name itself: no overflow past the edge (w and m used to push it 70+ px out), no jitter in size
+      const probe = document.createElement("span");
+      probe.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;white-space:pre;pointer-events:none";
+      ed.appendChild(probe);
+      const W = {}; for (const c of L) { probe.textContent = c.repeat(10); W[c] = probe.getBoundingClientRect().width / 10; }
+      probe.remove();
+      const pools = [...name].map(ch => [...L].filter(c => W[c] <= (W[ch] || 0) + 0.01));
+      nm.classList.add("scr");
+      scrambling = true; cancelAnimationFrame(scramble.raf);
+      let lastD = 0;
+      const tick = now => {
+        const pn = Math.max(0, Math.min(1, (now - t0) / MN)), pd = Math.max(0, Math.min(1, (now - t0) / MD)); // a frame stamped just before t0 gives a negative time
+        const lock = Math.floor(pn * name.length);
+        let s = name.slice(0, lock);
+        for (let i = lock; i < name.length; i++) { const P = pools[i].length ? pools[i] : [name[i]]; s += P[Math.floor(Math.random() * P.length)]; }
+        ed.innerHTML = lined(s);
+        if (pd >= 1) dg.textContent = pad(idx);
+        else if (now - lastD > 40 * (1 + 4 * pd * pd)) { dg.textContent = pad(1 + Math.floor(Math.random() * 99)); lastD = now; }
+        if (pn < 1 || pd < 1) scramble.raf = requestAnimationFrame(tick);
+        else { scrambling = false; nm.classList.remove("scr"); renderName(); renderIdx(); if (kbHold) { kbHold = false; ed.focus({ preventScroll: true }); caretEnd(ed); } }
+      };
+      scramble.raf = requestAnimationFrame(tick);
+    }
+    function regen() {
+      kbHold = kbOn; // the keyboard stays up through the reroll
+      if (document.activeElement === ed || document.activeElement === dg) document.activeElement.blur();
+      reroll.classList.remove("spin"); reroll.getBoundingClientRect(); reroll.classList.add("spin");
+      S.manual = false; S.name = genName(); S.idx = genIdx();
+      scramble(S.name, S.idx);
+      syncText(); validate(); haptic(8);
+    }
+    reroll.addEventListener("pointerdown", e => e.preventDefault()); // do not pull focus out of a field first
+    reroll.addEventListener("click", e => { e.preventDefault(); regen(); });
+
+    views.push({
+      sync() { renderName(); renderIdx(); },
+      hint(kind, text, ok) {
+        hintEl.className = "ihint" + (kind ? " " + kind : ""); hintEl.textContent = text;
+        cta.disabled = !(ok != null ? ok : kind === "ok");
+      },
+    });
+    cta.addEventListener("click", () => done());
+
+    /* ----- the keyboard ----- */
+    const kb = document.createElement("div"); kb.id = "kb"; kb.setAttribute("aria-hidden", "true");
+    const SHIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 4 4 12.5h4.5V20h7v-7.5H20z"/></svg>';
+    const DEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11v14H9l-6-7z"/><path d="m12 9.5 5 5m0-5-5 5"/></svg>';
+    kb.innerHTML = '<div class="sg"></div><div class="rows"><div class="row r1"></div><div class="row r2"></div>'
+      + '<div class="row r3"><span class="k fn" data-k="shift">' + SHIFT + '</span><div class="mid"></div><span class="k del" data-k="del">' + DEL + '</span></div>'
+      + '<div class="row r4"><span class="k ab" data-k="abc">123</span><span class="k space" data-k="space">space</span><span class="k ret" data-k="ret">done</span></div></div>';
+    device.appendChild(kb);
+    const keys = (row, list) => { kb.querySelector(row).innerHTML = list.map(c => '<span class="k" data-c="' + c + '">' + c + '</span>').join(""); };
+    let digits = false;
+    function layout() {
+      keys(".r1", digits ? [..."1234567890"] : [..."qwertyuiop"]); keys(".r2", [..."asdfghjkl"]); keys(".r3 .mid", [..."zxcvbnm"]);
+      kb.querySelector('[data-k="abc"]').textContent = digits ? "ABC" : "123";
+    }
+    layout();
+    // three more generated names above the keys: a tap swaps one in, like the dice
+    const sg = kb.querySelector(".sg");
+    function suggest() { const seen = new Set([S.name]); const n = []; while (n.length < 3) { const x = genName(); if (!seen.has(x)) { seen.add(x); n.push(x); } } sg.innerHTML = n.map(x => '<span class="sgi" data-n="' + x + '">' + x + '</span>').join(""); }
+    function kbShow(on) {
+      if (kbOn === on) return;
+      kbOn = on; document.body.classList.toggle("kb", on);
+      if (on) { digits = false; layout(); suggest(); }
+    }
+    const fieldFocused = () => document.activeElement === ed || document.activeElement === dg;
+    [ed, dg].forEach(n => {
+      n.setAttribute("inputmode", "none"); // the drawn keyboard stands in for the system one, as in Liquid
+      n.addEventListener("focus", () => { kbShow(true); if (digits !== (n === dg)) { digits = n === dg; layout(); } }); // the number opens on the digit row
+      n.addEventListener("blur", () => setTimeout(() => { if (!kbHold && !fieldFocused()) kbShow(false); }));
+    });
+    // the drawn caret: where the selection ends inside the field that has it, while the keyboard is up
+    const caret = document.createElement("i"); caret.className = "icaret"; caret.setAttribute("aria-hidden", "true");
+    if (getComputedStyle(iname).position === "static") iname.style.position = "relative";
+    iname.appendChild(caret);
+    let caretKey = "";
+    function caretBox() {
+      const f = document.activeElement, sel = getSelection();
+      if (!kbOn || (f !== ed && f !== dg) || nm.classList.contains("scr") || !sel.rangeCount) return null;
+      const r = sel.getRangeAt(0);
+      if (!r.collapsed || !f.contains(r.startContainer)) return null;
+      const fs = parseFloat(getComputedStyle(f).fontSize);
+      // a caret set on the field itself (its end, after a select-all) is moved into the text beside it, which can be measured
+      let n = r.startContainer, o = r.startOffset;
+      if (n.nodeType === 1) { const prev = n.childNodes[o - 1], next = n.childNodes[o];
+        if (prev && prev.nodeType === 3) { n = prev; o = prev.length; } else if (next && next.nodeType === 3) { n = next; o = 0; } }
+      const at = (a, z) => { const q = document.createRange(); q.setStart(n, a); q.setEnd(n, z); return q.getBoundingClientRect(); };
+      let b;
+      if (n.nodeType === 3 && o > 0) { const c = at(o - 1, o); b = { left: c.right, top: c.top, height: c.height }; }        // after a letter
+      else if (n.nodeType === 3 && n.length) { const c = at(0, 1); b = { left: c.left, top: c.top, height: c.height }; }     // before the first one
+      else { const c = f.getBoundingClientRect(); b = { left: c.left, top: c.top, height: c.height || fs * 1.2 }; }         // empty
+      return { b, fs, color: getComputedStyle(f).color };
+    }
+    function placeCaret() {
+      const c = caretBox();
+      if (!c) { if (caretKey) { caret.classList.remove("on"); caret.style.opacity = "0"; caretKey = ""; } return; }
+      const box = iname.getBoundingClientRect(), k = box.width / iname.offsetWidth || 1; // the phone frame may be scaled on a desktop
+      const h = c.b.height / k, x = (c.b.left - box.left) / k, y = (c.b.top - box.top) / k;
+      const w = Math.min(4, Math.max(2, c.fs * 0.045)), ch = Math.min(h, c.fs * 0.92); // ascender to baseline-ish, as tall as a capital and a bit
+      const key = [x, y, ch, w, c.color].map(v => typeof v === "number" ? v.toFixed(1) : v).join();
+      if (key === caretKey) return;
+      caretKey = key;
+      Object.assign(caret.style, { width: w + "px", height: ch + "px", background: c.color, opacity: "",
+        transform: `translate3d(${x - w / 2}px, ${y + (h - ch) / 2 + c.fs * 0.04}px, 0)` });
+      caret.classList.remove("on"); caret.getBoundingClientRect(); caret.classList.add("on"); // solid while it moves, then blinks again
+    }
+    (function caretLoop() { placeCaret(); requestAnimationFrame(caretLoop); })(); // cheap: one range read a frame, only while the keyboard is up
+
+    function press(k) {
+      k.classList.add("down"); setTimeout(() => k.classList.remove("down"), 110);
+      if (k.dataset.n) { // a suggestion: lands like a reroll
+        kbHold = kbOn; if (fieldFocused()) document.activeElement.blur();
+        S.manual = false; S.name = k.dataset.n; scramble(S.name, S.idx); syncText(); validate(); haptic(8); suggest(); return;
+      }
+      if (!fieldFocused()) { ed.focus({ preventScroll: true }); caretEnd(ed); }
+      const c = k.dataset.c, f = k.dataset.k;
+      if (document.activeElement === dg) { // the number: digits only, through the same guard as a hardware key
+        if (c && /\d/.test(c)) document.execCommand("insertText", false, c);
+        else if (f === "del") document.execCommand("delete");
+        else if (f === "abc") { digits = !digits; layout(); }
+        else if (f === "ret") dg.blur();
+        haptic(4); return;
+      }
+      if (c) typeName(c); // the same path as typing: filter, break, fit and checks
+      else if (f === "del") deleteName(true);
+      else if (f === "abc") { digits = !digits; layout(); }
+      else if (f === "ret") document.activeElement.blur();
+      haptic(4);
+    }
+    // keys act on touch-down and never take focus from the field
+    kb.addEventListener("pointerdown", e => { e.preventDefault(); const k = e.target.closest(".k, .sgi"); if (k) press(k); });
+    // up on arrival, once the type has settled: the generated name in place, caret at its end
+    const openKb = () => {
+      if (!fieldFocused()) { ed.focus({ preventScroll: true }); caretEnd(ed); }
+      kbShow(true); // up even when the window has no focus (a background tab, a pane): the focus event never comes then
+    };
+    document.fonts.ready.then(() => setTimeout(openKb, EMBED ? 650 : 450));
+    el("irecover").addEventListener("click", () => toast("Recover isn't wired in this prototype"));
+    base.querySelectorAll('[data-r="ilink"]').forEach(a => a.addEventListener("click", e => e.preventDefault()));
+
+    /* ----- colour ----- */
+    const NEUTRAL = {
+      light: { key: "berlinDay", name: "Light", paper: "#F2F1EE", ink: "#0B0C0F" },
+      dark: { key: "berlinNight", name: "Dark", paper: "#0B0C0F", ink: "#F2F1EE" },
+    };
+    const SNAP = 10; // degrees: a release this close to a designed theme lands on it
+    function paint(paper, ink, dark) {
+      base.style.setProperty("--paper", paper); base.style.setProperty("--ink", ink);
+      base.style.setProperty("--sbFg", dark ? "#FFFFFF" : "#000000");
+      base.style.setProperty("--err", dark ? "#FF7A7A" : "#D9363E");
+      [["--kbBg", "#1B1B1B", "#D1D3D9"], ["--kbKey", "#707070", "#FFFFFF"], ["--kbGlyph", "#F4F4F5", "#000000"]].forEach(([k, d, l]) => device.style.setProperty(k, dark ? d : l));
+      paintChrome(paper);
+      hue.classList.toggle("dk", !!dark);
+    }
+    function label(name) { S.themeName = name; themeEl.textContent = name; track.setAttribute("aria-valuetext", name); }
+    const placeThumb = () => { thumb.style.transform = `translate3d(${S.t * track.clientWidth}px,0,0)`; };
+    const { hueOfPos, posOfHue, colorAt, pieces, tone } = themeLine(lchToHex); // white (black by night) in the middle, see themeLine
+    const lineColor = H => tone(H, !!S.dark);
+    const trackColor = t => colorAt(t, lineColor, !!S.dark);
+    function paintTrack() { pieces(track, lineColor, !!S.dark); }
+    const knob = el("iknob");
+    const tintKnob = () => knob.style.setProperty("--tc", trackColor(S.t));
+    let lastNear = null;
+    // one place on the line, on the side (Light or Dark) the sun and moon have set
+    let glideT = 0;
+    function setPos(t, snap) {
+      t = Math.min(1, Math.max(0, t));
+      const dk = !!S.dark;
+      let H = hueOfPos(t);
+      // stepping from the white piece onto a colour one (or back) mid-drag: the page glides over instead of jumping
+      if ((H == null) !== (S.hue == null) && base.classList.contains("live")) {
+        base.classList.remove("live"); clearTimeout(glideT);
+        glideT = setTimeout(() => { if (hue.classList.contains("live")) base.classList.add("live"); }, 320);
+      }
+      const near = H != null && !dk && ANCHORS.find(a => Math.abs(wrap(H - a.hue)) < SNAP); // the designed themes are light ones
+      if (H == null) { // the middle: Berlin Day or Berlin Night
+        if (snap) t = 0.5;
+        const n = NEUTRAL[dk ? "dark" : "light"];
+        S.mode = dk ? "dark" : "light"; S.hue = null; S.themeKey = n.key;
+        hue.classList.add("neutral"); track.removeAttribute("aria-valuenow");
+        label(n.name); paint(n.paper, n.ink, dk);
+      } else {
+        if (near && snap) { H = near.hue; t = posOfHue(H); }
+        const tok = gen(H % 360, dk);
+        S.mode = "hue"; S.hue = H % 360;
+        S.themeKey = near && snap ? near.id : (dk ? "d" : "h") + Math.round(H % 360);
+        hue.classList.remove("neutral"); track.setAttribute("aria-valuenow", Math.round(H % 360));
+        label(near ? near.name : dk ? "Custom dark" : "Custom");
+        paint(tok.bgSurfaceMain, tok.bgSurfaceContainerInverted, dk);
+      }
+      S.t = t;
+      sws.forEach(s => { const on = (s.dataset.m === "dark") === dk; s.classList.toggle("on", on); s.setAttribute("aria-pressed", on); });
+      paintTrack(); placeThumb(); tintKnob();
+      if (near && near !== lastNear) haptic(8); // a tick on entering a designed theme's pull
+      lastNear = near || null;
+    }
+    // the sun and the moon pick the side; the pill stays where it is
+    function setSide(m) { S.dark = m === "dark"; setPos(S.t, true); }
+    const setHue = (f, snap) => setPos(posOfHue(f * 360), snap); // a hue as a share of the circle
+    const setNeutral = m => { S.dark = m === "dark"; setPos(0.5, true); };
+    sws.forEach(s => s.addEventListener("click", () => { if (!!S.dark !== (s.dataset.m === "dark")) { setSide(s.dataset.m); haptic(10); } }));
+    pressable(thumb);
+
+    // a tap glides (thumb and colours keep their transitions); a drag follows the finger with them off
+    const tOf = e => { const r = track.getBoundingClientRect(); return (e.clientX - r.left) / r.width; };
+    let drag = null;
+    track.addEventListener("pointerdown", e => {
+      if (e.button > 0 || e.target.closest(".sw")) return; // Light and Dark are buttons of their own
+      e.preventDefault(); // no text selection while dragging; a name being edited is let go instead
+      if (document.activeElement === ed || document.activeElement === dg) document.activeElement.blur();
+      drag = { id: e.pointerId, x0: e.clientX, live: false };
+      try { track.setPointerCapture(e.pointerId); } catch (err) {}
+      hue.classList.add("drag");
+      const prev = S.t; setPos(tOf(e), false); fx.hit(prev, S.t, true);
+    });
+    const fx = edgeBounce(thumb);
+    track.addEventListener("pointermove", e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.live && Math.abs(e.clientX - drag.x0) > 3) { drag.live = true; hue.classList.add("live"); base.classList.add("live"); }
+      const raw = tOf(e), prev = S.t; setPos(raw, false); fx.hit(prev, S.t, false); fx.pull(raw, track.clientWidth);
+    });
+    const up = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag = null;
+      hue.classList.remove("drag", "live"); base.classList.remove("live");
+      fx.release(); setPos(S.t, true);
+    };
+    track.addEventListener("pointerup", up); track.addEventListener("pointercancel", up);
+    track.addEventListener("keydown", e => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); setPos(S.t + d / 72, false); }
+    });
+    addEventListener("resize", () => { placeThumb(); paintTrack(); fitName(); });
+
+    // start on the theme carried over from another variant; with none, on Tokyo as in the frames' rest state
+    S.t = 0.5; // Light or Dark: the pill waits mid-track
+    S.dark = tq === "berlinNight" || /^d\d+$/.test(tq);
+    base.classList.add("live"); hue.classList.add("live");
+    const an = ANCHORS.find(a => a.id === tq);
+    if (tq === "berlinDay") setNeutral("light");
+    else if (tq === "berlinNight") setNeutral("dark");
+    else if (an) setHue(an.hue / 360, true);
+    else if (/^[hd]\d+$/.test(tq)) setHue((+tq.slice(1) % 360) / 360, false); // hNNN light, dNNN dark: exactly that hue
+    else setHue(ANCHORS.find(a => a.id === "tokyo").hue / 360, true);
+    requestAnimationFrame(() => requestAnimationFrame(() => { base.classList.remove("live"); hue.classList.remove("live"); }));
+
+    syncText(); validate();
+    document.fonts.ready.then(fitName); // measured again once Archivo is in
+    Object.assign(api, { regenerate: regen, setHue, setNeutral, setPos, setSide, fitName });
+  }
+})();
+</script>
+</body>
+</html>

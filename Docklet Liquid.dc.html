@@ -114,6 +114,16 @@ body { touch-action: none; }
   -webkit-backdrop-filter: blur(18px) saturate(1.6) !important; backdrop-filter: blur(18px) saturate(1.6) !important; box-shadow: none !important; border-color: transparent !important; }
 /* Liquid on the light themes: drop the Night grey tint and dark inner shadows, frost with white instead */
 [data-glass="liquid"]:not([data-theme="berlinNight"]) [data-lqglass]:not([style*="backdrop-filter: none"]) { background-image: none !important; box-shadow: inset 0 0.5px 0 #FFFFFFB3 !important; }
+/* ...and white there, as Instagram's tab bar on a white feed: the glass all but solid (92 %, Instagram's is #FFF on #F9F9F9),
+   held off the page by a hairline (black at 10 %, half a point) and a shadow you barely see, the selected tab a light grey
+   (ink at 5.5 %: Instagram's #F1F1F1 on white). Light themes only: Berlin Night and the dark hues (dNNN) keep theirs */
+[data-glass="liquid"]:not([data-theme="berlinNight"]):not([data-theme^="d"]) [data-lqglass]:not([style*="backdrop-filter: none"]) { background-color: color-mix(in srgb, var(--bgSurfaceContainer) 92%, transparent) !important;
+  box-shadow: inset 0 0.5px 0 #FFFFFFB3, 0 0 0 0.5px #0000001A, 0 4px 18px #0000000F !important; }
+[data-glass="liquid"]:not([data-theme="berlinNight"]):not([data-theme^="d"]) [data-sel] { background: color-mix(in srgb, var(--fgPrimary) 5.5%, transparent) !important; }
+/* ...but only what can be pressed stands up: a tab's title (Chats, Pocket: data-lqbtn="0", no rim) is no button, so it
+   sinks into the page instead: the page's own colour as frost (so at rest it is just the word on the page, and over
+   content scrolled under it a soft backing), no hairline, no shadow */
+[data-glass="liquid"]:not([data-theme="berlinNight"]):not([data-theme^="d"]) [data-lqglass][data-lqbtn="0"]:not([style*="backdrop-filter: none"]) { background-color: color-mix(in srgb, var(--bgSurfaceMain) 78%, transparent) !important; box-shadow: none !important; }
 [data-screen] path[stroke="#000"] { opacity: 0 !important; }
 /* the outline: in Liquid the rim light (the dock's gradients as drawn, the buttons' ::after the same gradient), in Tokens
    the flat strokeGlass outline (its rules below) */
@@ -123,14 +133,15 @@ body { touch-action: none; }
 [data-glass="tokens"] path[stroke="url(#lqRimV)"] { stroke: var(--strokeGlass) !important; stroke-width: 1.6px !important; }
 [data-glass="tokens"] path[stroke="url(#lqCardRim)"] { stroke: var(--strokeGlass) !important; stroke-width: 0.8px !important; }
 [data-glass="tokens"] path[stroke="url(#lqNotch)"], [data-glass="tokens"] path[fill="url(#lqLens)"], [data-glass="tokens"] path[stroke="#000"], [data-glass="tokens"] path[stroke="#fff"] { opacity: 0 !important; }
-/* Polkadot app themes (polkadot-app-design-system-ios v0.0.24). The screen root carries data-theme; Tweak keeps
-   Berlin Night whatever the theme, so the tool around the prototype never changes */
-[data-screen],[data-screen][data-theme="berlinNight"],[data-tweak]{--strokeGlass:#FFFFFF1F;--fgPrimary:#F4F4F5;--fgSecondary:#8C8F98;--fgTertiary:#585B62;--fgDisabled:#585B62;--fgPrimaryInverted:#0B0C0F;--fgLink:#4D8DFF;--bgSurfaceMain:#0B0C0F;--bgSurfaceContainer:#1A1B20;--bgSurfaceNested:#23252A;--bgSurfaceContainerInverted:#FFFFFF;--bgSurfaceNestedInverted:#F4F4F5;--bgActionPrimary:#DADBE0;--bgActionSecondary:#404249;--bgActionTertiary:#2C2E34;--strokePrimary:#23252A;--strokeSecondary:#404249;--strokeTertiary:#8C8F98;--kbBg:#1B1B1B;--chatField:#404249;--matBar:transparent;--matCenter:transparent;--matDim:transparent;--kbKey:#707070;--kbGlyph:#F4F4F5;--bgAccent:#4D8DFF;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#F59E0B;--fgError:#D9363E;}
-[data-screen][data-theme="berlinDay"]{--strokeGlass:#1A1A1A1F;--fgPrimary:#0B0C0F;--fgSecondary:#585B62;--fgTertiary:#8C8F98;--fgDisabled:#8C8F98;--fgPrimaryInverted:#F4F4F5;--fgLink:#2F6FEA;--bgSurfaceMain:#F7F7F8;--bgSurfaceContainer:#FFFFFF;--bgSurfaceNested:#F7F7F8;--bgSurfaceContainerInverted:#1A1A1A;--bgSurfaceNestedInverted:#23252A;--bgActionPrimary:#0B0C0F;--bgActionSecondary:#C9CAD0;--bgActionTertiary:#F4F4F5;--strokePrimary:#DADBE0;--strokeSecondary:#DADBE0;--strokeTertiary:#A9ABB3;--kbBg:#D1D3D9;--chatField:var(--bgSurfaceContainer);--matBar:#FFFFFF80;--matCenter:#FFFFFFB3;--matDim:#FFFFFF2E;--kbKey:#FFFFFF;--kbGlyph:#000000;--bgAccent:#4D8DFF;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#D17F00;--fgError:#D9363E;}
-[data-screen][data-theme="tokyo"]{--strokeGlass:#9F12391F;--fgPrimary:#4C0519;--fgSecondary:#881337;--fgTertiary:#D14967;--fgDisabled:#FDA4AF;--fgPrimaryInverted:#F4F4F5;--fgLink:#9F1239;--bgSurfaceMain:#FFE4E6;--bgSurfaceContainer:#FFF5F6;--bgSurfaceNested:#FFE4E6;--bgSurfaceContainerInverted:#9F1239;--bgSurfaceNestedInverted:#D9576D;--bgActionPrimary:#9F1239;--bgActionSecondary:#FDA4AF;--bgActionTertiary:#FFE4E6;--strokePrimary:#FECDD3;--strokeSecondary:#FDA4AF;--strokeTertiary:#FB7185;--kbBg:#D1D3D9;--chatField:var(--bgSurfaceContainer);--matBar:#FFFFFF80;--matCenter:#FFFFFFB3;--matDim:#FFFFFF2E;--kbKey:#FFFFFF;--kbGlyph:#000000;--bgAccent:#4D8DFF;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#D17F00;--fgError:#D9363E;}
-[data-screen][data-theme="malta"]{--strokeGlass:#065F461F;--fgPrimary:#022C22;--fgSecondary:#064E3B;--fgTertiary:#059669;--fgDisabled:#34D399;--fgPrimaryInverted:#F4F4F5;--fgLink:#065F46;--bgSurfaceMain:#D1FAE5;--bgSurfaceContainer:#F5FFFA;--bgSurfaceNested:#D1FAE5;--bgSurfaceContainerInverted:#065F46;--bgSurfaceNestedInverted:#10B981;--bgActionPrimary:#065F46;--bgActionSecondary:#6EE7B7;--bgActionTertiary:#D1FAE5;--strokePrimary:#A7F3D0;--strokeSecondary:#6EE7B7;--strokeTertiary:#34D399;--kbBg:#D1D3D9;--chatField:var(--bgSurfaceContainer);--matBar:#FFFFFF80;--matCenter:#FFFFFFB3;--matDim:#FFFFFF2E;--kbKey:#FFFFFF;--kbGlyph:#000000;--bgAccent:#4D8DFF;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#D17F00;--fgError:#D9363E;}
-[data-screen][data-theme="lisbon"]{--strokeGlass:#9A34121F;--fgPrimary:#431407;--fgSecondary:#7C2D12;--fgTertiary:#C24C1B;--fgDisabled:#ED9853;--fgPrimaryInverted:#F4F4F5;--fgLink:#9A3412;--bgSurfaceMain:#FFEDD5;--bgSurfaceContainer:#FFFBF5;--bgSurfaceNested:#FFEDD5;--bgSurfaceContainerInverted:#9A3412;--bgSurfaceNestedInverted:#D96C21;--bgActionPrimary:#D96C21;--bgActionSecondary:#FDBA74;--bgActionTertiary:#FFEDD5;--strokePrimary:#FED7AA;--strokeSecondary:#FDBA74;--strokeTertiary:#ED9853;--kbBg:#D1D3D9;--chatField:var(--bgSurfaceContainer);--matBar:#FFFFFF80;--matCenter:#FFFFFFB3;--matDim:#FFFFFF2E;--kbKey:#FFFFFF;--kbGlyph:#000000;--bgAccent:#4D8DFF;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#D17F00;--fgError:#D9363E;}
-[data-screen] [data-tweak]{--strokeGlass:#FFFFFF1F;--fgPrimary:#F4F4F5;--fgSecondary:#8C8F98;--fgTertiary:#585B62;--fgDisabled:#585B62;--fgPrimaryInverted:#0B0C0F;--fgLink:#4D8DFF;--bgSurfaceMain:#0B0C0F;--bgSurfaceContainer:#1A1B20;--bgSurfaceNested:#23252A;--bgSurfaceContainerInverted:#FFFFFF;--bgSurfaceNestedInverted:#F4F4F5;--bgActionPrimary:#DADBE0;--bgActionSecondary:#404249;--bgActionTertiary:#2C2E34;--strokePrimary:#23252A;--strokeSecondary:#404249;--strokeTertiary:#8C8F98;--kbBg:#1B1B1B;--chatField:#404249;--matBar:transparent;--matCenter:transparent;--matDim:transparent;--kbKey:#707070;--kbGlyph:#F4F4F5;--bgAccent:#4D8DFF;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#F59E0B;--fgError:#D9363E;}
+/* Polkadot app themes. Colours from the one-colour rule in paritytech/polkadot-app-design-system PR 22
+   (feat/generic-chroma-rules @ 84fc856), standard contrast, blue accent. Prototype-only vars (kb*, mat*, chatField) and the status colours
+   (fgWarning, fgError) are kept as they were. The screen root carries data-theme; Tweak keeps Berlin Night whatever the theme */
+[data-screen],[data-screen][data-theme="berlinNight"],[data-tweak]{--strokeGlass:#EFF1F329;--fgPrimary:#EFF1F3;--fgSecondary:#B5B6B9;--fgTertiary:#8B8B8D;--fgDisabled:#585A5A;--fgPrimaryInverted:#131314;--fgLink:#7BACFE;--bgSurfaceMain:#0D0E11;--bgSurfaceContainer:#1A1C1C;--bgSurfaceNested:#282A2E;--bgSurfaceContainerInverted:#F2F3F9;--bgSurfaceNestedInverted:#DBDDE2;--bgActionPrimary:#DBDDE2;--bgActionSecondary:#3F4043;--bgActionTertiary:#34343A;--strokePrimary:#37393E;--strokeSecondary:#4A4B50;--strokeTertiary:#8A8B90;--kbBg:#1B1B1B;--chatField:#404249;--matBar:transparent;--matCenter:transparent;--matDim:transparent;--kbKey:#707070;--kbGlyph:#F4F4F5;--bgAccent:#84B1FF;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#F59E0B;--fgError:#D9363E;}
+[data-screen][data-theme="berlinDay"]{--strokeGlass:#1E202114;--fgPrimary:#1E2021;--fgSecondary:#535557;--fgTertiary:#717274;--fgDisabled:#A5A6A7;--fgPrimaryInverted:#FFFFFF;--fgLink:#1855C3;--bgSurfaceMain:#EEF1F5;--bgSurfaceContainer:#FBFCFE;--bgSurfaceNested:#E0E2EB;--bgSurfaceContainerInverted:#1F1F24;--bgSurfaceNestedInverted:#2F3034;--bgActionPrimary:#1B1B1F;--bgActionSecondary:#D3D4D8;--bgActionTertiary:#DADDE2;--strokePrimary:#CACCD2;--strokeSecondary:#B4B6BC;--strokeTertiary:#75777B;--kbBg:#D1D3D9;--chatField:var(--bgSurfaceContainer);--matBar:#FFFFFF80;--matCenter:#FFFFFFB3;--matDim:#FFFFFF2E;--kbKey:#FFFFFF;--kbGlyph:#000000;--bgAccent:#2765D4;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#D17F00;--fgError:#D9363E;}
+[data-screen][data-theme="tokyo"]{--strokeGlass:#42091614;--fgPrimary:#420916;--fgSecondary:#8B3A46;--fgTertiary:#9A6368;--fgDisabled:#C69B9F;--fgPrimaryInverted:#FFFFFF;--fgLink:#1855C3;--bgSurfaceMain:#FEEDEE;--bgSurfaceContainer:#FFFBFB;--bgSurfaceNested:#FEDADC;--bgSurfaceContainerInverted:#910030;--bgSurfaceNestedInverted:#AA2242;--bgActionPrimary:#B02846;--bgActionSecondary:#FFC6CA;--bgActionTertiary:#FFD2D5;--strokePrimary:#F0C0C4;--strokeSecondary:#D8ABAE;--strokeTertiary:#916E71;--kbBg:#D1D3D9;--chatField:var(--bgSurfaceContainer);--matBar:#FFFFFF80;--matCenter:#FFFFFFB3;--matDim:#FFFFFF2E;--kbKey:#FFFFFF;--kbGlyph:#000000;--bgAccent:#2765D4;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#D17F00;--fgError:#D9363E;}
+[data-screen][data-theme="malta"]{--strokeGlass:#00251714;--fgPrimary:#002517;--fgSecondary:#006142;--fgTertiary:#497C64;--fgDisabled:#8CAD9C;--fgPrimaryInverted:#FFFFFF;--fgLink:#1855C3;--bgSurfaceMain:#D5F9E6;--bgSurfaceContainer:#F3FFF9;--bgSurfaceNested:#B2F0D1;--bgSurfaceContainerInverted:#005236;--bgSurfaceNestedInverted:#006745;--bgActionPrimary:#006C49;--bgActionSecondary:#8EE6BC;--bgActionTertiary:#BCE6D1;--strokePrimary:#ACD5C0;--strokeSecondary:#96BFAA;--strokeTertiary:#5E7E6E;--kbBg:#D1D3D9;--chatField:var(--bgSurfaceContainer);--matBar:#FFFFFF80;--matCenter:#FFFFFFB3;--matDim:#FFFFFF2E;--kbKey:#FFFFFF;--kbGlyph:#000000;--bgAccent:#2765D4;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#D17F00;--fgError:#D9363E;}
+[data-screen][data-theme="lisbon"]{--strokeGlass:#39150014;--fgPrimary:#391500;--fgSecondary:#864213;--fgTertiary:#95684E;--fgDisabled:#C19F8D;--fgPrimaryInverted:#FFFFFF;--fgLink:#1855C3;--bgSurfaceMain:#FFEDE4;--bgSurfaceContainer:#FEFCF9;--bgSurfaceNested:#FFDBC8;--bgSurfaceContainerInverted:#763300;--bgSurfaceNestedInverted:#934200;--bgActionPrimary:#9A4600;--bgActionSecondary:#FFC9AC;--bgActionTertiary:#FDD5BF;--strokePrimary:#ECC4AF;--strokeSecondary:#D5AE99;--strokeTertiary:#8E7161;--kbBg:#D1D3D9;--chatField:var(--bgSurfaceContainer);--matBar:#FFFFFF80;--matCenter:#FFFFFFB3;--matDim:#FFFFFF2E;--kbKey:#FFFFFF;--kbGlyph:#000000;--bgAccent:#2765D4;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#D17F00;--fgError:#D9363E;}
+[data-screen] [data-tweak]{--strokeGlass:#EFF1F329;--fgPrimary:#EFF1F3;--fgSecondary:#B5B6B9;--fgTertiary:#8B8B8D;--fgDisabled:#585A5A;--fgPrimaryInverted:#131314;--fgLink:#7BACFE;--bgSurfaceMain:#0D0E11;--bgSurfaceContainer:#1A1C1C;--bgSurfaceNested:#282A2E;--bgSurfaceContainerInverted:#F2F3F9;--bgSurfaceNestedInverted:#DBDDE2;--bgActionPrimary:#DBDDE2;--bgActionSecondary:#3F4043;--bgActionTertiary:#34343A;--strokePrimary:#37393E;--strokeSecondary:#4A4B50;--strokeTertiary:#8A8B90;--kbBg:#1B1B1B;--chatField:#404249;--matBar:transparent;--matCenter:transparent;--matDim:transparent;--kbKey:#707070;--kbGlyph:#F4F4F5;--bgAccent:#84B1FF;--bgSurfaceOverlay:#0000007A;--shadowSoft:#0000003D;--fgWarning:#F59E0B;--fgError:#D9363E;}
 
 * { -webkit-tap-highlight-color: transparent; }
 body, body * { -webkit-user-select: none; user-select: none; }
@@ -363,7 +374,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 </div>
 <div style="{{ fitStyle }}">
 <div style="{{ scaleStyle }}">
-<div data-screen="1" data-theme="{{ themeId }}" data-glass="{{ glassMode }}" style="position:relative; width:402px; height:874px; border-radius:{{ screenRadius }}px; overflow:hidden; background:var(--bgSurfaceMain); box-shadow:0 40px 120px #00000099, 0 0 0 1px #ffffff0f; flex-shrink:0">
+<div data-screen="1" data-theme="{{ themeId }}" data-hue="{{ themeHue }}" data-glass="{{ glassMode }}" style="position:relative; width:402px; height:874px; border-radius:{{ screenRadius }}px; overflow:hidden; background:var(--bgSurfaceMain); box-shadow:0 40px 120px #00000099, 0 0 0 1px #ffffff0f; flex-shrink:0">
 <sc-if value="{{ chatsScreen }}" hint-placeholder-val="{{ true }}">
 <div data-idscroll="1" onScroll="{{ onScroll }}" style="position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;overflow-x:hidden">
 <div style="{{ chatsTopPadStyle }}"></div>
@@ -601,10 +612,10 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 </div>
 </sc-if>
 <sc-if value="{{ pocketOpen }}">
-<div data-idscroll="1" onPointerDown="{{ onPocketDown }}" style="position:absolute;left:0;right:0;top:0;bottom:0;z-index:2;background:var(--bgSurfaceMain);overflow-y:{{ pocketScroll }};scrollbar-width:none;padding:{{ pocketPadTop }}px 15.115px 210px;box-sizing:border-box">
+<div data-idscroll="1" onPointerDown="{{ onPocketDown }}" style="position:absolute;left:0;right:0;top:0;bottom:0;z-index:2;background:var(--bgSurfaceMain);--envTint:{{ envTint }};overflow-y:{{ pocketScroll }};scrollbar-width:none;padding:{{ pocketPadTop }}px 15.115px 210px;box-sizing:border-box">
 <div style="position:relative;display:flex;flex-direction:column;gap:0">
 <div onClick="{{ onOpenCash }}" style="position:relative;height:232px;flex-shrink:0;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;padding:16px 24px;box-sizing:border-box;cursor:pointer">
-<wallet-card src="./assets/wallet/" style="position:absolute;inset:0;display:block"></wallet-card>
+<wallet-card src="./assets/wallet/" style="position:absolute;inset:0;display:block"></wallet-card><div aria-hidden="true" style="{{ walletTintStyle }}"></div>
 <div style="{{ cashTopStyle }}"><span style="font-family:Manrope,Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:700;font-size:28px;line-height:28px;color:#ffffff">${{ cashTotal }}</span><span style="font-family:'Funnel Display',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:300;font-size:17.3835px;line-height:22px;letter-spacing:0.02em;white-space:nowrap;color:#ffffff">CASH</span></div>
 <div style="{{ cashBottomStyle }}"><span style="font-family:Manrope,Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:700;font-size:28px;line-height:28px;color:#ffffff">${{ cashTotal }}</span><span style="font-family:'Funnel Display',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:300;font-size:17.3835px;line-height:22px;letter-spacing:0.02em;white-space:nowrap;color:#ffffff">CASH</span></div>
 </div>
@@ -613,11 +624,11 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 <div onClick="{{ onCashSend }}" style="flex:1;min-width:0;border-radius:20px;background:#dcdde2;padding:18px 14px 20px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:pointer"><div style="display:flex;align-items:center;gap:8px;color:#0b0c0f"><svg viewBox="0 0 24 24" style="width:24px;height:24px;display:block" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"></path></svg><span style="font-weight:700;font-size:21px;line-height:26px">Send</span></div><span style="font-size:14px;line-height:19px;color:#3b3d43">Move CASH to your bank or a friend</span></div>
 </div>
 <div style="{{ idStackStyle }}"><div onClick="{{ onOpenId }}" style="position:relative;height:232px;flex-shrink:0;align-self:stretch;border-radius:24px;background:radial-gradient(237.002px 305.885px at 50% 50%,#dedfe3 0%,#bbbcc0 100%);display:flex;flex-direction:column;padding:12px 16px;box-sizing:border-box;box-shadow:0px -4px 10px 0px #00000040;cursor:pointer">
-<div style="height:64px;display:flex;justify-content:space-between;align-items:center;align-self:stretch">
+<div aria-hidden="true" style="position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 4px 0 color-mix(in oklab, var(--envTint) 22%, transparent),inset 0 0 12px 0 color-mix(in oklab, var(--envTint) 22%, transparent),inset 0 0 28px 0 color-mix(in oklab, var(--envTint) 11%, transparent),inset 0 0 56px 0 color-mix(in oklab, var(--envTint) 5%, transparent);"></div><div style="position:relative;height:64px;display:flex;justify-content:space-between;align-items:center;align-self:stretch">
 <div style="display:flex;gap:8px;align-items:center">
 <div style="position:relative;width:50px;height:50px;flex-shrink:0"><div style="position:absolute;left:2.952px;top:0;width:44.096px;height:50px;background:#9ba0a4;-webkit-mask:url(./assets/pocket/id-mark.svg) center / contain no-repeat;mask:url(./assets/pocket/id-mark.svg) center / contain no-repeat"></div></div>
 <div style="display:flex;flex-direction:column;gap:4px">
-<span style="font-weight:700;font-size:18px;line-height:24px;color:#8c8f98">cyberpink</span>
+<span style="font-weight:700;font-size:18px;line-height:24px;color:#8c8f98">{{ userName }}</span>
 <div style="display:flex;flex-direction:column"><span style="font-size:12px;line-height:16px;color:#8c8f98">Rank</span><span style="font-weight:600;font-size:14px;line-height:20px;color:#8c8f98">Basic</span></div>
 </div>
 </div>
@@ -636,31 +647,10 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 <sc-if value="{{ settingsOpen }}">
 <div style="{{ setDimStyle }}"></div>
 <div data-idscroll="1" style="{{ setViewStyle }}">
-<div style="display:flex;flex-direction:column;gap:12px"><span style="padding:0 4px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--fgTertiary)">Appearance</span><div style="background:var(--bgSurfaceContainer);border-radius:16px;overflow:hidden;display:flex;flex-direction:column"><div onClick="{{ onSetTheme }}" style="cursor:pointer"><div style="min-height:52px;display:flex;flex-direction:row;align-items:center;padding:8px 16px;box-sizing:border-box;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block"><use href="#si-theme"></use></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Theme</span></div><div style="display:flex;align-items:center;gap:6px;flex-shrink:0"><span style="font-size:16px;line-height:24px;color:var(--fgSecondary)">{{ setTheme }}</span><svg viewBox="0 0 24 24" style="width:20px;height:20px;display:block;color:var(--fgSecondary);flex-shrink:0"><use href="#si-chev"></use></svg></div></div></div><div style="height:1px;background:var(--bgSurfaceNested);margin-left:58px"></div><div style="min-height:52px;display:flex;flex-direction:row;align-items:center;padding:8px 16px;box-sizing:border-box;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block"><use href="#si-labels"></use></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Tab bar labels</span></div><div onClick="{{ onSetLabels }}" style="{{ setSwitchStyle }}"><div style="{{ setKnobStyle }}"></div></div></div><div style="height:1px;background:var(--bgSurfaceNested);margin-left:58px"></div><div style="min-height:52px;display:flex;flex-direction:row;align-items:center;padding:8px 16px;box-sizing:border-box;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;display:block"><rect x="3" y="15" width="18" height="6" rx="3"/><path d="M12 3v8M8.5 7.5 12 11l3.5-3.5"/></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column;padding-right:12px"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Auto-hide Docklet</span><span style="font-size:13px;line-height:18px;color:var(--fgSecondary)">{{ setAutoHideSub }}</span></div><div data-keepdock="1" onClick="{{ onSetAutoHide }}" style="{{ setAhSwitchStyle }}"><div style="{{ setAhKnobStyle }}"></div></div></div></div></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span style="padding:0 4px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--fgTertiary)">Appearance</span><div style="background:var(--bgSurfaceContainer);border-radius:16px;overflow:hidden;display:flex;flex-direction:column"><div style="display:flex;flex-direction:column;padding:8px 16px 10px"><div style="min-height:36px;display:flex;flex-direction:row;align-items:center;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block"><use href="#si-theme"></use></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Theme</span></div><span style="font-size:16px;line-height:24px;color:var(--fgSecondary);flex-shrink:0">{{ setTheme }}</span></div><div style="display:flex;align-items:center;height:44px;padding-left:42px"><div role="radio" aria-label="Light theme" aria-checked="{{ thLightOn }}" onClick="{{ onThemeLight }}" style="{{ thSwLight }}"><div style="{{ thRingLight }}"></div></div><div role="radio" aria-label="Dark theme" aria-checked="{{ thDarkOn }}" onClick="{{ onThemeDark }}" style="{{ thSwDark }}"><div style="{{ thRingDark }}"></div></div><div ref="{{ thTrackRef }}" role="slider" aria-label="Theme colour" aria-valuemin="0" aria-valuemax="360" aria-valuenow="{{ thHueNow }}" aria-valuetext="{{ setTheme }}" tabindex="0" style="position:relative;flex:1;height:44px;touch-action:none;cursor:pointer;outline:0"><div style="{{ thLine }}"></div><div style="{{ thThumb }}"><div style="{{ thHalo }}"></div><div style="{{ thKnob }}"></div></div></div></div></div><div style="height:1px;background:var(--bgSurfaceNested);margin-left:58px"></div><div style="min-height:52px;display:flex;flex-direction:row;align-items:center;padding:8px 16px;box-sizing:border-box;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block"><use href="#si-labels"></use></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Tab bar labels</span></div><div onClick="{{ onSetLabels }}" style="{{ setSwitchStyle }}"><div style="{{ setKnobStyle }}"></div></div></div><div style="height:1px;background:var(--bgSurfaceNested);margin-left:58px"></div><div style="min-height:52px;display:flex;flex-direction:row;align-items:center;padding:8px 16px;box-sizing:border-box;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;display:block"><rect x="3" y="15" width="18" height="6" rx="3"/><path d="M12 3v8M8.5 7.5 12 11l3.5-3.5"/></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column;padding-right:12px"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Auto-hide Docklet</span><span style="font-size:13px;line-height:18px;color:var(--fgSecondary)">{{ setAutoHideSub }}</span></div><div data-keepdock="1" onClick="{{ onSetAutoHide }}" style="{{ setAhSwitchStyle }}"><div style="{{ setAhKnobStyle }}"></div></div></div></div></div>
 <div style="display:flex;flex-direction:column;gap:12px">
 <span style="padding:0 4px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--fgTertiary)">Security &amp; Privacy</span>
 <div style="background:var(--bgSurfaceContainer);border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
-<div style="display:flex;flex-direction:column;padding:0 16px 8px">
-<div style="height:44px;display:flex;align-items:center"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block"><use href="#si-privacy"></use></svg></div></div><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Payments Privacy Mode</span></div>
-<div style="display:flex;flex-direction:column;gap:8px;padding:4px 0 8px">
-<div style="position:relative;height:78px">
-<div style="position:absolute;left:50%;top:18.975px;width:324.338px;height:40.05px;margin-left:-162.169px">
-<div style="position:absolute;left:0;top:0.05px;width:324.338px;height:40px;border-radius:33px;background:var(--bgSurfaceContainer);box-shadow:0px -1px 1px 0px #292b30,0px 1px 1px 0px #2a2b30,inset 0px 3px 6px 0px #00000080,inset 0px 7px 5px 0px #00000073"></div>
-<div style="position:absolute;left:19.7px;top:16.85px;width:286px;height:6.295px;background:linear-gradient(90deg,#f59e0b 0%,#4fd05c 49.04%,#0e5cd1 72.6%,#6930c9 100%);-webkit-mask:url(./assets/settings/ticks.svg) center / 100% 100% no-repeat;mask:url(./assets/settings/ticks.svg) center / 100% 100% no-repeat"></div>
-<div style="{{ privGlowStyle }}"></div>
-<div onPointerDown="{{ onPrivDown }}" style="{{ privFrameStyle }}"></div>
-<div onClick="{{ onPrivFast }}" onPointerDown="{{ onPrivDown }}" style="{{ privDisc_fast }}"><div style="{{ privGlyph_fast }}"></div></div>
-<div onClick="{{ onPrivBal }}" onPointerDown="{{ onPrivDown }}" style="{{ privDisc_balanced }}"><div style="{{ privGlyph_balanced }}"></div></div>
-<div onClick="{{ onPrivMax }}" onPointerDown="{{ onPrivDown }}" style="{{ privDisc_max }}"><div style="{{ privGlyph_max }}"></div></div>
-</div>
-</div>
-<div style="height:66px;border-radius:12px;background:var(--bgSurfaceNested);display:flex;flex-direction:column;justify-content:center;padding:12px 16px;box-sizing:border-box">
-<span style="font-size:16px;line-height:24px;font-weight:600;color:var(--fgPrimary)">{{ privTitle }}</span>
-<span style="font-size:14px;line-height:18px;color:var(--fgSecondary)">{{ privDesc }}</span>
-</div>
-</div>
-</div>
-<div style="height:1px;background:var(--bgSurfaceNested);margin-left:0"></div>
 <div style="min-height:52px;display:flex;flex-direction:row;align-items:center;padding:8px 16px;box-sizing:border-box;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block"><use href="#si-backup"></use></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Backup</span></div><svg viewBox="0 0 24 24" style="width:20px;height:20px;display:block;color:var(--fgSecondary);flex-shrink:0"><use href="#si-chev"></use></svg></div><div style="height:1px;background:var(--bgSurfaceNested);margin-left:58px"></div>
 <div style="min-height:52px;display:flex;flex-direction:row;align-items:center;padding:8px 16px;box-sizing:border-box;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block"><use href="#si-perm"></use></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Permissions</span></div><svg viewBox="0 0 24 24" style="width:20px;height:20px;display:block;color:var(--fgSecondary);flex-shrink:0"><use href="#si-chev"></use></svg></div><div style="height:1px;background:var(--bgSurfaceNested);margin-left:58px"></div>
 <div style="min-height:52px;display:flex;flex-direction:row;align-items:center;padding:8px 16px;box-sizing:border-box;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block"><use href="#si-block"></use></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Blocked contacts</span></div><svg viewBox="0 0 24 24" style="width:20px;height:20px;display:block;color:var(--fgSecondary);flex-shrink:0"><use href="#si-chev"></use></svg></div><div style="height:1px;background:var(--bgSurfaceNested);margin-left:58px"></div>
@@ -669,7 +659,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 </div>
 <div style="display:flex;flex-direction:column;gap:12px"><span style="padding:0 4px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--fgTertiary)">Legal &amp; Support</span><div style="background:var(--bgSurfaceContainer);border-radius:16px;overflow:hidden;display:flex;flex-direction:column"><div style="min-height:52px;display:flex;flex-direction:row;align-items:center;padding:8px 16px;box-sizing:border-box;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block"><use href="#si-legal"></use></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Legal &amp; Support</span></div><svg viewBox="0 0 24 24" style="width:20px;height:20px;display:block;color:var(--fgSecondary);flex-shrink:0"><use href="#si-chev"></use></svg></div></div></div>
 <div style="display:flex;flex-direction:column;gap:12px"><span style="padding:0 4px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--fgTertiary)">Payments</span><div style="background:var(--bgSurfaceContainer);border-radius:16px;overflow:hidden;display:flex;flex-direction:column"><div style="min-height:52px;display:flex;flex-direction:row;align-items:center;padding:8px 16px;box-sizing:border-box;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block"><use href="#si-reclaim"></use></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Reclaim payments</span></div><svg viewBox="0 0 24 24" style="width:20px;height:20px;display:block;color:var(--fgSecondary);flex-shrink:0"><use href="#si-chev"></use></svg></div></div></div>
-<div style="display:flex;flex-direction:column;gap:12px"><span style="padding:0 4px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--fgTertiary)">Other</span><div style="background:var(--bgSurfaceContainer);border-radius:16px;overflow:hidden;display:flex;flex-direction:column"><div style="min-height:52px;display:flex;flex-direction:row;align-items:center;padding:8px 16px;box-sizing:border-box;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block"><use href="#si-merchant"></use></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Merchant mode</span></div><svg viewBox="0 0 24 24" style="width:20px;height:20px;display:block;color:var(--fgSecondary);flex-shrink:0"><use href="#si-chev"></use></svg></div></div></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span style="padding:0 4px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--fgTertiary)">Other</span><div style="background:var(--bgSurfaceContainer);border-radius:16px;overflow:hidden;display:flex;flex-direction:column"><div style="min-height:52px;display:flex;flex-direction:row;align-items:center;padding:8px 16px;box-sizing:border-box;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block"><use href="#si-merchant"></use></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Merchant mode</span></div><svg viewBox="0 0 24 24" style="width:20px;height:20px;display:block;color:var(--fgSecondary);flex-shrink:0"><use href="#si-chev"></use></svg></div><div style="height:1px;background:var(--bgSurfaceNested);margin-left:58px"></div><div onClick="{{ onReplayOnb }}" style="cursor:pointer"><div style="min-height:52px;display:flex;flex-direction:row;align-items:center;padding:8px 16px;box-sizing:border-box;gap:0"><div style="width:42px;flex-shrink:0;align-self:stretch;display:flex;align-items:center;padding-right:10px;box-sizing:border-box"><div style="width:32px;height:32px;border-radius:10px;background:var(--bgSurfaceNested);display:flex;align-items:center;justify-content:center;color:var(--fgPrimary)"><svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block"><use href="#si-reclaim"></use></svg></div></div><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:16px;line-height:24px;color:var(--fgPrimary)">Replay onboarding</span></div><svg viewBox="0 0 24 24" style="width:20px;height:20px;display:block;color:var(--fgSecondary);flex-shrink:0"><use href="#si-chev"></use></svg></div></div></div></div>
 <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 0">
 <div style="width:116.386px;height:28px;background:var(--bgSurfaceContainerInverted);-webkit-mask:url(./assets/settings/polkadot.svg) center / contain no-repeat;mask:url(./assets/settings/polkadot.svg) center / contain no-repeat"></div>
 <span style="font-size:14px;line-height:20px;text-align:center;color:var(--fgTertiary);white-space:pre-line">App Version v1.0.0
@@ -771,10 +761,11 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 <div style="display:flex;align-items:center;gap:6px">
 <svg width="19" height="12" viewBox="0 0 19 12" fill="currentColor" style="display:block"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"></rect><rect x="5.2" y="5" width="3.2" height="7" rx="1"></rect><rect x="10.4" y="2.5" width="3.2" height="9.5" rx="1"></rect><rect x="15.6" y="0" width="3.2" height="12" rx="1"></rect></svg>
 <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor" style="display:block"><path d="M8.5 2.6c2.3 0 4.4.9 6 2.4.2.2.5.2.7 0l1.1-1.1c.2-.2.2-.5 0-.7C14.3 1.2 11.5 0 8.5 0S2.7 1.2.7 3.2c-.2.2-.2.5 0 .7L1.8 5c.2.2.5.2.7 0 1.6-1.5 3.7-2.4 6-2.4z"></path><path d="M8.5 6.3c1.3 0 2.5.5 3.4 1.3.2.2.5.2.7 0l1.1-1.1c.2-.2.2-.5 0-.7-1.4-1.3-3.2-2-5.2-2s-3.8.7-5.2 2c-.2.2-.2.5 0 .7l1.1 1.1c.2.2.5.2.7 0 .9-.8 2.1-1.3 3.4-1.3z"></path><path d="M10.9 9.2c.2-.2.2-.5 0-.7-.6-.6-1.5-.9-2.4-.9s-1.8.3-2.4.9c-.2.2-.2.5 0 .7l2 2c.2.2.5.2.7 0l2.1-2z"></path></svg>
-<svg width="27" height="13" viewBox="0 0 27 13" fill="none" style="display:block"><rect x="0.5" y="0.5" width="23" height="12" rx="3.8" stroke="currentColor" opacity="0.35"></rect><rect x="2" y="2" width="20" height="9" rx="2.5" fill="currentColor"></rect><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity="0.4"></path></svg>
+<span data-bathold="1" onPointerDown="{{ onBatHold }}" style="{{ batHoldStyle }}"><svg width="27" height="13" viewBox="0 0 27 13" fill="none" style="display:block"><rect x="0.5" y="0.5" width="23" height="12" rx="3.8" stroke="currentColor" opacity="0.35"></rect><rect x="2" y="2" width="20" height="9" rx="2.5" fill="currentColor"></rect><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity="0.4"></path></svg></span>
 </div>
 </div>
 </sc-if>
+<sc-if value="{{ batHotShown }}"><div data-bathold="1" onPointerDown="{{ onBatHold }}" style="{{ batHotStyle }}"></div></sc-if>
 <div data-idbar="1" onPointerDown="{{ onIdBarDown }}" style="{{ idBarStyle }}">
 <sc-if value="{{ idAppBtnShown }}"><div data-lqglass="dock" data-lqbtn="1" style="{{ idPressPill }}"></div></sc-if>
 <sc-if value="{{ aaGrabShown }}"><div data-idgrab="1" onClick="{{ onAaGrab }}" style="{{ aaGrabHitStyle }}"><div style="{{ aaGrabStyle }}"></div></div></sc-if>
@@ -1317,6 +1308,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 </div>
 </sc-if>
 </div>
+<sc-if value="{{ onbOn }}"><iframe ref="{{ onbRefCb }}" title="Welcome" style="{{ onbStyle }}"></iframe></sc-if>
 </div>
 </div>
 </div>
@@ -1393,6 +1385,130 @@ fluent:{label:"Fluent 2",c:"cubic-bezier(0.1,0.9,0.2,1)",T:300},
 carbon:{label:"Carbon",c:"cubic-bezier(0.4,0.14,0.3,1)",T:400},
 ant:{label:"Ant",c:"cubic-bezier(0.08,0.82,0.17,1)",T:300},
 };
+// the onboarding (onboarding/index.html, Minimal picker) runs once on first launch; its result is kept here and starts the app
+/* One-colour theme rule, ported from paritytech/polkadot-app-design-system PR 22 (feat/generic-chroma-rules @ 84fc856),
+   lib/color/math.js + generate.js + color/roles.json + color/seeds.json, Apache License 2.0.
+   A theme is one seed (a hue and a chroma). Every role has its own tone (CIELAB L*), the neutral seed takes the seed's hue
+   with chroma capped at 0.045, and night caps chroma so nights come out grey with a tint. Same output, hex for hex, as the
+   generator at standard contrast with the blue accent: checked against it in the Docklet scratchpad (theme-rule check).
+   This is the copy in Docklet Liquid; onboarding/theme-rule.js is the source, keep the two identical. */
+var ThemeRule = (function () {
+  var clamp01 = function (x) { return Math.min(1, Math.max(0, x)); };
+  var fromLinear = function (c) { return c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; };
+  var toLinear = function (c) { return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+  var byte = function (x) { return Math.round(clamp01(x) * 255); };
+  var hex2 = function (x) { return byte(x).toString(16).padStart(2, "0"); };
+  var formatHex = function (r, g, b, a) { return "#" + hex2(r) + hex2(g) + hex2(b) + (a !== undefined && byte(a) < 255 ? hex2(a) : ""); };
+  var parse = function (hex) { var h = hex.replace("#", ""), n = function (i) { return parseInt(h.slice(i, i + 2), 16) / 255; }; return [n(0), n(2), n(4)]; };
+  function oklabToLinear(L, a, b) {
+    var l = Math.pow(L + 0.3963377774 * a + 0.2158037573 * b, 3);
+    var m = Math.pow(L - 0.1055613458 * a - 0.0638541728 * b, 3);
+    var s = Math.pow(L - 0.0894841775 * a - 1.291485548 * b, 3);
+    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+  }
+  function oklchToLinear(L, C, H) { var h = H * Math.PI / 180; return oklabToLinear(L, C * Math.cos(h), C * Math.sin(h)); }
+  function lchOf(hex) {
+    var c = parse(hex).map(toLinear), r = c[0], g = c[1], b = c[2];
+    var l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    var m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    var s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    var A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+    var C = Math.hypot(A, B);
+    return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, C, C < 1e-4 ? 0 : (Math.atan2(B, A) * 180 / Math.PI + 360) % 360];
+  }
+  var hueOf = function (hex) { return lchOf(hex)[2]; };
+  var contrast = function (a, b) { var x = lumLin(parse(a).map(toLinear)), y = lumLin(parse(b).map(toLinear)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  var EPS = 1e-6;
+  var inGamut = function (v) { return v[0] >= -EPS && v[0] <= 1 + EPS && v[1] >= -EPS && v[1] <= 1 + EPS && v[2] >= -EPS && v[2] <= 1 + EPS; };
+  var lumLin = function (v) { return 0.2126729 * v[0] + 0.7151522 * v[1] + 0.072175 * v[2]; };
+  var toneOfY = function (Y) { return Y > 216 / 24389 ? 116 * Math.cbrt(Y) - 16 : (24389 / 27) * Y; };
+  var yOfTone = function (T) { var f = (T + 16) / 116; return f * f * f > 216 / 24389 ? f * f * f : T / (24389 / 27); };
+  var tone = function (hex) { return toneOfY(lumLin(parse(hex).map(toLinear))); };
+  var hueDistance = function (a, b) { var d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+  function maxChroma(L, H, max) {
+    if (inGamut(oklchToLinear(L, max, H))) return max;
+    var lo = 0, hi = max;
+    for (var i = 0; i < 32; i++) { var mid = (lo + hi) / 2; if (inGamut(oklchToLinear(L, mid, H))) lo = mid; else hi = mid; }
+    return lo;
+  }
+  function closestTone(rgb, target, H, chroma) {
+    var plain = formatHex(rgb[0], rgb[1], rgb[2]), plainErr = Math.abs(tone(plain) - target);
+    if (plainErr <= 0.1) return plain;
+    var hueOff = function (hex) { return hueDistance(hueOf(hex), H); };
+    var limit = Math.max(2, hueOff(plain));
+    var scaled = rgb.map(function (v) { return clamp01(v) * 255; });
+    var best = plain, bestErr = plainErr;
+    for (var mask = 0; mask < 8; mask++) {
+      var cand = "#" + scaled.map(function (v, i) { return Math.min(255, (mask >> i) & 1 ? Math.ceil(v) : Math.floor(v)).toString(16).padStart(2, "0"); }).join("");
+      var err = Math.abs(tone(cand) - target);
+      if (err < bestErr - 1e-9 && (chroma < 0.02 || hueOff(cand) <= limit)) { best = cand; bestErr = err; }
+    }
+    return best;
+  }
+  function solve(targetTone, C, H) {
+    var at = function (L) { var c = maxChroma(L, H, C); return { c: c, y: lumLin(oklchToLinear(L, c, H)) }; };
+    var targetY = yOfTone(Math.min(100, Math.max(0, targetTone)));
+    var lo = 0, hi = 1;
+    for (var i = 0; i < 40; i++) { var mid = (lo + hi) / 2; if (at(mid).y < targetY) lo = mid; else hi = mid; }
+    var L = (lo + hi) / 2, c = at(L).c;
+    return closestTone(oklchToLinear(L, c, H).map(function (x) { return fromLinear(clamp01(x)); }), targetTone, H, c);
+  }
+
+  var NEUTRAL_MAX = 0.045, ACCENT = [0.1819, 260.95]; // seeds.themeRules.neutralMaxChroma; the blue accent
+  // the designed themes' seeds: a custom hue takes its chroma between the two around it, so a hue on a seed is that theme
+  var SEEDS = [[13.7, 0.1713], [49.63, 0.1589], [162.48, 0.1491]];
+  function chromaAt(H) {
+    for (var k = 0; k < SEEDS.length; k++) {
+      var a = SEEDS[k], b = SEEDS[(k + 1) % SEEDS.length];
+      var span = (b[0] - a[0] + 360) % 360, off = (H - a[0] + 360) % 360;
+      if (off <= span) return a[1] + (b[1] - a[1]) * (off / span);
+    }
+    return SEEDS[0][1];
+  }
+  // role: [seed, chroma scale [day, night], max chroma [day, night], tone [day, night]] (color/roles.json)
+  var N = null, ROLES = {
+    bgSurfaceMain: ["n", 1, [N, 0.012], [95, 4]],
+    bgSurfaceContainer: ["n", 0.4, [N, 0.012], [99, 10]],
+    bgSurfaceNested: ["n", [1.7, 1.2], [N, 0.014], [90, 17]],
+    bgSurfaceContainerInverted: ["p", 1, [N, 0.01], [30, 96]],
+    bgSurfaceNestedInverted: ["p", 1, [N, 0.01], [38, 88]],
+    fgPrimary: ["p", 0.5, [0.085, 0.012], [12, 95]],
+    fgSecondary: ["p", 0.7, [0.11, 0.012], [36, 74]],
+    fgTertiary: ["p", 0.45, [0.07, 0.012], [48, 58]],
+    fgDisabled: ["p", 0.3, [0.05, 0.012], [68, 38]],
+    fgPrimaryInverted: ["p", 0.15, [N, 0.012], [100, 6]],
+    fgLink: ["a", 1, [N, N], [39, 70]],
+    bgActionPrimary: ["p", 1, [N, N], [40, 88]],
+    bgActionSecondary: ["p", 0.7, [0.11, 0.014], [85, 27]],
+    bgActionTertiary: ["n", 1.2, [N, 0.014], [88, 22]],
+    bgActionDisabled: ["n", 1, [N, 0.012], [90, 20]],
+    strokePrimary: ["n", 1.2, [N, 0.014], [82, 24]],
+    strokeSecondary: ["n", 1.2, [N, 0.014], [74, 32]],
+    strokeTertiary: ["n", 1, [N, 0.014], [50, 58]],
+    bgAccent: ["a", 1, [N, N], [45, 72]],
+  };
+  /** The theme for hue H (degrees) by day or by night: { fgPrimary: "#RRGGBB", … } in Docklet's var names. */
+  function palette(H, dark, C) {
+    H = ((H % 360) + 360) % 360; if (C == null) C = chromaAt(H);
+    var i = dark ? 1 : 0, out = {};
+    var seedC = { p: C, n: Math.min(C, NEUTRAL_MAX), a: ACCENT[0] };
+    for (var k in ROLES) {
+      var r = ROLES[k], scale = Array.isArray(r[1]) ? r[1][i] : r[1], cap = r[2][i];
+      var c = seedC[r[0]] * scale; if (cap != null) c = Math.min(c, cap);
+      out[k] = solve(r[3][i], c, r[0] === "a" ? ACCENT[1] : H).toUpperCase();
+    }
+    var p = parse(out.fgPrimary);
+    out.strokeGlass = formatHex(p[0], p[1], p[2], dark ? 0.16 : 0.08).toUpperCase(); // stroke.navigation-glass: fg.primary at 8% / 16%
+    out.bgSurfaceOverlay = "#0000007A"; out.shadowSoft = "#0000003D";
+    return out;
+  }
+  /** One colour of hue H with exactly tone T (CIELAB L*) and as much of chroma C as fits: the rule's own solver. */
+  return { palette: palette, chromaAt: chromaAt, solve: function (T, C, H) { return solve(T, C, H).toUpperCase(); }, lch: lchOf, contrast: contrast };
+})();
+
+// a theme id is a designed theme (berlinNight, berlinDay, tokyo, malta, lisbon) or a hue: hNNN by day, dNNN by night
+const HUE_RE=/^([hd])(\d{1,3})$/,themeDark=(id)=>!id||id==="berlinNight"||/^d\d/.test(id);
+const ONB_KEY="docklet.onboard",ONB0=(()=>{try{return JSON.parse(window.localStorage.getItem(ONB_KEY)||"null");}catch(e){return null;}})();
 const DEFAULTS={
 easing:"ios",speed:1,motionOff:false,pillMorph:"Liquid",kbLayout:"v1",morphSpeed:1.7,shapeCheck:false,appsIcon:"more",pillGlyph:"scan",gateCue:"pull",themeId:"berlinNight",glassMode:"liquid",labelWhere:"launcher",ctxCell:true,slotMode:"hot",haptics:true,hapticLevel:"medium",pillShape:"round",pillPress:false,ahTap:0,ahIdle:3,edgeSat:60,appTint:false,hideSpeed:1,
 blur:7,sat:100,tintOp:0.3,tint:"8,8,8",borderOp:0.32,shadow:0.45,specular:false,specHue:200,specSat:0,
@@ -1630,9 +1746,12 @@ this.chatScrollRef=React.createRef();
 this.state=Object.assign({},DEFAULTS,{
 // the products opened last, most recent first (Collapses: swipe up on the collapsed button). Seeded for a fresh start
 recents:["news","gallery","collect","timer","calc"],miniRecents:false,
+envOff:(()=>{try{return localStorage.getItem("docklet.envOff")==="1";}catch(e){return false;}})(), // Pocket's edge light, switched by a long press on its title
 pillMode:props.pillMode||DEFAULTS.pillMode,
 labels:props.showLabels!==undefined?props.showLabels:DEFAULTS.labels,
 selection:props.selection||DEFAULTS.selection,
+// the onboarding's saved theme and name (DEFAULTS stays as it was: Tweaks reset and presets read it)
+themeId:(ONB0&&ONB0.theme)||DEFAULTS.themeId,userName:(ONB0&&ONB0.name)||"cyberpink",
 active:0,
 scrollHidden:false,
 immersive:false,
@@ -1940,7 +2059,7 @@ this._tbNsM=setTimeout(()=>{if(this._tbKind!=="collapse")return;const el=[...doc
 const pb=parseFloat(getComputedStyle(el).paddingBottom)||0;if(el.scrollHeight - pb>el.clientHeight+1)return;this._tbNoScr=true;
 this._tbNsT=setTimeout(()=>{if(this._tbNoScr&&this._tbKind==="collapse"&&!this.state.idCompact)this.ss({idCompact:true});},2600);},400);}}
 // the light themes want dark status bar icons; the app draws edge to edge, so it asks Android for them
-{const N=window.DockletNative,lb=st.themeId!=="berlinNight";if(N&&N.setLightBars&&lb!==this._lb){this._lb=lb;try{N.setLightBars(lb);}catch(e){}}}
+this.syncHue();{const N=window.DockletNative,lb=!themeDark(st.themeId);if(N&&N.setLightBars&&lb!==this._lb){this._lb=lb;try{N.setLightBars(lb);}catch(e){}}}
 if(window.__dockletProbe)try{window.__dockletProbe(st)}catch(e){}
 this.syncBack();if(this._zq)this._zq();
 const ps=psArg||this.__prevState||{};
@@ -2022,6 +2141,13 @@ if(this.state.appsOpen&&!this.state.expanded)this.ss({appsIn:true});
 else this.ss({appsIn:false});
 }
 componentDidMount(){
+this.syncHue();
+this._onbMsg=(e)=>{const d=e&&e.data;if(d&&d.type==="docklet-onboard-ready"){this._onbReady=true;return;}if(!d||d.type!=="docklet-onboard"||!this.state.onb&&this.state.onb!=null)return;
+const T=["berlinNight","berlinDay","tokyo","malta","lisbon"],theme=T.includes(d.theme)||HUE_RE.test(d.theme)?d.theme:"berlinNight",name=String(d.name||"").slice(0,24)||"cyberpink";
+try{window.localStorage.setItem(ONB_KEY,JSON.stringify({theme,name}));}catch(err){}
+this.haptic("success");this.ss({themeId:theme,userName:name,onb:true,onbLeaving:true});
+clearTimeout(this._onbT);this._onbT=setTimeout(()=>this.ss({onb:false,onbLeaving:false}),720);};
+window.addEventListener("message",this._onbMsg);
 window.__dockletState=()=>this.state;
 // Predictive Back from the app wrapper (see DockletNative.setBackPull): while the dock is hidden, a Back swipe that starts
 // at the glow's edge and height pulls the dock out with the finger. The system's commit restores it, a cancel tucks it
@@ -2372,7 +2498,8 @@ return{
 idTitle:tweak?"Tweak":spa?miniDef.name:isSettings?"Settings":s.active===1?"Pocket":(this.emptyPin(s)?"Pinned":"Chats"),
 tweakDone:tweak,
 // an iPhone status bar for the browser; in the Android app the system draws its own there
-iosBarShown:typeof window==="undefined"||!window.DockletNative,
+iosBarShown:typeof window==="undefined"||!window.DockletNative, // a long press on the battery switches the edge light on the cards (Pocket); in the app the system draws the bar, so an unseen spot over its battery takes the press
+onBatHold:(e)=>{if(e&&e.pointerType==="mouse"&&e.button!==0)return;const x0=e.clientX,y0=e.clientY;clearTimeout(this._batT);const end=()=>{clearTimeout(this._batT);window.removeEventListener("pointermove",mv,true);window.removeEventListener("pointerup",end,true);window.removeEventListener("pointercancel",end,true);};const mv=(ev)=>{if(Math.hypot(ev.clientX-x0,ev.clientY-y0)>10)end();};window.addEventListener("pointermove",mv,true);window.addEventListener("pointerup",end,true);window.addEventListener("pointercancel",end,true);this._batT=setTimeout(()=>{end();const off=!this.state.envOff;try{localStorage.setItem("docklet.envOff",off?"1":"0");}catch(err){}this.haptic("medium");this.ss({envOff:off});},500);}, batHoldStyle:{display:"block",pointerEvents:"auto",padding:"16px 10px",margin:"-16px -10px",WebkitTouchCallout:"none",cursor:"default"}, batHotShown:typeof window!=="undefined"&&!!window.DockletNative, batHotStyle:{position:"absolute",top:0,right:0,width:72,height:40,zIndex:zTop,WebkitTouchCallout:"none"},
 iosBarStyle:{position:"absolute",left:0,right:0,top:0,height:54,zIndex:zTop,pointerEvents:"none",display:"flex",alignItems:"center",justifyContent:"space-between",padding:"4px 26px 0 50px",boxSizing:"border-box",color:"var(--fgPrimary)"},
 // masks live here, not in the template: the build inlines them as data URIs, whose ";" the template's style parser splits on
 // an open app shows a vertical ellipsis where the Polkadot logo was (Figma "ID Bar / Lockup", Type=SPA): it reads as
@@ -3102,15 +3229,74 @@ guestSet(f){this._gF=f;const L=this.guestLift(),y=-(L*f);const v=Math.abs(y)<0.0
 // Drawbridge swings the Docklet up through the product dock: hiding, the product dock holds until the Docklet has
 // swung past it, then comes down; coming back it goes up first and makes room before the Docklet swings in under it
 guestLive(p){const u=Math.max(0,Math.min(1,(p - 0.4)/ 0.55)),f=1 - u*u*(3 - 2*u);CAF(this._gRaf);this._gRaf=0;this._gT=f>0.5?1:0;this.guestSet(f);}
+// Settings → Theme: the onboarding's picker. Light and Dark are Berlin Day and Night; the line is any hue in the mode
+// you are in (by night it gives that hue's night), and by day it lands on Tokyo, Lisbon or Malta within 10° of their hue
+// the theme as light around the content: "light" is what edges catch (L* 88 by day, 78 by night, the hue's own
+// chroma held low), "deep" a mid tone of the hue for faint washes. The Berlins are near-grey: their light is neutral
+envColors(id){id=id||"berlinNight";this._envC=this._envC||{};if(this._envC[id])return this._envC[id];
+const dk=themeDark(id),H=this.themeHueOf(id),S=ThemeRule.solve;
+const C=H==null?0.008:Math.min(0.16,ThemeRule.chromaAt(H)),h=H==null?260:H;
+return(this._envC[id]={light:S(dk?78:88,Math.min(C,dk?0.09:0.11),h),deep:S(dk?62:48,C,h),dark:dk});}
+themeHueOf(id){const m=HUE_RE.exec(id||"");return m?+m[2]:({tokyo:13.7,lisbon:49.63,malta:162.48})[id];}
+themeAt(t,snap,dark){let H=Math.min(359.5,Math.max(0,t*360));
+if(!dark){const near=[["tokyo",13.7],["lisbon",49.63],["malta",162.48]].find(([,h])=>Math.abs(((H - h)% 360+540)% 360 - 180)<10);
+if(near){if(near[0]!==this._thNear)this.haptic("select");this._thNear=near[0];if(snap)return near[0];}else this._thNear=null;}
+return(dark?"d":"h")+Math.round(H)% 360;}
+themePickerVals(s){
+const id=s.themeId||"berlinNight",dark=themeDark(id),H=this.themeHueOf(id),neutral=H==null,drag=!!this._thDrag;
+const sw=(bg,mr,on)=>({position:"relative",flex:"none",width:24,height:24,marginRight:mr,borderRadius:"50%",background:bg,cursor:"pointer",
+boxShadow:"inset 0 0 0 1.5px color-mix(in srgb, var(--fgPrimary) 55%, transparent)"});
+const ring=(on)=>({position:"absolute",inset:-5,borderRadius:"50%",boxShadow:"inset 0 0 0 2px var(--fgPrimary)",opacity:on?1:0,transform:on?"none":"scale(.75)",transition:"opacity .2s, transform .3s cubic-bezier(.3,1.4,.5,1)",pointerEvents:"none"});
+return{
+thLightOn:String(id==="berlinDay"),thDarkOn:String(id==="berlinNight"),thHueNow:neutral?"":String(Math.round(H)),
+thSwLight:sw("#F2F1EE",8),thSwDark:sw("#0B0C0F",20),thRingLight:ring(id==="berlinDay"),thRingDark:ring(id==="berlinNight"),
+onThemeLight:()=>{this.haptic("select");this.ss({themeId:"berlinDay"});},onThemeDark:()=>{this.haptic("select");this.ss({themeId:"berlinNight"});},
+thLine:{position:"absolute",left:0,right:0,top:18,height:8,borderRadius:4,opacity:neutral?0.6:1,transition:"opacity .3s",background:"linear-gradient(90deg, #FF288C 0%, #FF3963 4.1667%, #FF422F 8.3333%, #EB6200 12.5%, #D57700 16.6667%, #C38400 20.8333%, #B28D00 25%, #A09600 29.1667%, #879F00 33.3333%, #58AA00 37.5%, #00AF50 41.6667%, #00AC7D 45.8333%, #00AA95 50%, #00A7A7 54.1667%, #00A5B9 58.3333%, #00A1CB 62.5%, #009CE5 66.6667%, #3492FF 70.8333%, #6887FF 75%, #8A7BFF 79.1667%, #A96AFF 83.3333%, #CB4AFC 87.5%, #E33BDB 91.6667%, #F52AB6 95.8333%, #FF288C 100%)"},
+thThumb:{position:"absolute",left:"calc("+((neutral?0:H)/ 360*100).toFixed(3)+"% - 14px)",top:8,width:28,height:28,pointerEvents:"none",opacity:neutral?0:1,transition:drag?"opacity .2s":"left .28s cubic-bezier(.2,.8,.2,1), opacity .2s"},
+thKnob:{position:"absolute",inset:0,borderRadius:"50%",background:"var(--bgSurfaceContainerInverted)",border:"4px solid var(--bgSurfaceContainer)",boxSizing:"border-box",boxShadow:"0 2px 8px #00000033",transform:drag?"scale(1.2857)":"none",transition:"transform .22s cubic-bezier(.3,1.3,.5,1)"},
+thHalo:{position:"absolute",inset:-14,borderRadius:"50%",background:"color-mix(in srgb, var(--bgSurfaceContainerInverted) 12%, transparent)",boxShadow:"inset 0 0 0 1.5px color-mix(in srgb, var(--bgSurfaceContainerInverted) 50%, transparent)",opacity:drag?1:0,transform:drag?"none":"scale(.6)",transition:"opacity .18s, transform .25s cubic-bezier(.2,.8,.2,1)"},
+thTrackRef:(el)=>{if(!el||el._wired)return;el._wired=1;
+const tOf=(e)=>{const r=el.getBoundingClientRect();return(e.clientX - r.left)/ r.width;};
+const go=(e,snap)=>{const d=themeDark(this.state.themeId);this.ss({themeId:this.themeAt(tOf(e),snap,d)});};
+el.addEventListener("pointerdown",(e)=>{if(e.button>0)return;e.preventDefault();e.stopPropagation();this._thDrag=e.pointerId;try{el.setPointerCapture(e.pointerId);}catch(err){}go(e,false);});
+el.addEventListener("pointermove",(e)=>{if(this._thDrag===e.pointerId)go(e,false);});
+const up=(e)=>{if(this._thDrag!==e.pointerId)return;this._thDrag=null;go(e,true);};
+el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+el.addEventListener("keydown",(e)=>{const d=themeDark(this.state.themeId),h=this.themeHueOf(this.state.themeId)||0,k=e.key==="ArrowRight"?5:e.key==="ArrowLeft"?-5:0;
+if(k){e.preventDefault();this.ss({themeId:this.themeAt(((h+k+360)% 360)/ 360,true,d)});}});},
+};}
+syncHue(){
+const t=this.state.themeId||"";if(t===this._hueT)return;
+// a theme picked in Settings stays after a reload, like the one from onboarding (only once onboarding is done)
+if(this._hueT!==undefined){try{const o=JSON.parse(window.localStorage.getItem(ONB_KEY)||"null");if(o&&o.theme!==t){o.theme=t;window.localStorage.setItem(ONB_KEY,JSON.stringify(o));}}catch(err){}}
+this._hueT=t;
+let el=document.getElementById("dk-hue");if(!el){el=document.createElement("style");el.id="dk-hue";document.head.appendChild(el);}
+const m=HUE_RE.exec(t);if(!m){el.textContent="";return;}
+const v=ThemeRule.palette(+m[2],m[1]==="d");
+el.textContent='[data-screen][data-screen][data-hue="'+t+'"]{'+Object.keys(v).map(k=>"--"+k+":"+v[k]).join(";")+"}";}
+guestEnv(G){
+const id=this.state.themeId||"berlinNight";if(G._env===id)return;
+const scr=document.querySelector("[data-screen]");if(!scr)return;const cs=getComputedStyle(scr),v=(n)=>cs.getPropertyValue("--"+n).trim();
+if(!v("bgSurfaceMain"))return;G._env=id;
+const E=this.envColors(id),rgba=(hex,a)=>{const n=parseInt(hex.slice(1,7),16);return"rgba("+(n>>16)+","+(n>>8&255)+","+(n&255)+","+a+")";};
+const vars={bg:v("bgSurfaceMain"),surface:v("bgSurfaceContainer"),nested:v("bgSurfaceNested"),tert:v("bgSurfaceContainer"),
+fg:v("fgPrimary"),fg2:v("fgSecondary"),fg3:v("fgTertiary"),stroke:v("strokeSecondary"),"tert-ring":v("strokeSecondary"),
+act:v("bgActionPrimary"),onact:v("fgPrimaryInverted"),lens:v("bgSurfaceContainer"),
+glass:"color-mix(in srgb, "+v("bgSurfaceMain")+" 86%, transparent)",region:rgba(E.deep,E.dark?0.09:0.07)};
+let el=G.d.getElementById("dl-env");if(!el){el=G.d.createElement("style");el.id="dl-env";G.d.head.appendChild(el);}
+el.textContent=":root:root:root{"+Object.keys(vars).map(k=>"--"+k+":"+vars[k]).join(";")+"}";
+// the guest reads its colours into the canvas on its own theme button: press the current one to redraw
+const b=G.d.querySelector('#pTheme button[data-t="'+(E.dark?"dark":"light")+'"]');if(b)b.click();}
 guestSync(force){
 const G=this._gw;if(!G)return;const st=this.state;
-const th=st.themeId==="berlinNight"||!st.themeId?"dark":"light";
+const th=themeDark(st.themeId)?"dark":"light";
 if(th!==this._gTheme){this._gTheme=th;const b=G.d.querySelector('#pTheme button[data-t="'+th+'"]');if(b)b.click();else G.d.documentElement.dataset.theme=th;}
 // Standard top bar: the app's bar carries Collectibles' title, count and search, so the SPA's own header goes (its
 // 72 pt stays as room, now under the app's bar: the frame starts 72 pt higher and the pieces scroll up under the bar).
 // Its search field and results sat in that room too, behind the app's bar: they go down 68, the field 8 under the bar
 const hideTop=st.tbVar==="std";if(hideTop!==this._gHideTop){this._gHideTop=hideTop;let el=G.d.getElementById("dl-std-top");
 if(hideTop&&!el){el=G.d.createElement("style");el.id="dl-std-top";el.textContent="#top{visibility:hidden!important;pointer-events:none!important}#search .s-bar,#search .s-res{translate:0 68px}";G.d.head.appendChild(el);}else if(!hideTop&&el)el.remove();}
+this.guestEnv(G);
 if(this._hg||this._settle)return;
 const to=st.gate==="none"&&st.barRetract==="none"&&!st.hidden?1:0,from=this._gF==null?to:this._gF;
 if(!force&&to===this._gT)return;this._gT=to;CAF(this._gRaf);
@@ -3269,7 +3455,7 @@ if(d>=1){this._book=null;this._pageK=0;this.bookFlat(false);this._skelO=1;this.s
 B.raf=RAF((n)=>this.bookBack(n));
 }
 bookVals(miniDef,isCollect){
-const s=this.state,dark=!s.themeId||s.themeId==="berlinNight",fly=!!s.book;
+const s=this.state,dark=themeDark(s.themeId),fly=!!s.book;
 const bg=dark?"#0B0C0F":"#F7F7F8",surf=dark?"#1A1B20":"#FFFFFF",nest=dark?"#23252A":"#F0F0F2",dot=dark?"rgba(88,91,98,0.6)":"#C6C7CD";
 const fg=dark?"#F4F4F5":"#0B0C0F",fg2=dark?"#8C8F98":"#585B62";
 const R="12.45px 49.81px 49.81px 12.45px",abs=(o)=>Object.assign({position:"absolute"},o);
@@ -3299,7 +3485,8 @@ onBookTap:()=>this.bookTap(),
 bookFadeStyle:abs({left:0,top:746,width:402,height:128,zIndex:2,pointerEvents:"none",
 background:"linear-gradient(180deg,color-mix(in srgb, var(--bgSurfaceMain) 0%, transparent),color-mix(in srgb, var(--bgSurfaceMain) 80%, transparent))",
 backdropFilter:"blur(4px)",WebkitBackdropFilter:"blur(4px)",WebkitMaskImage:"linear-gradient(180deg,transparent,#000 45%)",maskImage:"linear-gradient(180deg,transparent,#000 45%)"}),
-bookCoverBg:abs({inset:0,borderRadius:R,background:"linear-gradient(180deg,#3d3d3d,#323232)",boxShadow:"inset 11px 0 4px #cacaca40, inset 0 2px 2px #cacaca40"}),
+bookCoverBg:abs({inset:0,borderRadius:R,background:"linear-gradient(180deg,#3d3d3d,#323232)",boxShadow:"inset 11px 0 4px #cacaca40, inset 0 2px 2px #cacaca40"+(()=>{const E=this.envColors(s.themeId);if(E.dark||s.envOff)return"";
+const m=(a)=>"color-mix(in oklab, "+E.light+" "+a+"%, transparent)";return", inset 0 0 4px 0 "+m(20)+", inset 0 0 14px 0 "+m(19)+", inset 0 0 34px 0 "+m(10)+", inset 0 0 70px 0 "+m(4);})()}),
 bookTitleStyle:abs({left:28.63,top:35.65,transform:"translateY(-50%)",fontFamily:"Marcellus, 'Instrument Serif', serif",fontSize:28.707,lineHeight:"35.086px",whiteSpace:"nowrap",
 background:"linear-gradient(180deg,#7e7e7e,#3d3d3d)",WebkitBackgroundClip:"text",backgroundClip:"text",color:"transparent",textShadow:"0 0.3px 0.2px #c8c8c8, 0 -0.3px 0.3px #1b1b1b"}),
 bookRimStyle:abs({inset:0,borderRadius:R,border:"1px solid #b9b9b9",boxSizing:"border-box",mixBlendMode:"hard-light"}),
@@ -3686,6 +3873,26 @@ return o;
 };
 return walk(v,new Set());
 }
+// a product's colours for the current theme. Its accent was drawn for the night (pastel, for dark ground) and stays so by
+// night; by day the same hue comes at tones that read on a light ground, from the colour rule's solver (L* tones: fill 42,
+// key text 24, supporting text 38, serif figure 30; key, ring and panel grounds 93, 84, 97)
+appTheme(T){
+if(!T||!T.accent)return T||{};
+const dark=themeDark(this.state.themeId),k=(dark?"d":"l")+T.accent+(T.keyTint||"");this._atC=this._atC||{};if(this._atC[k])return this._atC[k];
+let o;
+const hex6=(h)=>h.length===4?"#"+h[1]+h[1]+h[2]+h[2]+h[3]+h[3]:h.slice(0,7);
+// text on the fill keeps the product's choice when it reads (4.5:1), else the rule's on-fill: white, or a dark tone of the hue
+const onFill=(fill,pref)=>pref&&ThemeRule.contrast(hex6(pref),hex6(fill))>=4.5?pref:ThemeRule.contrast("#FFFFFF",hex6(fill))>=4.5?"#FFFFFF":ThemeRule.solve(10,0.03,ThemeRule.lch(hex6(fill))[2]);
+if(dark)o=Object.assign({},T,{fill:T.accent,onFill:onFill(T.accent,T.onAccent),
+keyBg:T.keyTint?"color-mix(in srgb, var(--fgPrimary) 8%, transparent)":"color-mix(in oklab, "+T.accent+" 13%, transparent)",
+keyFg:"color-mix(in oklab, "+T.accent+" 35%, var(--fgPrimary))",keyRing:"color-mix(in oklab, "+T.accent+" 18%, transparent)",
+strong:"color-mix(in srgb, var(--fgPrimary) 14%, transparent)",sub:"color-mix(in oklab, "+T.accent+" 45%, var(--fgSecondary))",
+ink:"color-mix(in oklab, "+T.accent+" 55%, #fff)",panelBg:"#00000061",panelRing:"color-mix(in oklab, "+T.accent+" 16%, transparent)"});
+else{const lc=ThemeRule.lch(hex6(T.accent)),C=Math.min(lc[1],0.16),H=lc[2],S=ThemeRule.solve,fill=S(42,C,H);
+o=Object.assign({},T,{fill,onFill:onFill(fill,null),
+keyBg:S(93,C*0.3,H),keyFg:S(24,C*0.8,H),keyRing:S(84,C*0.4,H),strong:S(86,C*0.5,H),
+sub:S(38,C*0.7,H),ink:S(30,C,H),panelBg:S(97,C*0.2,H),panelRing:S(86,C*0.35,H)});}
+return(this._atC[k]=o);}
 key(label,onTap,opts){
 const o=opts||{};
 const T=this._theme||{};
@@ -3696,9 +3903,10 @@ height:o.h||58,display:"flex",alignItems:"center",justifyContent:"center",
 borderRadius:o.r===undefined?(T.r!=null?T.r:18):o.r,cursor:"pointer",userSelect:"none",
 fontSize:o.fs||T.keyFs||20,fontWeight:T.font===SERIF?400:600,lineHeight:"1",
 fontFamily:T.font===SERIF?SERIF:(T.font===MONO?MONO:undefined),fontStyle:T.italic&&T.font===SERIF?"italic":undefined,
-background:o.accent?(T.accent||"var(--bgSurfaceNestedInverted)"):(o.tint||T.keyTint||(T.accent?"color-mix(in oklab, "+T.accent+" 13%, transparent)":"color-mix(in srgb, var(--bgSurfaceContainerInverted) 7%, transparent)")),
-color:o.accent?(T.onAccent||"#111111"):(o.fg||(T.accent?"color-mix(in oklab, "+T.accent+" 35%, var(--fgPrimary))":"var(--fgPrimary)")),
-boxShadow:o.accent?"0 8px 24px -8px "+(T.accent||"transparent"):"inset 0 0 0 1px "+(T.accent?"color-mix(in oklab, "+T.accent+" 18%, transparent)":"color-mix(in srgb, var(--bgSurfaceContainerInverted) 6%, transparent)"),
+// colours from appTheme: the product's accent by night, the same hue at readable tones by day
+background:o.accent?(T.fill||"var(--bgSurfaceNestedInverted)"):o.lit?"var(--fgPrimary)":o.strong?(T.strong||"color-mix(in srgb, var(--fgPrimary) 14%, transparent)"):(o.tint||T.keyBg||"color-mix(in srgb, var(--bgSurfaceContainerInverted) 7%, transparent)"),
+color:o.accent?(T.onFill||"#111111"):(o.fg||(o.ink==="secondary"?(T.sub||"var(--fgSecondary)"):(T.keyFg||"var(--fgPrimary)"))),
+boxShadow:o.accent?"0 8px 24px -8px "+(T.fill||"transparent"):"inset 0 0 0 1px "+(T.keyRing||"color-mix(in srgb, var(--bgSurfaceContainerInverted) 6%, transparent)"),
 },T.keyH&&!o.h?{height:T.keyH}:{},o.span?{gridColumn:"span "+o.span}:{},o.style||{}),
 };
 }
@@ -4100,10 +4308,10 @@ const cells=[];
 cells.push(K("AC",()=>set({cur:"0",acc:null,op:null,fresh:true})));
 cells.push(K("±",()=>set({cur:fmt(parseFloat(cur)*-1)})));
 cells.push(K("%",()=>set({cur:fmt(parseFloat(cur)/ 100)})));
-cells.push(K("÷",()=>op("÷"),{tint:"#ffffff24"}));
+cells.push(K("÷",()=>op("÷"),{strong:true}));
 [["7","8","9","×"],["4","5","6","−"],["1","2","3","+"]].forEach((row)=>{
 row.forEach((k)=>{
-if("+−×".indexOf(k)>=0)cells.push(K(k,()=>op(k),{tint:"#ffffff24"}));
+if("+−×".indexOf(k)>=0)cells.push(K(k,()=>op(k),{strong:true}));
 else cells.push(K(k,()=>digit(k)));
 });
 });
@@ -4146,7 +4354,7 @@ const cells=b.map((c,i)=>K(c,()=>{
 if(win||c)return;
 const nb=b.slice();nb[i]=turn;
 set({board:nb,turn:turn==="X"?"O":"X"});
-},{h:92,fs:34,r:20,fg:c==="X"?"#f4f4f5":"#8c8f98"}));
+},{h:92,fs:34,r:20,ink:c==="X"?"primary":"secondary"}));
 cells.push(K("New game",()=>set({board:null,turn:"X"}),{span:3,accent:true,h:50,fs:15}));
 return{big:win?win+" wins":full?"Draw":turn+" to move",bigSize:30,cols:3,cells};
 }
@@ -4219,7 +4427,7 @@ const cells=[];
 for(let i=0;i<25;i++){
 const on=!!px[i];
 cells.push(K("",()=>{const n=Object.assign({},px);if(on)delete n[i];else n[i]=1;set({px:n});},{
-h:56,r:14,tint:on?"#f4f4f5":"#ffffff0d",
+h:56,r:14,lit:on,
 }));
 }
 cells.push(K("Clear",()=>set({px:{}}),{span:5,h:50,fs:15}));
@@ -4742,7 +4950,14 @@ cashReadyBar:{width:(ready /(ready+clearing)*100)+"%",background:"#f4f1ec"},
 onOpenCash:card==="cash"?()=>{this.haptic("light");clearTimeout(this.cardT);this.ss({cardOpen:null,cardClosing:null});}:open("cash"),
 onOpenId:open("id"),
 idStackStyle:{marginTop:-176,display:"flex",flexDirection:"column",transform:card==="cash"?"translateY(720px)":"none",transition:card==="cash"?"transform 520ms "+HC:"transform 420ms "+HC,willChange:"transform"},
-pocketScroll:card==="cash"?"hidden":"auto",pocketPadTop:this.tbStd()?117:96,chatsTopPadStyle:{height:this.tbStd()?101:80,flexShrink:0},
+pocketScroll:card==="cash"?"hidden":"auto",
+// the environment on the wallet's leather: from its edges, cut to the wallet's own shape (an object, not a style
+// string: the build inlines the image as a data URL, whose ";base64," would split a string style)
+walletTintStyle:{position:"absolute",inset:0,pointerEvents:"none",mixBlendMode:"screen",opacity:themeDark(s.themeId)||s.envOff?0:0.32,
+background:"linear-gradient(180deg, var(--envTint) 0%, transparent 11%, transparent 89%, var(--envTint) 100%),linear-gradient(90deg, var(--envTint) 0%, transparent 7%, transparent 93%, var(--envTint) 100%)",
+WebkitMaskImage:"url(./assets/wallet/image.png)",maskImage:"url(./assets/wallet/image.png)",WebkitMaskSize:"contain",maskSize:"contain",
+WebkitMaskPosition:"center",maskPosition:"center",WebkitMaskRepeat:"no-repeat",maskRepeat:"no-repeat"},
+envTint:this.envColors(s.themeId).dark||s.envOff?"transparent":this.envColors(s.themeId).light,pocketPadTop:this.tbStd()?117:96,chatsTopPadStyle:{height:this.tbStd()?101:80,flexShrink:0},
 cashTopStyle:{position:"absolute",right:24,top:16,height:35.081,display:"flex",alignItems:"baseline",gap:8,opacity:card==="cash"?0:1,transition:"opacity 220ms ease",pointerEvents:"none"},
 cashBottomStyle:{position:"absolute",left:24,bottom:22,display:"flex",alignItems:"baseline",gap:8,opacity:card==="cash"?1:0,transition:"opacity 220ms ease",pointerEvents:"none"},
 cashTilesStyle:{position:"absolute",left:0,right:0,top:244,display:"flex",gap:8,opacity:card==="cash"?1:0,transform:card==="cash"?"none":"translateY(12px)",transition:"opacity 260ms ease, transform 360ms "+HC,pointerEvents:card==="cash"?"auto":"none"},
@@ -5312,7 +5527,7 @@ else if(sw&&i===sw.from)st={opacity:0,transform:at+(K*0.7).toFixed(3)+")",transi
 t.style=Object.assign({},t.style,st);});}
 const miniDef=s.activeApp&&s.appFg?APPS.find((a)=>a.id===s.activeApp):null;
 const isSettings=!!miniDef&&miniDef.id==="settings";
-this._theme=miniDef?(APP_THEME[miniDef.id]||{}):{};
+this._theme=miniDef?this.appTheme(APP_THEME[miniDef.id]||{}):{};
 const isCollect=!!miniDef&&miniDef.id==="collect";this._collectSeen=this._collectSeen||isCollect||!!s.book;if(this._gw)queueMicrotask(()=>this.guestSync());
 const mini=miniDef&&!isSettings&&!isCollect?this.miniApp(miniDef):null;
 const AT=this._theme;
@@ -5593,7 +5808,7 @@ padding:"12px 24px",boxSizing:"border-box",cursor:"pointer",
 boxShadow:"0 10px 30px #00000073",
 animation:"dockFade 360ms "+HC+" 460ms both",
 },
-themeId:s.themeId||"berlinNight",glassMode:s.glassMode||"liquid",
+themeId:(()=>{const t=s.themeId||"berlinNight",m=HUE_RE.exec(t);return m?(m[1]==="d"?"berlinNight":"berlinDay"):t;})(),themeHue:HUE_RE.test(s.themeId||"")?s.themeId:"",glassMode:s.glassMode||"liquid",
 hsTipOpen:!!s.hsTipOpen&&!s.hidden&&s.gate==="none"&&s.barRetract==="none"&&(!s.appsOpen||!!this._tease)&&!s.expanded&&!s.inputMode&&!s.lqOpen&&!s.menuFor&&s.screen!=="controls",
 onHsTipClose:()=>this.ss({hsTipOpen:false,hsTipSeen:true}),
 hsTipStyle:{position:"absolute",right:12,bottom:s.bottom+s.barHeight+13,width:201,zIndex:75,borderRadius:9999,background:"var(--fgPrimary)",display:"flex",alignItems:"center",gap:8,
@@ -5608,15 +5823,24 @@ animation:"tipIn 900ms cubic-bezier(.22,1,.36,1) 700ms both",
 },
 setDimStyle:navDim(2,!!s.appLeaving,true),
 setViewStyle:{position:"absolute",left:0,right:0,top:0,bottom:0,zIndex:2,animation:s.appLeaving?PUSH_OUT:PUSH_IN,boxShadow:PUSH_EDGE,background:"var(--bgSurfaceMain)",padding:(this.tbStd()?119:98)+"px 16px 210px",boxSizing:"border-box",display:"flex",flexDirection:"column",gap:24,overflowY:"auto",scrollbarWidth:"none",fontFamily:"Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"},
-setTheme:({berlinNight:"Berlin Night",berlinDay:"Berlin Day",tokyo:"Tokyo",malta:"Malta",lisbon:"Lisbon"})[s.themeId||"berlinNight"],
+setTheme:({berlinNight:"Berlin Night",berlinDay:"Berlin Day",tokyo:"Tokyo",malta:"Malta",lisbon:"Lisbon"})[s.themeId||"berlinNight"]||(/^d/.test(s.themeId)?"Custom Night":"Custom"),
+userName:s.userName||"cyberpink",
+onReplayOnb:()=>{this.haptic("select");this.ss({onb:true,onbLeaving:false});},
+// the onboarding layer: open until it hands over a name and a theme, then fades off the app already painted in that theme
+// (a plain fade: its drawn 9:41 sits where Liquid draws its own, so the two stay locked)
+onbOn:s.onb==null?true:!!s.onb, // every launch opens on the onboarding; the saved theme and name only set where it starts
+
+onbStyle:{position:"absolute",left:0,top:0,width:"100%",height:"100%",border:0,display:"block",zIndex:400,background:"var(--bgSurfaceMain)",opacity:s.onbLeaving?0:1,transition:"opacity 560ms cubic-bezier(.4,0,.2,1)",pointerEvents:s.onbLeaving?"none":"auto"},
+onbRefCb:(el)=>{if(!el||el._wired)return;el._wired=1;this._onbReady=false;clearTimeout(this._onbFailT);this._onbFailT=setTimeout(()=>{if(!this._onbReady&&this.state.onb!==false)this.ss({onb:false,onbLeaving:false});},8000);el.src="./onboarding/"+"index.html?v="+Date.now()+"&embed=1&picker=minimal&sb="+(typeof window!=="undefined"&&window.DockletNative?0:1)+"&t="+(s.themeId||"berlinNight");},
+...this.themePickerVals(s),
 onSetTheme:()=>{const T=["berlinNight","berlinDay","tokyo","malta","lisbon"];this.haptic("select");this.ss({themeId:T[(T.indexOf(s.themeId||"berlinNight")+1)% T.length]});},
 onSetLabels:(e)=>{if(e)e.stopPropagation();this.haptic("select");this.ss({labels:!s.labels});},
 onSetAutoHide:(e)=>{if(e)e.stopPropagation();this.haptic("select");this.ss({dockAutoHide:s.dockAutoHide===false});},
 setAutoHideSub:s.dockAutoHide===false?"Stays open: only a tap on the current tab closes it. Games still get the whole screen":"Steps aside on a scroll and in games",
-setAhSwitchStyle:{width:64,height:28,borderRadius:100,flexShrink:0,position:"relative",cursor:"pointer",background:s.dockAutoHide!==false?"#34c759":"#3a3c42",transition:"background 260ms "+HC},
-setAhKnobStyle:{position:"absolute",top:2,left:s.dockAutoHide!==false?23:2,width:39,height:24,borderRadius:100,background:"var(--bgSurfaceContainerInverted)",boxShadow:"0 2px 6px #00000040",transition:"left 300ms "+HC},
-setSwitchStyle:{width:64,height:28,borderRadius:100,flexShrink:0,position:"relative",cursor:"pointer",background:s.labels?"#34c759":"#3a3c42",transition:"background 260ms "+HC},
-setKnobStyle:{position:"absolute",top:2,left:s.labels?23:2,width:39,height:24,borderRadius:100,background:"var(--bgSurfaceContainerInverted)",boxShadow:"0 2px 6px #00000040",transition:"left 300ms "+HC},
+setAhSwitchStyle:{width:64,height:28,borderRadius:100,flexShrink:0,position:"relative",cursor:"pointer",background:s.dockAutoHide!==false?"var(--bgAccent)":"color-mix(in srgb, var(--fgPrimary) 18%, transparent)",transition:"background 260ms "+HC},
+setAhKnobStyle:{position:"absolute",top:2,left:s.dockAutoHide!==false?23:2,width:39,height:24,borderRadius:100,background:"#ffffff",boxShadow:"0 1px 3px #0000004d, 0 0 0 0.5px #0000000f",transition:"left 300ms "+HC},
+setSwitchStyle:{width:64,height:28,borderRadius:100,flexShrink:0,position:"relative",cursor:"pointer",background:s.labels?"var(--bgAccent)":"color-mix(in srgb, var(--fgPrimary) 18%, transparent)",transition:"background 260ms "+HC},
+setKnobStyle:{position:"absolute",top:2,left:s.labels?23:2,width:39,height:24,borderRadius:100,background:"#ffffff",boxShadow:"0 1px 3px #0000004d, 0 0 0 0.5px #0000000f",transition:"left 300ms "+HC},
 privTitle:priv.title,
 privDesc:priv.desc,
 onPrivFast:()=>setPriv("fast"),
@@ -5683,9 +5907,9 @@ appDimStyle:navDim(2,!!s.appLeaving,!s.aaOn),
 appViewStyle:{position:"absolute",left:0,right:0,top:0,bottom:0,zIndex:2,animation:s.aaOn&&s.aaLeaving?"aaSheetOut 300ms cubic-bezier(.4,0,.9,.6) both":s.appReload?(s.appReload%2?"idReloadA":"idReloadB")+" 420ms ease-out both":s.aaOn?"aaSheetIn 440ms cubic-bezier(.2,.9,.24,1) both":s.appLeaving?PUSH_OUT:PUSH_IN,boxShadow:s.aaOn?undefined:PUSH_EDGE,background:"radial-gradient(130% 60% at 50% 0%, "+(AT.glow||"color-mix(in srgb, var(--bgSurfaceContainerInverted) 4%, transparent)")+" 0%, color-mix(in srgb, var(--bgSurfaceMain) 0%, transparent) 70%), var(--bgSurfaceMain)",transition:"background 400ms",padding:(this.tbTall()?82:104)+"px 16px 210px",boxSizing:"border-box",display:"flex",flexDirection:"column",gap:14,overflowY:"auto"},
 onAppClose:()=>this.closeApp(),
 appBig:mini?mini.big:"",
-appBigStyle:{fontSize:mini&&mini.bigSize?mini.bigSize:(AT.big||44),fontWeight:AT.w||600,fontFamily:AT.font||undefined,fontStyle:AT.italic?"italic":undefined,lineHeight:"1.05",letterSpacing:AT.font===MONO?"-0.04em":(AT.font===SERIF?"-0.01em":"-0.03em"),color:AT.font===SERIF&&AT.accent?"color-mix(in oklab, "+AT.accent+" 55%, #fff)":"var(--fgPrimary)",textAlign:AT.align||"center",alignSelf:"stretch",padding:AT.panel?"18px 20px":0,borderRadius:AT.panel?24:0,background:AT.panel?"#00000061":"none",boxShadow:AT.panel?"inset 0 1px 0 color-mix(in srgb, var(--bgSurfaceContainerInverted) 5%, transparent), inset 0 0 0 1px "+(AT.accent?"color-mix(in oklab, "+AT.accent+" 16%, transparent)":"color-mix(in srgb, var(--bgSurfaceContainerInverted) 6%, transparent)"):"none",boxSizing:"border-box",fontVariantNumeric:"tabular-nums",minHeight:52,display:mini&&mini.big?"flex":"none",alignItems:"center",flexShrink:0,textWrap:"pretty"},
+appBigStyle:{fontSize:mini&&mini.bigSize?mini.bigSize:(AT.big||44),fontWeight:AT.w||600,fontFamily:AT.font||undefined,fontStyle:AT.italic?"italic":undefined,lineHeight:"1.05",letterSpacing:AT.font===MONO?"-0.04em":(AT.font===SERIF?"-0.01em":"-0.03em"),color:AT.font===SERIF&&AT.ink?AT.ink:"var(--fgPrimary)",textAlign:AT.align||"center",alignSelf:"stretch",padding:AT.panel?"18px 20px":0,borderRadius:AT.panel?24:0,background:AT.panel?(AT.panelBg||"#00000061"):"none",boxShadow:AT.panel?"inset 0 1px 0 color-mix(in srgb, var(--bgSurfaceContainerInverted) 5%, transparent), inset 0 0 0 1px "+(AT.panelRing||"color-mix(in srgb, var(--bgSurfaceContainerInverted) 6%, transparent)"):"none",boxSizing:"border-box",fontVariantNumeric:"tabular-nums",minHeight:52,display:mini&&mini.big?"flex":"none",alignItems:"center",flexShrink:0,textWrap:"pretty"},
 appSub:mini?mini.sub:"",
-appSubStyle:{fontSize:13,lineHeight:"18px",color:AT.accent?"color-mix(in oklab, "+AT.accent+" 45%, var(--fgSecondary))":"var(--fgSecondary)",flexShrink:0,marginTop:-8,textAlign:AT.align||"center",alignSelf:"stretch",fontFamily:AT.font===MONO?MONO:undefined,letterSpacing:AT.font===MONO?"0.02em":undefined},
+appSubStyle:{fontSize:13,lineHeight:"18px",color:AT.sub||"var(--fgSecondary)",flexShrink:0,marginTop:-8,textAlign:AT.align||"center",alignSelf:"stretch",fontFamily:AT.font===MONO?MONO:undefined,letterSpacing:AT.font===MONO?"0.02em":undefined},
 appGridStyle:mini?{display:"grid",gridTemplateColumns:"repeat("+mini.cols+", minmax(0,1fr))",gap:AT.r===999?10:8,flexShrink:0}:null,
 appCells:mini?mini.cells:[],
 ...this.subVals(),
