@@ -2827,7 +2827,11 @@ return{isSvgStyle:{display:"block",overflow:"visible",flexShrink:0,width:sz,heig
 isTrack:Object.assign({},o,{stroke:vMin<=0?"var(--fgError)":"var(--fgPrimary)",opacity:vMin<=0?0.35:0.16,strokeDasharray:arc(1),transition:AT}),
 isMed:Object.assign({},o,{stroke:"var(--fgPrimary)",opacity:vMed>0?0.5:0,strokeDasharray:arc(vMed),transition:AT+", opacity 300ms"}),
 isMin:Object.assign({},o,{stroke:vcol(vMin),opacity:vMin>0?1:0,strokeDasharray:arc(vMin),transition:AT+", stroke 300ms, opacity 300ms"}),
-isSeg:{r:R,strokeWidth:SW,fill:"none",stroke:"var(--fgPrimary)",transformOrigin:"17px 17px",transform:"rotate("+ANG[3].toFixed(2)+"deg)",strokeDasharray:((ANG[0]- ANG[3])/ 3.6).toFixed(2)+" 100",opacity:ok&&okM==="seg"?1:0,transition:"opacity 250ms ease"},
+// Segment: while every network is fine the four dots are one line (the dash runs dot to dot); any trouble breaks it
+// back into the four dots where they stand (each dash shrinks to a round cap), and the dots in their colours take over
+isSeg:(()=>{const u=STEP / 3.6,e=0.001,on=ok&&okM==="seg",pat=on?[u,0,u,0,u,0,e,100]:[e,u - e,e,u - e,e,u - e,e,100];
+return{r:R,strokeWidth:SW,fill:"none",stroke:"var(--fgPrimary)",transformOrigin:"17px 17px",transform:"rotate("+ANG[3].toFixed(2)+"deg)",strokeDasharray:pat.map((x)=>x.toFixed(3)).join(" "),opacity:on?1:0,
+transition:"stroke-dasharray 320ms cubic-bezier(.3,1,.4,1), "+(on?"opacity 120ms ease":"opacity 160ms ease 300ms")};})(),
 isD0:d("netPeople",0),isD1:d("netHub",1),isD2:d("netBulletin",2),isD3:d("netStore",3),
 // two or more networks slow (yellow): an exclamation mark, not the x (the x is for offline or connecting ones)
 // two or more networks connecting: not the x (that reads as "broken") but the popover's signal bars, lighting up one
