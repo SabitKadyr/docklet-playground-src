@@ -179,7 +179,9 @@ body:not(.v-inv) #nswitch { display: none; }
 @property --paper { syntax: "<color>"; inherits: true; initial-value: #F2F1EE; }
 @property --ink { syntax: "<color>"; inherits: true; initial-value: #0B0C0F; }
 .inv { display: none; }
-body.v-inv .screen > :not(.statusbar):not(.inv) { display: none; }
+/* the paper layer stays: it is the screen's colour while the line is dragged (hidden here, the screen showed #device's
+   colour, which waits for the finger to let go, so the text recoloured over a background that didn't) */
+body.v-inv .screen > :not(.statusbar):not(.inv):not(.paperL) { display: none; }
 body.v-inv .screen { background: var(--paper); color: var(--ink); padding: calc(env(safe-area-inset-top, 0px) + 21px) 24px calc(env(safe-area-inset-bottom, 0px) + 16px);
   transition: --paper .35s cubic-bezier(.3,.7,.3,1), --ink .35s cubic-bezier(.3,.7,.3,1); }
 body.v-inv .screen.live { transition: none; }
