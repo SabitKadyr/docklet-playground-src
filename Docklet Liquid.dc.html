@@ -125,6 +125,9 @@ body { touch-action: none; }
    content scrolled under it a soft backing), no hairline, no shadow */
 [data-glass="liquid"]:not([data-theme="berlinNight"]):not([data-theme^="d"]) [data-lqglass][data-lqbtn="0"]:not([style*="backdrop-filter: none"]) { background-color: color-mix(in srgb, var(--bgSurfaceMain) 78%, transparent) !important; box-shadow: none !important; }
 [data-screen] path[stroke="#000"] { opacity: 0 !important; }
+/* while the onboarding covers the screen, the app under it is not drawn: the phone composited it under every frame of the
+   theme line (18 ms a frame on a Galaxy A26 with it, 11 ms without). It shows again as the onboarding starts to fade. */
+[data-screen]:has(> iframe[data-onbcover="1"]) > :not(iframe) { visibility: hidden !important; }
 /* the outline: in Liquid the rim light (the dock's gradients as drawn, the buttons' ::after the same gradient), in Tokens
    the flat strokeGlass outline (its rules below) */
 /* Glass: Tokens = the native tab bar below iOS 26 (DSGlassBackgroundView): bgSurfaceContainer at 70 % over a blur,
@@ -1308,7 +1311,7 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22p
 </div>
 </sc-if>
 </div>
-<sc-if value="{{ onbOn }}"><iframe ref="{{ onbRefCb }}" title="Welcome" style="{{ onbStyle }}"></iframe></sc-if>
+<sc-if value="{{ onbOn }}"><iframe ref="{{ onbRefCb }}" title="Welcome" style="{{ onbStyle }}" data-onbcover="{{ onbCover }}"></iframe></sc-if>
 </div>
 </div>
 </div>
@@ -5828,7 +5831,7 @@ userName:s.userName||"cyberpink",
 onReplayOnb:()=>{this.haptic("select");this.ss({onb:true,onbLeaving:false});},
 // the onboarding layer: open until it hands over a name and a theme, then fades off the app already painted in that theme
 // (a plain fade: its drawn 9:41 sits where Liquid draws its own, so the two stay locked)
-onbOn:s.onb==null?true:!!s.onb, // every launch opens on the onboarding; the saved theme and name only set where it starts
+onbOn:s.onb==null?true:!!s.onb, onbCover:s.onbLeaving?"0":"1", // the app under it is hidden until it fades off // every launch opens on the onboarding; the saved theme and name only set where it starts
 
 onbStyle:{position:"absolute",left:0,top:0,width:"100%",height:"100%",border:0,display:"block",zIndex:400,background:"var(--bgSurfaceMain)",opacity:s.onbLeaving?0:1,transition:"opacity 560ms cubic-bezier(.4,0,.2,1)",pointerEvents:s.onbLeaving?"none":"auto"},
 onbRefCb:(el)=>{if(!el||el._wired)return;el._wired=1;this._onbReady=false;clearTimeout(this._onbFailT);this._onbFailT=setTimeout(()=>{if(!this._onbReady&&this.state.onb!==false)this.ss({onb:false,onbLeaving:false});},8000);el.src="./onboarding/"+"index.html?v="+Date.now()+"&embed=1&picker=minimal&sb="+(typeof window!=="undefined"&&window.DockletNative?0:1)+"&t="+(s.themeId||"berlinNight");},

@@ -5,9 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0B0C0F">
 <title>Polkadot Onboarding</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&family=Martian+Mono:wght@300;400&family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">
+<!-- the fonts ship beside the page (Latin, from Google Fonts): the app has no network, so a link to Google Fonts drew system type -->
+<link rel="preload" href="assets/fonts/archivo-125-800.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
+<style>
+@font-face { font-family: Archivo; font-style: normal; font-weight: 800; font-stretch: 125%; font-display: block; src: url(assets/fonts/archivo-125-800.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 400 600; font-display: swap; src: url(assets/fonts/inter.woff2) format("woff2"); }
+@font-face { font-family: Manrope; font-style: normal; font-weight: 600 700; font-display: swap; src: url(assets/fonts/manrope.woff2) format("woff2"); }
+@font-face { font-family: "Martian Mono"; font-style: normal; font-weight: 300 400; font-stretch: 100%; font-display: swap; src: url(assets/fonts/martian-mono.woff2) format("woff2"); }
+</style>
 <script src="theme-rule.js"></script>
 <style>
 /* Theme tokens: copied verbatim from Docklet Liquid.dc.html so both prototypes agree */
@@ -177,6 +183,13 @@ body.v-inv .screen > :not(.statusbar):not(.inv) { display: none; }
 body.v-inv .screen { background: var(--paper); color: var(--ink); padding: calc(env(safe-area-inset-top, 0px) + 21px) 24px calc(env(safe-area-inset-bottom, 0px) + 16px);
   transition: --paper .35s cubic-bezier(.3,.7,.3,1), --ink .35s cubic-bezier(.3,.7,.3,1); }
 body.v-inv .screen.live { transition: none; }
+/* The page's colour is its own layer, a plain fill the GPU paints without rastering: with the colour on the screen itself,
+   every step of the theme line re-rastered the whole screen (about ten new tiles a frame, 31 ms a frame on a Galaxy A26).
+   It sits under the screen's content (the screen is a stacking context: will-change) and takes its colour by inheritance,
+   so the glide between themes still runs through it. */
+#base { background: transparent; }
+#base > .paperL { position: absolute; inset: 0; z-index: -1; background: var(--bgSurfaceMain); will-change: transform; pointer-events: none; }
+body.v-inv #base > .paperL { background: var(--paper); }
 body.v-inv.sb .screen { padding-top: 83px; }       /* the logo sits 21 px under the status bar */
 body.v-inv.framed .screen { padding-bottom: 50px; } /* 16 px over the home indicator */
 /* Underline and Block sit the bottom row 2 px lower and closer to the line, as their frames do */
@@ -373,7 +386,7 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
 </head>
 <body>
 <div id="device">
-  <div class="screen" id="base" data-screen data-theme="berlinNight">
+  <div class="screen" id="base" data-screen data-theme="berlinNight"><i class="paperL" aria-hidden="true"></i>
     <div class="statusbar"><span class="sb-time" data-r="time">9:41</span><span class="sb-icons"><svg width="19" height="12" viewBox="0 0 19 12" fill="currentColor" aria-hidden="true"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="5.2" y="5" width="3.2" height="7" rx="1"/><rect x="10.4" y="2.5" width="3.2" height="9.5" rx="1"/><rect x="15.6" y="0" width="3.2" height="12" rx="1"/></svg><svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor" aria-hidden="true"><path d="M8.5 2.6c2.3 0 4.4.9 6 2.4.2.2.5.2.7 0l1.1-1.1c.2-.2.2-.5 0-.7C14.3 1.2 11.5 0 8.5 0S2.7 1.2.7 3.2c-.2.2-.2.5 0 .7L1.8 5c.2.2.5.2.7 0 1.6-1.5 3.7-2.4 6-2.4z"/><path d="M8.5 6.3c1.3 0 2.5.5 3.4 1.3.2.2.5.2.7 0l1.1-1.1c.2-.2.2-.5 0-.7-1.4-1.3-3.2-2-5.2-2s-3.8.7-5.2 2c-.2.2-.2.5 0 .7l1.1 1.1c.2.2.5.2.7 0 .9-.8 2.1-1.3 3.4-1.3z"/><path d="M10.9 9.2c.2-.2.2-.5 0-.7-.6-.6-1.5-.9-2.4-.9s-1.8.3-2.4.9c-.2.2-.2.5 0 .7l2 2c.2.2.5.2.7 0l2.1-2z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" fill="none" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="12" rx="3.8" stroke="currentColor" opacity="0.35"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity="0.4"/></svg></span></div>
     <div class="topbar">
       <i class="logo" role="img" aria-label="Polkadot"></i>
@@ -538,8 +551,10 @@ body.v-inv .ed, body.v-inv .dg { caret-color: transparent; }
   function paintChrome(paper) {
     if (paintChrome.last === paper) return;
     paintChrome.last = paper;
-    themeMeta.content = paper;
-    device.style.background = paper;
+    // the device behind the screen is a painted layer: recolouring it every step of a drag re-rasters it, so it follows
+    // once the finger lets go (the screen's own colour layer covers it meanwhile)
+    if (!base.classList.contains("live") && !base.classList.contains("swap")) { themeMeta.content = paper; device.style.background = paper; }
+    else if (!paintChrome.wait) { paintChrome.wait = true; const sync = () => { if (base.classList.contains("live") || base.classList.contains("swap")) return setTimeout(sync, 120); paintChrome.wait = false; themeMeta.content = paintChrome.last; device.style.background = paintChrome.last; }; setTimeout(sync, 120); }
     const n = parseInt(paper.slice(1, 7), 16), luma = (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
     const dark = luma < 0.4;
     if (paintChrome.dark === dark) return; // the grip and the controls only change with light and dark
